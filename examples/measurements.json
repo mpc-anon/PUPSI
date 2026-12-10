@@ -1,0 +1,36 @@
+[
+  {
+    "workload": "insertion",
+    "repetitions": 3,
+    "rounds_per_repetition": 2,
+    "initial_size_each": 8,
+    "updates_per_party_each_round": 1,
+    "nmax": 10,
+    "delta": 10,
+    "m": 4,
+    "network": "LAN",
+    "mean_update_seconds": 0.8284287335000234,
+    "sample_stdev_update_seconds": 0.04618716665866838,
+    "min_update_seconds": 0.7587013140000636,
+    "max_update_seconds": 0.872277310999948,
+    "mean_update_bytes": 326048.5,
+    "mean_setup_seconds": 13.16573223033337
+  },
+  {
+    "workload": "deletion",
+    "repetitions": 3,
+    "rounds_per_repetition": 2,
+    "initial_size_each": 8,
+    "updates_per_party_each_round": 1,
+    "nmax": 10,
+    "delta": 10,
+    "m": 4,
+    "network": "LAN",
+    "mean_update_seconds": 0.7940777020000004,
+    "sample_stdev_update_seconds": 0.12413108165393053,
+    "min_update_seconds": 0.6312567690000606,
+    "max_update_seconds": 0.9023584819999542,
+    "mean_update_bytes": 183742.33333333334,
+    "mean_setup_seconds": 13.282413224333368
+  }
+]

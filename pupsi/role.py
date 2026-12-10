@@ -1,0 +1,261 @@
+"""Independent sender, receiver and initial-only cloud processes."""
+import argparse
+import json
+import resource
+import secrets
+import time
+from pathlib import Path
+
+from .channel import Channel, connect, listener
+from .crypto import (Q, PublicKey, SecretKey, bucket, check_parameters, encode,
+                     eval_encrypted, evaluate, modpow, polynomial)
+from .private import OT, evaluate_equality, garble_equality
+
+
+def memory_mb():
+    # Linux ru_maxrss: cumulative process peak in KiB, not phase-local peak.
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+
+
+class Owner:
+    def __init__(self, role, inputs, config):
+        self.role, self.config, self.inputs = role, config, inputs
+        self.elements = set(inputs['initial'])
+        if len(self.elements) != len(inputs['initial']):
+            raise ValueError('duplicate initial input')
+        self.buckets = {j: set() for j in range(config['m'])}
+        for x in self.elements:
+            self.buckets[bucket(x, config)].add(x)
+        self.polys, self.cache = {}, {}
+        self.encodings = {}
+        self.check_state()
+
+    def check_state(self):
+        if len(self.elements) > self.config['nmax']:
+            raise ValueError('Nmax exceeded')
+        alphas = [encode(x, self.config) for x in self.elements]
+        if len(set(alphas)) != len(alphas):
+            raise ValueError('encoding collision detected; abort, do not silently reseed')
+        if any(len(b) > self.config['delta'] for b in self.buckets.values()):
+            raise ValueError('bucket overflow')
+
+    def refresh(self, minus, plus, send=True):
+        minus, plus = set(minus), set(plus)
+        if not minus <= self.elements or plus & self.elements:
+            raise ValueError('invalid update history')
+        indices = sorted({bucket(x, self.config) for x in minus | plus})
+        self.elements = (self.elements - minus) | plus
+        for j in indices:
+            self.buckets[j] -= minus
+            self.buckets[j] |= {x for x in plus if bucket(x, self.config) == j}
+        self.check_state()
+        entries = []
+        for j in indices:
+            self.polys[j] = polynomial(self.buckets[j], self.role, self.config)
+            entries.append([j, [self.sk.pk.encrypt(c) for c in self.polys[j]]])
+        if send:
+            # Only indices and fixed-size ciphertext vectors, no bucket load.
+            self.peer.send(entries)
+        return entries
+
+    def receive_refresh(self):
+        entries = self.peer.recv()
+        previous = -1
+        for j, ciphertexts in entries:
+            if not previous < j < self.config['m'] or len(ciphertexts) != self.config['delta'] + 1:
+                raise ValueError('invalid refresh shape')
+            self.cache[j] = ciphertexts
+            previous = j
+
+    def match(self, owner, candidates, tag):
+        """The peer holding the candidates does encrypted evaluation locally."""
+        sid = self.session + tag.encode()
+        if self.role != owner:
+            candidates = sorted(candidates)
+            secrets.SystemRandom().shuffle(candidates)
+            alpha = [encode(x, self.config) for x in candidates]
+            masks = [secrets.randbelow(self.other_pk.n - self.tmax) for _ in alpha]
+            encrypted = []
+            for a, mask in zip(alpha, masks):
+                j = bucket(candidates[len(encrypted)], self.config)
+                c = eval_encrypted(self.cache[j], a, self.other_pk)
+                encrypted.append(c * self.other_pk.encrypt(mask) % self.other_pk.n2)
+            self.peer.send(encrypted)
+            residues = [s % Q for s in masks]
+        else:
+            encrypted = self.peer.recv()
+            residues = [self.sk.decrypt(c) % Q for c in encrypted]
+            alpha = None
+        count = len(residues)
+        if count == 0:
+            return set() if self.role == 'R' else None
+        if self.role == 'S':
+            shares = garble_equality(self.peer, self.ot, residues, Q.bit_length(), sid)
+        else:
+            shares = evaluate_equality(self.peer, self.ot, residues, Q.bit_length(), sid)
+        if owner == 'S':
+            if self.role == 'S':
+                self.peer.send(shares)
+                return None
+            sender_shares = self.peer.recv()
+            return {x for x, a, b in zip(candidates, shares, sender_shares) if a == b}
+        if self.role == 'S':
+            messages = []
+            for a, share in zip(alpha, shares):
+                pair = [b'\x00' * 33, b'\x00' * 33]
+                pair[share] = b'\x01' + a.to_bytes(32, 'big')
+                messages.append(pair)
+            self.ot.send(messages)
+            return None
+        delivered = self.ot.recv(shares)
+        mapping = {encode(x, self.config): x for x in self.elements}
+        result = set()
+        for item in delivered:
+            if item[0] == 1:
+                a = int.from_bytes(item[1:], 'big')
+                if a not in mapping:
+                    raise ValueError('delivered match absent from receiver state')
+                result.add(mapping[a])
+            elif item != b'\x00' * 33:
+                raise ValueError('invalid no-match marker')
+        return result
+
+    def run(self):
+        role, config = self.role, self.config
+        if role == 'S':
+            server = listener(config['peer_port'])
+            self.peer = Channel(server.accept()[0])
+            server.close()
+        else:
+            self.peer = connect(config['peer_port'])
+        cloud = connect(config['cloud_port'])
+        cloud.send({'role': role})
+        self.peer.barrier(role)
+        start, sent0 = time.perf_counter(), self.peer.sent + cloud.sent
+        self.sk = SecretKey(config['paillier_bits'])
+        if role == 'S':
+            self.session = secrets.token_bytes(32)
+            self.peer.send([self.sk.pk.n, self.session])
+            self.other_pk = PublicKey(self.peer.recv())
+        else:
+            n, self.session = self.peer.recv()
+            self.other_pk = PublicKey(n)
+            self.peer.send(self.sk.pk.n)
+        keys = [self.sk.pk, self.other_pk] if role == 'S' else [self.other_pk, self.sk.pk]
+        self.tmax, self.smax = check_parameters(config, keys)
+        self.ot = OT(self.peer, role, self.session)
+        # Build even empty buckets, with fresh owner-specific dummy roots.
+        self.polys = {j: polynomial(self.buckets[j], role, config) for j in self.buckets}
+        own_cache = [[j, [self.sk.pk.encrypt(c) for c in self.polys[j]]] for j in self.buckets]
+        if role == 'S':
+            self.peer.send(own_cache)
+            self.receive_refresh()
+        else:
+            self.receive_refresh()
+            self.peer.send(own_cache)
+        receiver_pk = keys[1]
+        upload = [[receiver_pk.encrypt(c) for c in self.polys[j]] for j in self.buckets]
+        cloud.send({'pk': receiver_pk.n, 'smax': self.smax, 'coefficients': upload})
+        response = cloud.recv()
+        output = None
+        if role == 'R':
+            recovered = [[self.sk.decrypt(c) % Q for c in p] for p in response]
+            output = {x for x in self.elements if evaluate(recovered[bucket(x, config)], encode(x, config)) == 0}
+        elif response != 'done':
+            raise ValueError('cloud status mismatch')
+        self.peer.barrier(role)
+        records = [self.record(0, time.perf_counter() - start, self.peer.sent + cloud.sent - sent0, output)]
+        cloud.sock.close()
+        for day, change in enumerate(self.inputs['updates'], 1):
+            minus, plus = set(change['minus']), set(change['plus'])
+            if len(minus) != len(change['minus']) or len(plus) != len(change['plus']):
+                raise ValueError('duplicate update elements')
+            if not minus <= self.elements or plus & self.elements:
+                raise ValueError('invalid input history')
+            self.peer.barrier(role)
+            start, sent0 = time.perf_counter(), self.peer.sent
+            # Receiver deletes first; sender performs its combined refresh.
+            if role == 'R':
+                self.refresh(minus, set())
+                self.receive_refresh()
+            else:
+                self.receive_refresh()
+                self.refresh(minus, plus)
+            deleted = self.match('R', minus if role == 'S' else None, f'{day}/S-del')
+            added_s = self.match('R', plus if role == 'S' else None, f'{day}/S-add')
+            added_r = self.match('S', plus if role == 'R' else None, f'{day}/R-add')
+            if role == 'R':
+                output = (output - minus - deleted) | added_s | added_r
+                self.refresh(set(), plus)
+            else:
+                self.receive_refresh()
+            self.peer.barrier(role)
+            records.append(self.record(day, time.perf_counter() - start, self.peer.sent - sent0, output))
+        self.peer.sock.close()
+        return records
+
+    def record(self, day, seconds, sent, output):
+        record = {'role': self.role, 'state': day, 'seconds': seconds, 'sent_bytes': sent,
+                  'process_peak_rss_mb': memory_mb()}
+        if self.role == 'R':
+            record['intersection'] = sorted(output)
+        return record
+
+
+def cloud_run(config):
+    server = listener(config['cloud_port'])
+    parties = {}
+    for _ in range(2):
+        ch = Channel(server.accept()[0])
+        who = ch.recv()['role']
+        if who not in ('S', 'R') or who in parties:
+            raise ValueError('cloud role mismatch')
+        parties[who] = ch
+    server.close()
+    start = time.perf_counter()
+    data = {role: ch.recv() for role, ch in parties.items()}
+    if data['S']['pk'] != data['R']['pk'] or data['S']['smax'] != data['R']['smax']:
+        raise ValueError('cloud configuration mismatch')
+    pk = PublicKey(data['R']['pk'])
+    delta = config['delta']
+    result = []
+    for j in range(config['m']):
+        omega = {role: [secrets.randbelow(Q) for _ in range(delta + 1)] for role in ('S', 'R')}
+        out = []
+        for k in range(2 * delta + 1):
+            c = pk.encrypt(Q * secrets.randbelow(data['R']['smax'] + 1))
+            for role in ('S', 'R'):
+                for index in range(delta + 1):
+                    if 0 <= k - index <= delta:
+                        c = c * modpow(data[role]['coefficients'][j][index], omega[role][k - index], pk.n2) % pk.n2
+            out.append(c)
+        result.append(out)
+    parties['R'].send(result)
+    parties['S'].send('done')
+    for ch in parties.values():
+        ch.sock.close()
+    return [{'role': 'CS', 'state': 0, 'seconds': time.perf_counter() - start,
+             'sent_bytes': sum(c.sent for c in parties.values()), 'process_peak_rss_mb': memory_mb()}]
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--role', choices=['S', 'R', 'CS'], required=True)
+    parser.add_argument('--config', required=True)
+    parser.add_argument('--input')
+    parser.add_argument('--output', required=True)
+    args = parser.parse_args()
+    config = json.loads(Path(args.config).read_text())
+    if args.role == 'CS':
+        records = cloud_run(config)
+    else:
+        inputs = json.loads(Path(args.input).read_text())
+        if len(inputs['updates']) != config['days']:
+            raise ValueError('update count differs from public round bound')
+        records = Owner(args.role, inputs, config).run()
+    Path(args.output).write_text(json.dumps(records, indent=2) + '\n')
+    print(json.dumps({'role': args.role, 'completed': True, 'states': len(records)}), flush=True)
+
+
+if __name__ == '__main__':
+    main()

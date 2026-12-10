@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "config": {
+    "security_bits": 128,
+    "paillier_bits": 3072,
+    "nmax": 10,
+    "delta": 10,
+    "m": 4,
+    "days": 2,
+    "network": "LAN",
+    "backend": "python-paillier-yao-iknp-v1",
+    "workload": {
+      "initial_size_per_party": 8,
+      "update_size_per_party": 1,
+      "kind": "deletion",
+      "dataset_seed": 20261210
+    },
+    "hash_seed": "77ad2a282df325cc53f6f66463b247df0ea72bc13a3b136b6d788795d661e129",
+    "peer_port": 58829,
+    "cloud_port": 59059
+  },
+  "rows": [
+    {
+      "state": 0,
+      "seconds": 11.862424790000091,
+      "sent_bytes_all_roles": 515725,
+      "communication_MB_decimal": 0.515725,
+      "correct": true,
+      "intersection_size": 4
+    },
+    {
+      "state": 1,
+      "seconds": 0.9023584819999542,
+      "sent_bytes_all_roles": 183752,
+      "communication_MB_decimal": 0.183752,
+      "correct": true,
+      "intersection_size": 2
+    },
+    {
+      "state": 2,
+      "seconds": 0.8881691310000406,
+      "sent_bytes_all_roles": 183747,
+      "communication_MB_decimal": 0.183747,
+      "correct": true,
+      "intersection_size": 2
+    }
+  ],
+  "environment": {
+    "python": "3.12.12 (main, Feb 24 2026, 20:29:11) [GCC 12.2.0]",
+    "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.36"
+  },
+  "exit_codes": {
+    "CS": 0,
+    "S": 0,
+    "R": 0
+  },
+  "notes": [
+    "Research reference backend; not security audited.",
+    "Real Paillier, DH base OT, IKNP extension, garbled singleton equality.",
+    "No cleartext equality shortcut or ideal OT in measured protocol.",
+    "d=0 includes keygen, OT setup, cache exchange and masked cloud response.",
+    "Updates include refresh, matching, OT, communication and output recovery.",
+    "JSON/hex wire overhead and length frames included; MB=10^6 bytes.",
+    "Authenticated channels assumed; loopback TCP is not remote-deployment ready.",
+    "Inputs and plaintext verification oracle belong to the test harness only."
+  ],
+  "source_sha256": {
+    "__init__.py": "e057a2b057900e7535b469eba041f4d1a7668a21852e47ac3d03418540589816",
+    "channel.py": "68d416252244c1685920c9053f5f9892988e008858baa5e34e1cbff97a244926",
+    "crypto.py": "8adf6c14145191ac58dbb5137383f843322a0b491109298757224a7432900249",
+    "experiment.py": "492556b898eba6c53ef1a106508e0c3a7f08d8e76820d23ed8458f87d9cf9963",
+    "private.py": "996d5ee54b2fa44d2993e09a986beb490d5937ecfd3e07ec5f7902a03d3f0feb",
+    "role.py": "fb270659874105ae03404f4d71c965955f6d41e2ec1e00f753413c69fc6d3c57"
+  }
+}
