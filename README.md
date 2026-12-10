@@ -131,20 +131,44 @@ do not reduce security just to make a benchmark finish faster.
 
 ## Measurement and interpretation
 
-Local LAN smoke measurements (2026-12-10, i5-1340P Windows/WSL2/Docker):
-each party starts with 8 elements and updates 1 element per round;
-Nmax=10, delta=10, m=4. Each workload was repeated 3 times, 2 rounds per run.
+The completed, revised dataset is in
+[`examples/paper-local-20261210/`](examples/paper-local-20261210/).
+It contains **36 independent runs, 288 measured updates and 324 verified states**
+(12 configurations, 3 runs each, 8 updates per run), plus an excluded warmup.
+Initial sizes are 8, 16 and 32 per party, with fixed Nmax=48, delta=63, m=3.
+This is **local prototype characterization**, not the manuscript's proposed
+2^18--2^22 experiments. Older smoke data are development history only.
 
-| Workload | Mean full-update seconds | Sample SD (seconds) | Mean communication (decimal MB) |
-|---|---:|---:|---:|
-| Both parties insert 1 | 0.8284 | 0.0462 | 0.326049 |
-| Both parties delete 1 | 0.7941 | 0.1241 | 0.183742 |
+At N0=32, u=1, LAN, the measured mean full-update time is 3.3273 seconds
+for insertion and 3.1452 seconds for deletion; corresponding communication is
+0.5222 and 0.3799 decimal MB per update. Three independent run means are the
+statistical units; 95% Student-t intervals and all raw samples are included.
+No FastUPSI advantage or large-scale scalability is established.
 
-These are **tiny backend smoke tests**, not the manuscript's planned large-scale
-results. Initial state establishment averaged approximately 13.2 seconds and
-is reported separately. All outputs were checked at every state. The exact
-per-run reports and source hashes are in `examples/reports/`; aggregate data
-are in `examples/measurements.json`. No FastUPSI speedup is claimed.
+- [Chinese interpretation and limitations](examples/paper-local-20261210/report.txt)
+- [Workbook](examples/paper-local-20261210/PUPSI-measurements.xlsx)
+- [LaTeX table and methods](examples/paper-local-20261210/paper-results.tex)
+- [Raw records and hashes](examples/paper-local-20261210/manifest-sha256.json)
+
+Run a fresh full suite in PowerShell (takes roughly an hour on this laptop):
+
+```powershell
+./scripts/paper-experiments.ps1
+```
+
+Recalculate statistics and figures from the committed raw dataset using Docker:
+
+```powershell
+New-Item -ItemType Directory -Force results
+docker build -f Dockerfile.analysis -t pupsi:analysis .
+docker run --rm --mount "type=bind,source=$($PWD.Path)/examples/paper-local-20261210/raw,target=/data,readonly" --mount "type=bind,source=$($PWD.Path)/results,target=/output" pupsi:analysis --suite /data --output /output/reanalysis
+```
+
+If a local registry mirror fails, use the direct-registry base-image override
+in `scripts/paper-experiments.ps1`. The separate FastUPSI exploratory batch
+failed its two-party exit check during one deletion run; partial logs and
+failure evidence are preserved under `baseline-context/`, without a complete
+comparison table or speedup claim.
 
 - State 0 timing includes key generation, base-OT setup, encrypted caches,
   cloud coefficient masking/convolution, and intersection recovery. Inputs

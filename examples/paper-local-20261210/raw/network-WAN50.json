@@ -1,0 +1,48 @@
+{
+  "profile": "WAN50",
+  "target_rtt_ms": 80,
+  "target_mbps": 50,
+  "observed_rtt_ms_median": 81.70228849985506,
+  "observed_rtt_ms_samples": [
+    81.79664500039507,
+    80.8499770000708,
+    80.65196700044908,
+    81.68540999940888,
+    82.1447670005,
+    81.86486599970522,
+    81.65335900048376,
+    81.71916700030124,
+    81.2503729994205,
+    81.73691699994379,
+    81.0772739996537,
+    81.84260000052745
+  ],
+  "payload_probe_bytes": 1048576,
+  "payload_probe_seconds": 0.5986934209995525,
+  "effective_payload_mbps_including_startup_and_ack": 14.01152527447979,
+  "tc_qdisc": [
+    {
+      "kind": "netem",
+      "handle": "8007:",
+      "root": true,
+      "refcnt": 2,
+      "options": {
+        "limit": 100000,
+        "delay": {
+          "delay": 0.04,
+          "jitter": 0,
+          "correlation": 0
+        },
+        "rate": {
+          "rate": 6250000,
+          "packetoverhead": 0,
+          "cellsize": 0,
+          "celloverhead": 0
+        },
+        "ecn": false,
+        "gap": 0
+      }
+    }
+  ],
+  "note": "Probe excluded from protocol timing. Effective throughput includes TCP startup and final RTT."
+}

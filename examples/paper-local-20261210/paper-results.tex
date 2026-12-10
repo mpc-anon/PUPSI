@@ -1,0 +1,30 @@
+% Measured local prototype results. Original large-N table remains unmeasured.
+\begin{table*}[t]
+\centering\small
+\caption{Local PUPSI prototype measurements. 3 independent runs, eight updates per run. Time intervals use independent run means (95\% Student-$t$). $N_{\max}=48$, $\delta=63$, $m=3$.}
+\label{tab:pupsi-local-measured}
+\begin{tabular}{llrrrllr}
+\hline
+Workload & Network & $N_0$ & $u$ & Runs & Update time (s) & Comm. (MB) & Setup (s) \\
+\hline
+insertion & LAN & 8 & 1 & 3 & $3.356 \pm 0.041$ & 0.5222 & 47.15 \\
+insertion & LAN & 16 & 1 & 3 & $3.325 \pm 0.054$ & 0.5222 & 48.51 \\
+insertion & LAN & 32 & 1 & 3 & $3.327 \pm 0.067$ & 0.5222 & 47.03 \\
+insertion & LAN & 32 & 2 & 3 & $5.183 \pm 0.457$ & 0.9250 & 48.71 \\
+deletion & LAN & 8 & 1 & 3 & $3.150 \pm 0.053$ & 0.3799 & 49.68 \\
+deletion & LAN & 16 & 1 & 3 & $3.146 \pm 0.115$ & 0.3799 & 48.37 \\
+deletion & LAN & 32 & 1 & 3 & $3.145 \pm 0.043$ & 0.3799 & 47.67 \\
+deletion & LAN & 32 & 2 & 3 & $5.227 \pm 0.561$ & 0.6751 & 46.97 \\
+insertion & WAN200 & 32 & 2 & 3 & $6.127 \pm 0.499$ & 0.9644 & 46.87 \\
+insertion & WAN50 & 32 & 2 & 3 & $6.269 \pm 0.856$ & 0.9694 & 47.76 \\
+insertion & WAN5 & 32 & 2 & 3 & $7.188 \pm 0.145$ & 0.9497 & 50.64 \\
+mixed & LAN & 32 & 1 & 3 & $5.908 \pm 0.347$ & 0.8575 & 45.73 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\paragraph{Scope and implementation.} These measurements characterize a Python/GMP reference backend with 3072-bit Paillier, a 255-bit prime field, P-256 base OT, 128-column IKNP extension and garbled singleton equality. Selective encoding delivery uses 33-byte OT messages ($\chi=264$ bits). Each role uses one protocol thread on an Intel Core i5-1340P laptop under Windows/WSL2/Docker. Only the receiver obtains the intersection. Inputs are distinct 128-bit identifiers, with 50\% initial overlap; insertion overlap is 50\% over the eight-round history. In mixed rows each party deletes $u$ and inserts $u$ elements per epoch. Every reported state was checked against an independent cleartext oracle after execution.
+
+\paragraph{Measurement boundaries.} State establishment includes key generation, initial bucket construction, base OT, both cache exchanges, cloud encryption/convolution/masking and intersection recovery. Updates include refreshed polynomial encryption, masked evaluation, private equality, selective OT delivery, communication and result maintenance. One complete warm-up instance is excluded. No observations or outliers are discarded. Communication counts actual framed application messages, including JSON/hex overhead, with MB=$10^6$ bytes.
+
+\paragraph{Interpretation limits.} The measured set sizes are 8--32 elements per party. These results do not establish million-element scalability or a speedup over previous protocols. The original $2^{18}$--$2^{22}$ grid remains unmeasured. Changing the prototype experimental range also requires revising the abstract and comparative claims. Passing functional tests does not independently validate the cryptographic security of the implementation.

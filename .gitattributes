@@ -1,1 +1,5 @@
 * text=auto eol=lf
+*.xlsx binary
+*.png binary
+*.zip binary
+**/party*.txt -text

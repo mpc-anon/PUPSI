@@ -130,7 +130,7 @@ def analyze(root):
                               'paillier_modulus_bits': 3072, 'fixed_ciphertext_bytes': 768,
                               'initial_ciphertext_count': count, 'initial_ciphertext_payload_GB_decimal': count * 768 / 1e9,
                               'excludes': 'public keys, OT, metadata and JSON/hex serialization overhead',
-                              'note': 'One capacity for the entire original grid, as requested in the manuscript. No runtime extrapolation.'}
+                              'note': 'Illustrative delta=255, not a parameter already selected by the manuscript. One capacity for the original grid. No runtime extrapolation.'}
     return {'plan': plan, 'case_statistics': cases, 'run_means': runs, 'rounds': rounds,
             'components': components, 'networks': networks, 'verified_summary_sha256': evidence,
             'original_grid_payload_estimate': original_grid_estimate,
@@ -139,9 +139,10 @@ def analyze(root):
 
 
 def latex(data, output):
+    repetition_count = data['plan']['repetitions']
     lines = [r'% Measured local prototype results. Original large-N table remains unmeasured.',
              r'\begin{table*}[t]', r'\centering\small',
-             r'\caption{Local PUPSI prototype measurements. Three independent runs, eight updates per run. '
+             rf'\caption{{Local PUPSI prototype measurements. {repetition_count} independent runs, eight updates per run. '
              r'Time intervals use independent run means (95\% Student-$t$). $N_{\max}=48$, $\delta=63$, $m=3$.}',
              r'\label{tab:pupsi-local-measured}', r'\begin{tabular}{llrrrllr}', r'\hline',
              r'Workload & Network & $N_0$ & $u$ & Runs & Update time (s) & Comm. (MB) & Setup (s) \\', r'\hline']
@@ -153,9 +154,11 @@ def latex(data, output):
               r'\paragraph{Scope and implementation.} '
               r'These measurements characterize a Python/GMP reference backend with 3072-bit Paillier, '
               r'a 255-bit prime field, P-256 base OT, 128-column IKNP extension and garbled singleton equality. '
+              r'Selective encoding delivery uses 33-byte OT messages ($\chi=264$ bits). '
               r'Each role uses one protocol thread on an Intel Core i5-1340P laptop under Windows/WSL2/Docker. '
               r'Only the receiver obtains the intersection. Inputs are distinct 128-bit identifiers, '
               r'with 50\% initial overlap; insertion overlap is 50\% over the eight-round history. '
+              r'In mixed rows each party deletes $u$ and inserts $u$ elements per epoch. '
               r'Every reported state was checked against an independent cleartext oracle after execution.', '',
               r'\paragraph{Measurement boundaries.} '
               r'State establishment includes key generation, initial bucket construction, base OT, both cache exchanges, '
@@ -177,7 +180,7 @@ def plots(data, output):
     import matplotlib.pyplot as plt
     import numpy as np
     plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10, 'axes.spines.top': False,
-                         'axes.spines.right': False, 'savefig.dpi': 220, 'axes.axisbelow': True})
+                         'axes.spines.right': False, 'savefig.dpi': 300, 'axes.axisbelow': True})
     colors = {'insertion': '#336B87', 'deletion': '#A05C43'}
     cases = data['case_statistics']
 
@@ -199,6 +202,9 @@ def plots(data, output):
             ax.set_xticks(x)
             ax.set_ylim(bottom=0)
             ax.grid(axis='y', alpha=.2)
+    for axis, metric in zip(axes, ('mean_update_seconds', 'mean_update_MB_decimal')):
+        selected = [c for c in cases if c['workload'] in ('insertion', 'deletion') and c['network'] == 'LAN' and c['batch'] == 1]
+        axis.set_ylim(0, 1.12 * max(c[metric]['ci95_upper'] for c in selected))
     axes[0].set_ylabel('Full update time (seconds)')
     axes[1].set_ylabel('Application communication (MB)')
     axes[0].legend(frameon=False)
@@ -228,7 +234,7 @@ def plots(data, output):
            yerr=[c['mean_update_seconds']['ci95_half_width'] for c in rows], capsize=4, color='#336B87')
     ax.set_xticks(range(4), ['LAN\n1 Gbps', 'WAN\n200 Mbps', 'WAN\n50 Mbps', 'WAN\n5 Mbps'])
     ax.set_ylabel('Full insertion update time (seconds)')
-    ax.set_title('N0 = 32, u = 2; mean and 95% CI across 3 instances')
+    ax.set_title(f"N0 = 32, u = 2; mean and 95% CI across {data['plan']['repetitions']} instances")
     ax.grid(axis='y', alpha=.2)
     save(fig, 'network-sweep')
 
@@ -252,7 +258,7 @@ def plots(data, output):
     ax.set_xticks(range(4), xlabels)
     ax.set_ylabel('Per-role elapsed seconds (updates)')
     ax.set_title('Stage timings within each role; do not sum S and R bars')
-    ax.legend(frameon=False, ncol=2, fontsize=8, loc='upper left', bbox_to_anchor=(0, -.16))
+    ax.legend(frameon=False, ncol=2, fontsize=9.5, loc='upper left', bbox_to_anchor=(0, -.16))
     ax.grid(axis='y', alpha=.2)
     save(fig, 'stage-breakdown')
 
@@ -265,6 +271,7 @@ def main():
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
     data = analyze(Path(args.suite))
+    data['analysis_script_sha256'] = source_hash(Path(__file__))
     (output / 'analysis.json').write_text(json.dumps(data, indent=2) + '\n')
     latex(data, output)
     plots(data, output)

@@ -1,0 +1,174 @@
+{
+  "status": "passed",
+  "config": {
+    "nmax": 48,
+    "delta": 63,
+    "m": 3,
+    "days": 8,
+    "security_bits": 128,
+    "paillier_bits": 3072,
+    "backend": "python-paillier-yao-iknp-v2-karatsuba",
+    "network": "WAN200",
+    "network_evidence": {
+      "profile": "WAN200",
+      "target_rtt_ms": 80,
+      "target_mbps": 200,
+      "observed_rtt_ms_median": 80.58683099989139,
+      "observed_rtt_ms_samples": [
+        80.76522900046257,
+        80.65719899968826,
+        80.3272899993317,
+        80.4195869995965,
+        80.59529899946938,
+        80.69954599977791,
+        80.5783630003134,
+        80.61053700021148,
+        80.55882099961309,
+        80.39221199942403,
+        80.41334800054756,
+        80.80373000029795
+      ],
+      "payload_probe_bytes": 1048576,
+      "payload_probe_seconds": 0.51345544600008,
+      "effective_payload_mbps_including_startup_and_ack": 16.33755774789989,
+      "tc_qdisc": [
+        {
+          "kind": "netem",
+          "handle": "8006:",
+          "root": true,
+          "refcnt": 2,
+          "options": {
+            "limit": 100000,
+            "delay": {
+              "delay": 0.04,
+              "jitter": 0,
+              "correlation": 0
+            },
+            "rate": {
+              "rate": 25000000,
+              "packetoverhead": 0,
+              "cellsize": 0,
+              "celloverhead": 0
+            },
+            "ecn": false,
+            "gap": 0
+          }
+        }
+      ],
+      "note": "Probe excluded from protocol timing. Effective throughput includes TCP startup and final RTT."
+    },
+    "workload": {
+      "initial_size_per_party": 32,
+      "update_size_per_party": 2,
+      "kind": "insertion",
+      "dataset_seed": 20261211,
+      "dataset_version": "v3"
+    },
+    "hash_seed": "4a570b047de70ed1ec3ba573ed32bbe45f5c2bbfec53d51daaf050db8c5d857e",
+    "peer_port": 35943,
+    "cloud_port": 58619
+  },
+  "rows": [
+    {
+      "state": 0,
+      "seconds": 47.04961048899986,
+      "sent_bytes_all_roles": 2160259,
+      "communication_MB_decimal": 2.160259,
+      "correct": true,
+      "intersection_size": 16
+    },
+    {
+      "state": 1,
+      "seconds": 5.777113372999338,
+      "sent_bytes_all_roles": 924916,
+      "communication_MB_decimal": 0.924916,
+      "correct": true,
+      "intersection_size": 17
+    },
+    {
+      "state": 2,
+      "seconds": 5.693361218000064,
+      "sent_bytes_all_roles": 924962,
+      "communication_MB_decimal": 0.924962,
+      "correct": true,
+      "intersection_size": 18
+    },
+    {
+      "state": 3,
+      "seconds": 4.121484177999264,
+      "sent_bytes_all_roles": 806522,
+      "communication_MB_decimal": 0.806522,
+      "correct": true,
+      "intersection_size": 19
+    },
+    {
+      "state": 4,
+      "seconds": 7.111915739000324,
+      "sent_bytes_all_roles": 1043334,
+      "communication_MB_decimal": 1.043334,
+      "correct": true,
+      "intersection_size": 20
+    },
+    {
+      "state": 5,
+      "seconds": 7.174941967999985,
+      "sent_bytes_all_roles": 1043334,
+      "communication_MB_decimal": 1.043334,
+      "correct": true,
+      "intersection_size": 21
+    },
+    {
+      "state": 6,
+      "seconds": 7.164650531999541,
+      "sent_bytes_all_roles": 1043334,
+      "communication_MB_decimal": 1.043334,
+      "correct": true,
+      "intersection_size": 22
+    },
+    {
+      "state": 7,
+      "seconds": 7.13165850400037,
+      "sent_bytes_all_roles": 1043340,
+      "communication_MB_decimal": 1.04334,
+      "correct": true,
+      "intersection_size": 23
+    },
+    {
+      "state": 8,
+      "seconds": 4.191966817999855,
+      "sent_bytes_all_roles": 806537,
+      "communication_MB_decimal": 0.806537,
+      "correct": true,
+      "intersection_size": 24
+    }
+  ],
+  "environment": {
+    "python": "3.12.12 (main, Feb 24 2026, 20:29:11) [GCC 12.2.0]",
+    "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.36"
+  },
+  "exit_codes": {
+    "CS": 0,
+    "S": 0,
+    "R": 0
+  },
+  "notes": [
+    "Research reference backend; not security audited.",
+    "Real Paillier, DH base OT, IKNP extension, garbled singleton equality.",
+    "No cleartext equality shortcut or ideal OT in measured protocol.",
+    "d=0 includes keygen, OT setup, cache exchange and masked cloud response.",
+    "Updates include refresh, matching, OT, communication and output recovery.",
+    "JSON/hex wire overhead and length frames included; MB=10^6 bytes.",
+    "Authenticated channels assumed; loopback TCP is not remote-deployment ready.",
+    "Inputs and plaintext verification oracle belong to the test harness only."
+  ],
+  "source_sha256": {
+    "__init__.py": "e057a2b057900e7535b469eba041f4d1a7668a21852e47ac3d03418540589816",
+    "channel.py": "68d416252244c1685920c9053f5f9892988e008858baa5e34e1cbff97a244926",
+    "crypto.py": "10cd910349e54f16855a5134719db3d99cc0275c447e72f9183f313f70ccdda7",
+    "experiment.py": "d2dcfafdb0a1a7dc086dbadd6fb96056984799e230b76f3ba01123e8b75601e9",
+    "network.py": "30b8afcb827f5c38dc0f09c39f73ff40183bea1b2b215eaa41020fbb52581668",
+    "paperbench.py": "0b875c5fbc5c981054442ff68efa4196eedd10ff4cf42d4afc531a9ffadb15f0",
+    "private.py": "996d5ee54b2fa44d2993e09a986beb490d5937ecfd3e07ec5f7902a03d3f0feb",
+    "role.py": "cde7f44e23288ed78a7e09e7978c9b8d2dad69b10e96c57c4223bb8365f79e4f"
+  }
+}

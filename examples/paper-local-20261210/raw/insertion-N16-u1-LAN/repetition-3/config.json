@@ -1,0 +1,13 @@
+{
+  "security_bits": 128,
+  "paillier_bits": 3072,
+  "nmax": 48,
+  "delta": 63,
+  "m": 3,
+  "days": 8,
+  "hash_seed": "1b37236b7b3bd5438646629c3693473ac7a9799a0b62aa8c65943416d86ceffb",
+  "peer_port": 50823,
+  "cloud_port": 45209,
+  "network": "LAN",
+  "backend": "python-paillier-yao-iknp-v2-karatsuba"
+}

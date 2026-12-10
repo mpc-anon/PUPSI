@@ -1,0 +1,150 @@
+[
+  {
+    "role": "R",
+    "state": 0,
+    "seconds": 46.155377426000086,
+    "sent_bytes": 724864,
+    "process_peak_rss_mb": 28.8359375,
+    "components": {
+      "key_generation_seconds": 1.805088460999741,
+      "base_ot_setup_wall_seconds": 0.2704527969999617,
+      "initial_polynomials_and_cache_encryption_seconds": 4.5377444370001285,
+      "cloud_upload_encryption_seconds": 4.598505595999995,
+      "cloud_response_recovery_seconds": 8.699499805999949
+    },
+    "intersection": [
+      "0150257292c54898bf795d4e3022cbf4",
+      "3678a9c108c6d7db033d678b99a760a4",
+      "6e20415cb9746f5fe3226a682f869f72",
+      "70927d98b51c49721956693ff5f3a7b1"
+    ]
+  },
+  {
+    "role": "R",
+    "state": 1,
+    "seconds": 3.113961634000134,
+    "sent_bytes": 128949,
+    "process_peak_rss_mb": 28.8359375,
+    "components": {
+      "refresh_local_seconds": 1.4581677979999768,
+      "refreshed_buckets": 1,
+      "match_decryption_seconds": 0.02226788999951168,
+      "private_match_wall_seconds": 0.013288980999732303,
+      "encrypted_evaluation_and_mask_seconds": 9.625000075175194e-06
+    },
+    "intersection": [
+      "3678a9c108c6d7db033d678b99a760a4",
+      "70927d98b51c49721956693ff5f3a7b1"
+    ]
+  },
+  {
+    "role": "R",
+    "state": 2,
+    "seconds": 3.1909941849999086,
+    "sent_bytes": 128967,
+    "process_peak_rss_mb": 28.8359375,
+    "components": {
+      "refresh_local_seconds": 1.4915582930007076,
+      "refreshed_buckets": 1,
+      "match_decryption_seconds": 0.022490715999992972,
+      "private_match_wall_seconds": 0.013114041999870096,
+      "encrypted_evaluation_and_mask_seconds": 1.012700022329227e-05
+    },
+    "intersection": [
+      "3678a9c108c6d7db033d678b99a760a4",
+      "70927d98b51c49721956693ff5f3a7b1"
+    ]
+  },
+  {
+    "role": "R",
+    "state": 3,
+    "seconds": 3.1460475819999374,
+    "sent_bytes": 128962,
+    "process_peak_rss_mb": 28.8359375,
+    "components": {
+      "refresh_local_seconds": 1.4780180480001945,
+      "refreshed_buckets": 1,
+      "match_decryption_seconds": 0.023934378999911132,
+      "private_match_wall_seconds": 0.013898170999709691,
+      "encrypted_evaluation_and_mask_seconds": 9.426999895367771e-06
+    },
+    "intersection": [
+      "70927d98b51c49721956693ff5f3a7b1"
+    ]
+  },
+  {
+    "role": "R",
+    "state": 4,
+    "seconds": 3.1613382310001725,
+    "sent_bytes": 128955,
+    "process_peak_rss_mb": 28.8359375,
+    "components": {
+      "refresh_local_seconds": 1.4820929560000877,
+      "refreshed_buckets": 1,
+      "match_decryption_seconds": 0.024258685000404512,
+      "private_match_wall_seconds": 0.01313620200016885,
+      "encrypted_evaluation_and_mask_seconds": 8.505000096192816e-06
+    },
+    "intersection": []
+  },
+  {
+    "role": "R",
+    "state": 5,
+    "seconds": 3.2126354110000648,
+    "sent_bytes": 128946,
+    "process_peak_rss_mb": 28.8359375,
+    "components": {
+      "refresh_local_seconds": 1.4875376160002816,
+      "refreshed_buckets": 1,
+      "match_decryption_seconds": 0.027043848000175785,
+      "private_match_wall_seconds": 0.016397626000070886,
+      "encrypted_evaluation_and_mask_seconds": 1.5598000118188793e-05
+    },
+    "intersection": []
+  },
+  {
+    "role": "R",
+    "state": 6,
+    "seconds": 3.1888047420002295,
+    "sent_bytes": 128954,
+    "process_peak_rss_mb": 28.8359375,
+    "components": {
+      "refresh_local_seconds": 1.4942870840004616,
+      "refreshed_buckets": 1,
+      "match_decryption_seconds": 0.022885417000452435,
+      "private_match_wall_seconds": 0.0132943929997964,
+      "encrypted_evaluation_and_mask_seconds": 7.912999990367098e-06
+    },
+    "intersection": []
+  },
+  {
+    "role": "R",
+    "state": 7,
+    "seconds": 3.1884420269998373,
+    "sent_bytes": 128969,
+    "process_peak_rss_mb": 28.8359375,
+    "components": {
+      "refresh_local_seconds": 1.5012444340000002,
+      "refreshed_buckets": 1,
+      "match_decryption_seconds": 0.022852347000025475,
+      "private_match_wall_seconds": 0.013237724999726197,
+      "encrypted_evaluation_and_mask_seconds": 7.927999831736088e-06
+    },
+    "intersection": []
+  },
+  {
+    "role": "R",
+    "state": 8,
+    "seconds": 3.196394127000076,
+    "sent_bytes": 128950,
+    "process_peak_rss_mb": 28.8359375,
+    "components": {
+      "refresh_local_seconds": 1.4982394749999912,
+      "refreshed_buckets": 1,
+      "match_decryption_seconds": 0.023988537999684922,
+      "private_match_wall_seconds": 0.013679550000233576,
+      "encrypted_evaluation_and_mask_seconds": 8.162000085576437e-06
+    },
+    "intersection": []
+  }
+]

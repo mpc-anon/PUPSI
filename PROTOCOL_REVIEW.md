@@ -20,6 +20,10 @@ proof, constant-time audit or production certification.
 | Receiver metadata to S | Separate R deletion/insertion index sets; R insertion count; no explicit R deletion count | Source trace; fixed-size encrypted vectors |
 | Fixed-history hashing model | Histories are written before public hash seed is sampled; no hidden overflow retries | Harness and saved inputs/configurations |
 
+Bucket arrays use zero-based indices internally; manuscript index j equals
+the code index plus one. Candidate circuit positions likewise implement the
+public singleton index implicitly rather than comparing a serialized index.
+
 ## Issues corrected before the final paper-local data batch
 
 1. Initial code rebuilt a whole-set encoding map during matching and checked

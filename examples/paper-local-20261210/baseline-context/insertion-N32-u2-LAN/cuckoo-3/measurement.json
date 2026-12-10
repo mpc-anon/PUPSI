@@ -1,0 +1,25 @@
+{
+  "case": "insertion-N32-u2-LAN",
+  "protocol": "cuckoo",
+  "repetition": 3,
+  "days": 8,
+  "mean_update_seconds": 0.006025,
+  "mean_update_MB_decimal_approx": 0.090308608,
+  "daily_delta_counts_verified": true,
+  "full_intersection_values_independently_verified": false,
+  "author_timer_source_precision": "cumulative milliseconds printed to 0.1ms",
+  "author_comm_source_precision": "total MiB printed to 0.001 MiB",
+  "identical_inputs_sha256": {
+    "S": "bb5e74d8056b8b8ceac65ade658865072602388e1fa2c9f42af61f96c89ef4f9",
+    "R": "7473888c8d55727e985367a6ae063245c661778493d47c08a43f3ad48a22fe51"
+  },
+  "image": "ghcr.io/qqqqyyy/fastupsi@sha256:47610af00af65d354f8523305ab8bb61649d53bece2fcc7b989ce9c2f94da586",
+  "exit_status": "party0=0 party1=0",
+  "comparison_limitations": [
+    "PUPSI Python vs author C++",
+    "one-sided vs two-sided output",
+    "PUPSI statistical target 128 vs author declared 40",
+    "bucket-index update leakage differs",
+    "different serialization and byte counters; approximate communication conversion"
+  ]
+}

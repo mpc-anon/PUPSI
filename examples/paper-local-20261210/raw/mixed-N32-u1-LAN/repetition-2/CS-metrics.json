@@ -1,0 +1,13 @@
+[
+  {
+    "role": "CS",
+    "state": 0,
+    "seconds": 37.0495621150003,
+    "sent_bytes": 704929,
+    "process_peak_rss_mb": 28.2734375,
+    "components": {
+      "encrypted_convolution_seconds": 16.93894956699978,
+      "cloud_masks_seconds": 8.847007158999986
+    }
+  }
+]

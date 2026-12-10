@@ -74,6 +74,15 @@ def main():
     docker('run', '-d', '--name', CONTAINER, '--cap-add', 'NET_ADMIN', IMAGE, 'sleep', 'infinity')
     try:
         docker('cp', str(Path(__file__).with_name('fastupsi-run.sh')), CONTAINER + ':/tmp/fastupsi-run.sh')
+        docker('cp', str(Path(__file__).parents[1] / 'pupsi' / 'network.py'), CONTAINER + ':/tmp/network_probe.py')
+        provenance = docker('exec', CONTAINER, 'sha256sum', '/home/fastupsi/build/frontend/main',
+                            '/home/fastupsi/upsi/party.h', '/home/fastupsi/frontend/main.cpp')
+        (output / 'author-binary-source-sha256.txt').write_text(provenance)
+        docker('exec', CONTAINER, 'bash', '-lc', 'cd /home/fastupsi && ./network_setup.sh on 0.1 1000')
+        network = docker('exec', CONTAINER, 'python3', '-c',
+                         'import sys,json;sys.path.insert(0,"/tmp");from network_probe import probe;print(json.dumps(probe("LAN")))')
+        (output / 'network-LAN.json').write_text(network)
+        docker('exec', CONTAINER, 'bash', '-lc', 'cd /home/fastupsi && ./network_setup.sh off')
         for workload in ('insertion', 'deletion'):
             for batch in (1, 2):
                 case = f'{workload}-N32-u{batch}-LAN'
@@ -89,7 +98,17 @@ def main():
                             file = dest / f'party{i}.txt'
                             file.write_bytes(data_file(history, initial_intersection))
                             docker('cp', file, f'{CONTAINER}:/home/fastupsi/build/party{i}.txt')
-                        status = docker('exec', CONTAINER, 'bash', '/tmp/fastupsi-run.sh', protocol, workload, 'LAN')
+                        try:
+                            status = docker('exec', CONTAINER, 'bash', '/tmp/fastupsi-run.sh', protocol, workload, 'LAN')
+                        except subprocess.CalledProcessError as error:
+                            for i in (0, 1):
+                                docker('cp', f'{CONTAINER}:/tmp/pupsi-baseline-p{i}.log', dest / f'party{i}.log')
+                            (output / 'failure.json').write_text(json.dumps({
+                                'case': case, 'protocol': protocol, 'repetition': rep,
+                                'returncode': error.returncode, 'output': error.output,
+                                'completed_partial_rows': rows,
+                                'status': 'incomplete; no complete baseline ranking'}, indent=2))
+                            raise
                         for i in (0, 1):
                             docker('cp', f'{CONTAINER}:/tmp/pupsi-baseline-p{i}.log', dest / f'party{i}.log')
                         log = (dest / 'party0.log').read_text()
@@ -97,7 +116,7 @@ def main():
                             observed = [[int(a), int(b)] for _, a, b in re.findall(r'\[Day (\d+)\]: -(\d+), \+(\d+)', (dest / f'party{i}.log').read_text())]
                             if observed != truth:
                                 raise AssertionError(f'baseline daily-count mismatch in {dest}, party {i}: {observed} != {truth}')
-                        times = re.findall(r'^day\s+7\s+([0-9.]+)', log, re.M)
+                        times = re.findall(r'^day\s+7(?:0{3})?\s+([0-9.]+)', log, re.M)
                         communication = re.findall(r'\[Comm\.\(MB\)\].*total = ([0-9.]+)', log)
                         if len(times) != 1 or len(communication) != 1:
                             raise ValueError('cannot parse author performance log')

@@ -1,0 +1,443 @@
+2026-12-10T13:11:29.532013363Z START warmup repetition=0 output=results/paper-local-20261210-final/excluded-warmup
+2026-12-10T13:13:02.054030361Z PASS results/paper-local-20261210-final/excluded-warmup: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:13:02.054089319Z   state=0 time=47.4803s comm=2.160890MB intersection=8
+2026-12-10T13:13:02.054096660Z   state=1 time=5.0004s comm=0.783580MB intersection=7
+2026-12-10T13:13:02.054098118Z   state=2 time=5.0943s comm=0.783589MB intersection=6
+2026-12-10T13:13:02.054099556Z   state=3 time=6.7670s comm=0.902011MB intersection=6
+2026-12-10T13:13:02.054100694Z   state=4 time=6.6266s comm=0.902024MB intersection=4
+2026-12-10T13:13:02.054101775Z   state=5 time=6.4963s comm=0.902036MB intersection=4
+2026-12-10T13:13:02.054102870Z   state=6 time=6.5189s comm=0.902026MB intersection=4
+2026-12-10T13:13:02.054103964Z   state=7 time=5.0106s comm=0.783588MB intersection=4
+2026-12-10T13:13:02.054105067Z   state=8 time=5.0581s comm=0.783569MB intersection=4
+2026-12-10T13:13:02.054109571Z START mixed-N32-u1-LAN repetition=2 output=results/paper-local-20261210-final/mixed-N32-u1-LAN/repetition-2
+2026-12-10T13:14:35.449050123Z PASS results/paper-local-20261210-final/mixed-N32-u1-LAN/repetition-2: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:14:35.449098956Z   state=0 time=45.8227s comm=2.160471MB intersection=16
+2026-12-10T13:14:35.449101992Z   state=1 time=6.5291s comm=0.901958MB intersection=15
+2026-12-10T13:14:35.449104059Z   state=2 time=6.5118s comm=0.901949MB intersection=15
+2026-12-10T13:14:35.449105850Z   state=3 time=6.2965s comm=0.901934MB intersection=16
+2026-12-10T13:14:35.449107690Z   state=4 time=4.9250s comm=0.783509MB intersection=16
+2026-12-10T13:14:35.449109453Z   state=5 time=4.9477s comm=0.783508MB intersection=16
+2026-12-10T13:14:35.449111192Z   state=6 time=6.4356s comm=0.901940MB intersection=14
+2026-12-10T13:14:35.449113186Z   state=7 time=6.4443s comm=0.901909MB intersection=14
+2026-12-10T13:14:35.449115065Z   state=8 time=6.2833s comm=0.901928MB intersection=13
+2026-12-10T13:14:35.453045328Z PROGRESS 1/36
+2026-12-10T13:14:35.453067477Z START insertion-N16-u1-LAN repetition=3 output=results/paper-local-20261210-final/insertion-N16-u1-LAN/repetition-3
+2026-12-10T13:15:52.930134204Z PASS results/paper-local-20261210-final/insertion-N16-u1-LAN/repetition-3: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:15:52.930198018Z   state=0 time=51.3078s comm=2.160349MB intersection=8
+2026-12-10T13:15:52.930204359Z   state=1 time=3.3350s comm=0.522140MB intersection=9
+2026-12-10T13:15:52.930205898Z   state=2 time=3.3204s comm=0.522146MB intersection=9
+2026-12-10T13:15:52.930207115Z   state=3 time=3.3095s comm=0.522126MB intersection=10
+2026-12-10T13:15:52.930208252Z   state=4 time=3.3122s comm=0.522142MB intersection=10
+2026-12-10T13:15:52.930209350Z   state=5 time=3.4203s comm=0.522136MB intersection=11
+2026-12-10T13:15:52.930220038Z   state=6 time=3.3122s comm=0.522139MB intersection=11
+2026-12-10T13:15:52.930220988Z   state=7 time=3.3276s comm=0.522139MB intersection=12
+2026-12-10T13:15:52.930221849Z   state=8 time=3.3848s comm=0.522133MB intersection=12
+2026-12-10T13:15:52.936536046Z PROGRESS 2/36
+2026-12-10T13:15:52.936625701Z START deletion-N16-u1-LAN repetition=2 output=results/paper-local-20261210-final/deletion-N16-u1-LAN/repetition-2
+2026-12-10T13:17:06.379311378Z PASS results/paper-local-20261210-final/deletion-N16-u1-LAN/repetition-2: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:17:06.379341441Z   state=0 time=49.4297s comm=2.160282MB intersection=8
+2026-12-10T13:17:06.379343399Z   state=1 time=3.2209s comm=0.379871MB intersection=6
+2026-12-10T13:17:06.379344845Z   state=2 time=3.2033s comm=0.379850MB intersection=6
+2026-12-10T13:17:06.379346020Z   state=3 time=3.2109s comm=0.379866MB intersection=5
+2026-12-10T13:17:06.379347209Z   state=4 time=3.1882s comm=0.379873MB intersection=5
+2026-12-10T13:17:06.379348275Z   state=5 time=3.2213s comm=0.379861MB intersection=3
+2026-12-10T13:17:06.379349433Z   state=6 time=3.1929s comm=0.379877MB intersection=1
+2026-12-10T13:17:06.379350498Z   state=7 time=3.1846s comm=0.379868MB intersection=1
+2026-12-10T13:17:06.379351586Z   state=8 time=3.1758s comm=0.379855MB intersection=1
+2026-12-10T13:17:06.397845160Z PROGRESS 3/36
+2026-12-10T13:17:06.397914405Z START insertion-N8-u1-LAN repetition=2 output=results/paper-local-20261210-final/insertion-N8-u1-LAN/repetition-2
+2026-12-10T13:18:18.764298650Z PASS results/paper-local-20261210-final/insertion-N8-u1-LAN/repetition-2: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:18:18.764334909Z   state=0 time=46.2780s comm=2.160357MB intersection=4
+2026-12-10T13:18:18.764338070Z   state=1 time=3.4094s comm=0.522169MB intersection=5
+2026-12-10T13:18:18.764340113Z   state=2 time=3.3540s comm=0.522141MB intersection=5
+2026-12-10T13:18:18.764342036Z   state=3 time=3.3816s comm=0.522150MB intersection=6
+2026-12-10T13:18:18.764344092Z   state=4 time=3.3415s comm=0.522155MB intersection=6
+2026-12-10T13:18:18.764345933Z   state=5 time=3.3716s comm=0.522139MB intersection=7
+2026-12-10T13:18:18.764347914Z   state=6 time=3.3753s comm=0.522140MB intersection=7
+2026-12-10T13:18:18.764349877Z   state=7 time=3.3593s comm=0.522152MB intersection=8
+2026-12-10T13:18:18.764351785Z   state=8 time=3.3766s comm=0.522139MB intersection=8
+2026-12-10T13:18:18.769084447Z PROGRESS 4/36
+2026-12-10T13:18:18.769252356Z START deletion-N8-u1-LAN repetition=3 output=results/paper-local-20261210-final/deletion-N8-u1-LAN/repetition-3
+2026-12-10T13:19:29.084345537Z PASS results/paper-local-20261210-final/deletion-N8-u1-LAN/repetition-3: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:19:29.084388303Z   state=0 time=46.1555s comm=2.160834MB intersection=4
+2026-12-10T13:19:29.084406723Z   state=1 time=3.1140s comm=0.379880MB intersection=2
+2026-12-10T13:19:29.084408931Z   state=2 time=3.1910s comm=0.379902MB intersection=2
+2026-12-10T13:19:29.084410722Z   state=3 time=3.1462s comm=0.379892MB intersection=1
+2026-12-10T13:19:29.084412416Z   state=4 time=3.1613s comm=0.379888MB intersection=0
+2026-12-10T13:19:29.084414322Z   state=5 time=3.2127s comm=0.379879MB intersection=0
+2026-12-10T13:19:29.084416113Z   state=6 time=3.1888s comm=0.379885MB intersection=0
+2026-12-10T13:19:29.084417745Z   state=7 time=3.1885s comm=0.379907MB intersection=0
+2026-12-10T13:19:29.084419432Z   state=8 time=3.1964s comm=0.379876MB intersection=0
+2026-12-10T13:19:29.088896210Z PROGRESS 5/36
+2026-12-10T13:19:29.089069767Z START insertion-N32-u1-LAN repetition=1 output=results/paper-local-20261210-final/insertion-N32-u1-LAN/repetition-1
+2026-12-10T13:20:40.957611162Z PASS results/paper-local-20261210-final/insertion-N32-u1-LAN/repetition-1: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:20:40.957641299Z   state=0 time=45.9129s comm=2.160352MB intersection=16
+2026-12-10T13:20:40.957643234Z   state=1 time=3.3335s comm=0.522158MB intersection=17
+2026-12-10T13:20:40.957644472Z   state=2 time=3.3592s comm=0.522169MB intersection=17
+2026-12-10T13:20:40.957645580Z   state=3 time=3.3597s comm=0.522185MB intersection=18
+2026-12-10T13:20:40.957646757Z   state=4 time=3.3430s comm=0.522168MB intersection=18
+2026-12-10T13:20:40.957647841Z   state=5 time=3.3732s comm=0.522181MB intersection=19
+2026-12-10T13:20:40.957649140Z   state=6 time=3.3449s comm=0.522151MB intersection=19
+2026-12-10T13:20:40.957650242Z   state=7 time=3.3297s comm=0.522154MB intersection=20
+2026-12-10T13:20:40.957651353Z   state=8 time=3.3666s comm=0.522184MB intersection=20
+2026-12-10T13:20:40.961659742Z PROGRESS 6/36
+2026-12-10T13:20:40.961822448Z START deletion-N32-u1-LAN repetition=3 output=results/paper-local-20261210-final/deletion-N32-u1-LAN/repetition-3
+2026-12-10T13:21:53.814096052Z PASS results/paper-local-20261210-final/deletion-N32-u1-LAN/repetition-3: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:21:53.814183948Z   state=0 time=48.5091s comm=2.160559MB intersection=16
+2026-12-10T13:21:53.814189360Z   state=1 time=3.1809s comm=0.379864MB intersection=14
+2026-12-10T13:21:53.814191793Z   state=2 time=3.1179s comm=0.379857MB intersection=13
+2026-12-10T13:21:53.814193872Z   state=3 time=3.1329s comm=0.379876MB intersection=11
+2026-12-10T13:21:53.814195905Z   state=4 time=3.1422s comm=0.379863MB intersection=10
+2026-12-10T13:21:53.814197880Z   state=5 time=3.1458s comm=0.379851MB intersection=9
+2026-12-10T13:21:53.814199873Z   state=6 time=3.1205s comm=0.379865MB intersection=9
+2026-12-10T13:21:53.814202378Z   state=7 time=3.1595s comm=0.379860MB intersection=9
+2026-12-10T13:21:53.814277489Z   state=8 time=3.1345s comm=0.379869MB intersection=9
+2026-12-10T13:21:53.818983721Z PROGRESS 7/36
+2026-12-10T13:21:53.819009883Z START insertion-N8-u1-LAN repetition=1 output=results/paper-local-20261210-final/insertion-N8-u1-LAN/repetition-1
+2026-12-10T13:23:05.759495114Z PASS results/paper-local-20261210-final/insertion-N8-u1-LAN/repetition-1: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:23:05.759525540Z   state=0 time=46.1586s comm=2.160736MB intersection=4
+2026-12-10T13:23:05.759527697Z   state=1 time=3.3967s comm=0.522221MB intersection=5
+2026-12-10T13:23:05.759529055Z   state=2 time=3.3263s comm=0.522213MB intersection=5
+2026-12-10T13:23:05.759530322Z   state=3 time=3.3648s comm=0.522194MB intersection=6
+2026-12-10T13:23:05.759531433Z   state=4 time=3.2791s comm=0.522221MB intersection=6
+2026-12-10T13:23:05.759532541Z   state=5 time=3.2509s comm=0.522184MB intersection=7
+2026-12-10T13:23:05.759533640Z   state=6 time=3.2930s comm=0.522204MB intersection=7
+2026-12-10T13:23:05.759534740Z   state=7 time=3.4167s comm=0.522218MB intersection=8
+2026-12-10T13:23:05.759535870Z   state=8 time=3.3785s comm=0.522188MB intersection=8
+2026-12-10T13:23:05.765770240Z PROGRESS 8/36
+2026-12-10T13:23:05.765981681Z START deletion-N32-u2-LAN repetition=1 output=results/paper-local-20261210-final/deletion-N32-u2-LAN/repetition-1
+2026-12-10T13:24:34.052720355Z PASS results/paper-local-20261210-final/deletion-N32-u2-LAN/repetition-1: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:24:34.052760698Z   state=0 time=46.0807s comm=2.160503MB intersection=16
+2026-12-10T13:24:34.052764197Z   state=1 time=4.6887s comm=0.640544MB intersection=14
+2026-12-10T13:24:34.052767007Z   state=2 time=4.7590s comm=0.640503MB intersection=12
+2026-12-10T13:24:34.052769360Z   state=3 time=3.4184s comm=0.522099MB intersection=12
+2026-12-10T13:24:34.052771645Z   state=4 time=6.4179s comm=0.758903MB intersection=9
+2026-12-10T13:24:34.052773724Z   state=5 time=4.9190s comm=0.640499MB intersection=7
+2026-12-10T13:24:34.052775796Z   state=6 time=6.2902s comm=0.758924MB intersection=5
+2026-12-10T13:24:34.052777898Z   state=7 time=6.2365s comm=0.758929MB intersection=5
+2026-12-10T13:24:34.052779986Z   state=8 time=6.3265s comm=0.758931MB intersection=4
+2026-12-10T13:24:34.058135172Z PROGRESS 9/36
+2026-12-10T13:24:34.058289573Z START deletion-N8-u1-LAN repetition=1 output=results/paper-local-20261210-final/deletion-N8-u1-LAN/repetition-1
+2026-12-10T13:25:49.120158355Z PASS results/paper-local-20261210-final/deletion-N8-u1-LAN/repetition-1: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:25:49.120195674Z   state=0 time=51.1337s comm=2.160394MB intersection=4
+2026-12-10T13:25:49.120197592Z   state=1 time=3.1508s comm=0.379882MB intersection=3
+2026-12-10T13:25:49.120198710Z   state=2 time=3.1731s comm=0.379877MB intersection=3
+2026-12-10T13:25:49.120210289Z   state=3 time=3.1587s comm=0.379872MB intersection=3
+2026-12-10T13:25:49.120211183Z   state=4 time=3.1330s comm=0.379865MB intersection=2
+2026-12-10T13:25:49.120211987Z   state=5 time=3.1352s comm=0.379883MB intersection=2
+2026-12-10T13:25:49.120212883Z   state=6 time=3.1740s comm=0.379882MB intersection=0
+2026-12-10T13:25:49.120213686Z   state=7 time=3.1329s comm=0.379866MB intersection=0
+2026-12-10T13:25:49.120214509Z   state=8 time=3.0483s comm=0.379878MB intersection=0
+2026-12-10T13:25:49.124964811Z PROGRESS 10/36
+2026-12-10T13:25:49.125737960Z START deletion-N32-u1-LAN repetition=2 output=results/paper-local-20261210-final/deletion-N32-u1-LAN/repetition-2
+2026-12-10T13:27:01.972667755Z PASS results/paper-local-20261210-final/deletion-N32-u1-LAN/repetition-2: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:27:01.972711169Z   state=0 time=48.5552s comm=2.160135MB intersection=16
+2026-12-10T13:27:01.972715223Z   state=1 time=3.1502s comm=0.379809MB intersection=14
+2026-12-10T13:27:01.972717971Z   state=2 time=3.1420s comm=0.379821MB intersection=14
+2026-12-10T13:27:01.972720531Z   state=3 time=3.1305s comm=0.379830MB intersection=13
+2026-12-10T13:27:01.972727898Z   state=4 time=3.1306s comm=0.379807MB intersection=12
+2026-12-10T13:27:01.972730694Z   state=5 time=3.1759s comm=0.379815MB intersection=10
+2026-12-10T13:27:01.972733403Z   state=6 time=3.1500s comm=0.379828MB intersection=9
+2026-12-10T13:27:01.972736057Z   state=7 time=3.1235s comm=0.379837MB intersection=7
+2026-12-10T13:27:01.972738669Z   state=8 time=3.3094s comm=0.379799MB intersection=7
+2026-12-10T13:27:01.977637942Z PROGRESS 11/36
+2026-12-10T13:27:01.978016884Z START insertion-N32-u2-LAN repetition=2 output=results/paper-local-20261210-final/insertion-N32-u2-LAN/repetition-2
+2026-12-10T13:28:29.117045966Z PASS results/paper-local-20261210-final/insertion-N32-u2-LAN/repetition-2: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:28:29.117153228Z   state=0 time=48.3195s comm=2.160918MB intersection=16
+2026-12-10T13:28:29.117156024Z   state=1 time=5.2100s comm=0.925013MB intersection=17
+2026-12-10T13:28:29.117157368Z   state=2 time=3.7121s comm=0.806584MB intersection=18
+2026-12-10T13:28:29.117158514Z   state=3 time=3.7429s comm=0.806601MB intersection=19
+2026-12-10T13:28:29.117159623Z   state=4 time=5.1559s comm=0.925051MB intersection=20
+2026-12-10T13:28:29.117181149Z   state=5 time=6.6947s comm=1.043479MB intersection=21
+2026-12-10T13:28:29.117182817Z   state=6 time=5.1697s comm=0.925030MB intersection=22
+2026-12-10T13:28:29.117184066Z   state=7 time=6.6942s comm=1.043463MB intersection=23
+2026-12-10T13:28:29.117185723Z   state=8 time=3.7289s comm=0.806589MB intersection=24
+2026-12-10T13:28:29.121484840Z PROGRESS 12/36
+2026-12-10T13:28:29.121611331Z START insertion-N8-u1-LAN repetition=3 output=results/paper-local-20261210-final/insertion-N8-u1-LAN/repetition-3
+2026-12-10T13:29:44.195169731Z PASS results/paper-local-20261210-final/insertion-N8-u1-LAN/repetition-3: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:29:44.195198723Z   state=0 time=49.0151s comm=2.160134MB intersection=4
+2026-12-10T13:29:44.195200440Z   state=1 time=3.4122s comm=0.522118MB intersection=5
+2026-12-10T13:29:44.195201690Z   state=2 time=3.3838s comm=0.522145MB intersection=5
+2026-12-10T13:29:44.195202898Z   state=3 time=3.3630s comm=0.522095MB intersection=6
+2026-12-10T13:29:44.195204097Z   state=4 time=3.3486s comm=0.522122MB intersection=6
+2026-12-10T13:29:44.195205311Z   state=5 time=3.3341s comm=0.522133MB intersection=7
+2026-12-10T13:29:44.195206759Z   state=6 time=3.3142s comm=0.522124MB intersection=7
+2026-12-10T13:29:44.195207975Z   state=7 time=3.3847s comm=0.522139MB intersection=8
+2026-12-10T13:29:44.195209178Z   state=8 time=3.3188s comm=0.522123MB intersection=8
+2026-12-10T13:29:44.200592688Z PROGRESS 13/36
+2026-12-10T13:29:44.200794001Z START deletion-N32-u2-LAN repetition=2 output=results/paper-local-20261210-final/deletion-N32-u2-LAN/repetition-2
+2026-12-10T13:31:12.922418907Z PASS results/paper-local-20261210-final/deletion-N32-u2-LAN/repetition-2: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:31:12.922468193Z   state=0 time=46.3680s comm=2.160596MB intersection=16
+2026-12-10T13:31:12.922470188Z   state=1 time=4.7715s comm=0.640564MB intersection=13
+2026-12-10T13:31:12.922471400Z   state=2 time=4.7836s comm=0.640589MB intersection=10
+2026-12-10T13:31:12.922472570Z   state=3 time=6.2244s comm=0.759022MB intersection=7
+2026-12-10T13:31:12.922473719Z   state=4 time=6.2352s comm=0.759007MB intersection=5
+2026-12-10T13:31:12.922474796Z   state=5 time=4.7467s comm=0.640564MB intersection=5
+2026-12-10T13:31:12.922475905Z   state=6 time=6.2543s comm=0.758981MB intersection=5
+2026-12-10T13:31:12.922477148Z   state=7 time=4.8075s comm=0.640558MB intersection=3
+2026-12-10T13:31:12.922478352Z   state=8 time=4.8232s comm=0.640560MB intersection=1
+2026-12-10T13:31:12.928414392Z PROGRESS 14/36
+2026-12-10T13:31:12.928449289Z START insertion-N32-u1-LAN repetition=3 output=results/paper-local-20261210-final/insertion-N32-u1-LAN/repetition-3
+2026-12-10T13:32:27.013464437Z PASS results/paper-local-20261210-final/insertion-N32-u1-LAN/repetition-3: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:32:27.013502827Z   state=0 time=48.1041s comm=2.160453MB intersection=16
+2026-12-10T13:32:27.013504945Z   state=1 time=3.3313s comm=0.522182MB intersection=17
+2026-12-10T13:32:27.013506129Z   state=2 time=3.3140s comm=0.522180MB intersection=17
+2026-12-10T13:32:27.013507232Z   state=3 time=3.3263s comm=0.522180MB intersection=18
+2026-12-10T13:32:27.013508315Z   state=4 time=3.2598s comm=0.522195MB intersection=18
+2026-12-10T13:32:27.013519880Z   state=5 time=3.2117s comm=0.522192MB intersection=19
+2026-12-10T13:32:27.013520840Z   state=6 time=3.2644s comm=0.522182MB intersection=19
+2026-12-10T13:32:27.013521686Z   state=7 time=3.3118s comm=0.522170MB intersection=20
+2026-12-10T13:32:27.013522534Z   state=8 time=3.3640s comm=0.522167MB intersection=20
+2026-12-10T13:32:27.018257710Z PROGRESS 15/36
+2026-12-10T13:32:27.018442954Z START insertion-N32-u2-LAN repetition=3 output=results/paper-local-20261210-final/insertion-N32-u2-LAN/repetition-3
+2026-12-10T13:33:55.189449315Z PASS results/paper-local-20261210-final/insertion-N32-u2-LAN/repetition-3: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:33:55.189598193Z   state=0 time=46.0367s comm=2.160761MB intersection=16
+2026-12-10T13:33:55.189601499Z   state=1 time=3.7020s comm=0.806544MB intersection=17
+2026-12-10T13:33:55.189603675Z   state=2 time=6.6462s comm=1.043381MB intersection=18
+2026-12-10T13:33:55.189605477Z   state=3 time=5.1472s comm=0.924924MB intersection=19
+2026-12-10T13:33:55.189607230Z   state=4 time=5.3368s comm=0.924929MB intersection=20
+2026-12-10T13:33:55.189609019Z   state=5 time=5.1816s comm=0.924959MB intersection=21
+2026-12-10T13:33:55.189610779Z   state=6 time=6.6873s comm=1.043381MB intersection=22
+2026-12-10T13:33:55.189612540Z   state=7 time=5.1427s comm=0.924934MB intersection=23
+2026-12-10T13:33:55.189614310Z   state=8 time=5.1843s comm=0.924954MB intersection=24
+2026-12-10T13:33:55.200592288Z PROGRESS 16/36
+2026-12-10T13:33:55.200835783Z START insertion-N16-u1-LAN repetition=1 output=results/paper-local-20261210-final/insertion-N16-u1-LAN/repetition-1
+2026-12-10T13:35:08.236920553Z PASS results/paper-local-20261210-final/insertion-N16-u1-LAN/repetition-1: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:35:08.236968785Z   state=0 time=46.6648s comm=2.160248MB intersection=8
+2026-12-10T13:35:08.236970967Z   state=1 time=3.2264s comm=0.522130MB intersection=9
+2026-12-10T13:35:08.236972168Z   state=2 time=3.2475s comm=0.522141MB intersection=9
+2026-12-10T13:35:08.236973714Z   state=3 time=3.2889s comm=0.522127MB intersection=10
+2026-12-10T13:35:08.236974830Z   state=4 time=3.3066s comm=0.522130MB intersection=10
+2026-12-10T13:35:08.236975931Z   state=5 time=3.3037s comm=0.522123MB intersection=11
+2026-12-10T13:35:08.236977025Z   state=6 time=3.3338s comm=0.522150MB intersection=11
+2026-12-10T13:35:08.236978096Z   state=7 time=3.3803s comm=0.522135MB intersection=12
+2026-12-10T13:35:08.236979175Z   state=8 time=3.3136s comm=0.522130MB intersection=12
+2026-12-10T13:35:08.240589141Z PROGRESS 17/36
+2026-12-10T13:35:08.240605597Z START deletion-N32-u1-LAN repetition=1 output=results/paper-local-20261210-final/deletion-N32-u1-LAN/repetition-1
+2026-12-10T13:36:18.727950062Z PASS results/paper-local-20261210-final/deletion-N32-u1-LAN/repetition-1: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:36:18.728015689Z   state=0 time=45.9537s comm=2.160578MB intersection=16
+2026-12-10T13:36:18.728017776Z   state=1 time=3.2632s comm=0.379865MB intersection=15
+2026-12-10T13:36:18.728018736Z   state=2 time=3.1194s comm=0.379863MB intersection=15
+2026-12-10T13:36:18.728019565Z   state=3 time=3.2950s comm=0.379846MB intersection=14
+2026-12-10T13:36:18.728020406Z   state=4 time=3.1222s comm=0.379875MB intersection=13
+2026-12-10T13:36:18.728021637Z   state=5 time=3.0489s comm=0.379887MB intersection=12
+2026-12-10T13:36:18.728022478Z   state=6 time=3.0396s comm=0.379861MB intersection=10
+2026-12-10T13:36:18.728023442Z   state=7 time=3.0697s comm=0.379877MB intersection=10
+2026-12-10T13:36:18.728024284Z   state=8 time=3.0807s comm=0.379885MB intersection=10
+2026-12-10T13:36:18.732063816Z PROGRESS 18/36
+2026-12-10T13:36:18.732241233Z START mixed-N32-u1-LAN repetition=1 output=results/paper-local-20261210-final/mixed-N32-u1-LAN/repetition-1
+2026-12-10T13:37:50.227049341Z PASS results/paper-local-20261210-final/mixed-N32-u1-LAN/repetition-1: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:37:50.227105167Z   state=0 time=45.9061s comm=2.160878MB intersection=16
+2026-12-10T13:37:50.227106918Z   state=1 time=6.4541s comm=0.901939MB intersection=16
+2026-12-10T13:37:50.227108039Z   state=2 time=5.0045s comm=0.783570MB intersection=15
+2026-12-10T13:37:50.227109142Z   state=3 time=5.0445s comm=0.783569MB intersection=15
+2026-12-10T13:37:50.227110351Z   state=4 time=5.0158s comm=0.783558MB intersection=14
+2026-12-10T13:37:50.227111412Z   state=5 time=6.5251s comm=0.901982MB intersection=14
+2026-12-10T13:37:50.227112732Z   state=6 time=6.4958s comm=0.901950MB intersection=14
+2026-12-10T13:37:50.227113862Z   state=7 time=6.6018s comm=0.901955MB intersection=13
+2026-12-10T13:37:50.227114983Z   state=8 time=4.9958s comm=0.783579MB intersection=12
+2026-12-10T13:37:50.232133477Z PROGRESS 19/36
+2026-12-10T13:37:50.232157907Z START deletion-N8-u1-LAN repetition=2 output=results/paper-local-20261210-final/deletion-N8-u1-LAN/repetition-2
+2026-12-10T13:39:06.191720764Z PASS results/paper-local-20261210-final/deletion-N8-u1-LAN/repetition-2: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:39:06.191746917Z   state=0 time=51.7561s comm=2.160241MB intersection=4
+2026-12-10T13:39:06.191748836Z   state=1 time=3.1195s comm=0.379850MB intersection=3
+2026-12-10T13:39:06.191750048Z   state=2 time=3.2459s comm=0.379843MB intersection=3
+2026-12-10T13:39:06.191751227Z   state=3 time=3.0966s comm=0.379855MB intersection=2
+2026-12-10T13:39:06.191752304Z   state=4 time=3.1322s comm=0.379839MB intersection=1
+2026-12-10T13:39:06.191753473Z   state=5 time=3.1274s comm=0.379847MB intersection=1
+2026-12-10T13:39:06.191754570Z   state=6 time=3.1185s comm=0.379842MB intersection=1
+2026-12-10T13:39:06.191776057Z   state=7 time=3.1506s comm=0.379842MB intersection=1
+2026-12-10T13:39:06.191777362Z   state=8 time=3.1155s comm=0.379850MB intersection=0
+2026-12-10T13:39:06.196638027Z PROGRESS 20/36
+2026-12-10T13:39:06.196751439Z START insertion-N16-u1-LAN repetition=2 output=results/paper-local-20261210-final/insertion-N16-u1-LAN/repetition-2
+2026-12-10T13:40:20.001385127Z PASS results/paper-local-20261210-final/insertion-N16-u1-LAN/repetition-2: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:40:20.001425789Z   state=0 time=47.5668s comm=2.160639MB intersection=8
+2026-12-10T13:40:20.001430542Z   state=1 time=3.3273s comm=0.522182MB intersection=9
+2026-12-10T13:40:20.001433186Z   state=2 time=3.3326s comm=0.522188MB intersection=9
+2026-12-10T13:40:20.001435665Z   state=3 time=3.3706s comm=0.522195MB intersection=10
+2026-12-10T13:40:20.001437999Z   state=4 time=3.2552s comm=0.522185MB intersection=10
+2026-12-10T13:40:20.001440327Z   state=5 time=3.2142s comm=0.522167MB intersection=11
+2026-12-10T13:40:20.001442714Z   state=6 time=3.3067s comm=0.522188MB intersection=11
+2026-12-10T13:40:20.001445054Z   state=7 time=3.5752s comm=0.522165MB intersection=12
+2026-12-10T13:40:20.001447463Z   state=8 time=3.2937s comm=0.522176MB intersection=12
+2026-12-10T13:40:20.007332558Z PROGRESS 21/36
+2026-12-10T13:40:20.007494730Z START insertion-N32-u1-LAN repetition=2 output=results/paper-local-20261210-final/insertion-N32-u1-LAN/repetition-2
+2026-12-10T13:41:33.726676235Z PASS results/paper-local-20261210-final/insertion-N32-u1-LAN/repetition-2: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:41:33.726706815Z   state=0 time=47.0802s comm=2.160703MB intersection=16
+2026-12-10T13:41:33.726708714Z   state=1 time=3.2369s comm=0.522163MB intersection=17
+2026-12-10T13:41:33.726709973Z   state=2 time=3.3222s comm=0.522178MB intersection=17
+2026-12-10T13:41:33.726711079Z   state=3 time=3.3082s comm=0.522173MB intersection=18
+2026-12-10T13:41:33.726712155Z   state=4 time=3.3382s comm=0.522179MB intersection=18
+2026-12-10T13:41:33.726713231Z   state=5 time=3.3963s comm=0.522188MB intersection=19
+2026-12-10T13:41:33.726714297Z   state=6 time=3.3303s comm=0.522191MB intersection=19
+2026-12-10T13:41:33.726715359Z   state=7 time=3.3384s comm=0.522176MB intersection=20
+2026-12-10T13:41:33.726716452Z   state=8 time=3.3906s comm=0.522186MB intersection=20
+2026-12-10T13:41:33.730871954Z PROGRESS 22/36
+2026-12-10T13:41:33.731188362Z START deletion-N32-u2-LAN repetition=3 output=results/paper-local-20261210-final/deletion-N32-u2-LAN/repetition-3
+2026-12-10T13:43:01.524535511Z PASS results/paper-local-20261210-final/deletion-N32-u2-LAN/repetition-3: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:43:01.524584918Z   state=0 time=48.4520s comm=2.160410MB intersection=16
+2026-12-10T13:43:01.524586782Z   state=1 time=4.7920s comm=0.640568MB intersection=13
+2026-12-10T13:43:01.524596275Z   state=2 time=4.8066s comm=0.640520MB intersection=10
+2026-12-10T13:43:01.524597321Z   state=3 time=6.1784s comm=0.758986MB intersection=8
+2026-12-10T13:43:01.524598164Z   state=4 time=4.7200s comm=0.640550MB intersection=8
+2026-12-10T13:43:01.524598977Z   state=5 time=4.7485s comm=0.640574MB intersection=7
+2026-12-10T13:43:01.524599794Z   state=6 time=3.2879s comm=0.522120MB intersection=6
+2026-12-10T13:43:01.524600608Z   state=7 time=6.3695s comm=0.758979MB intersection=5
+2026-12-10T13:43:01.524601472Z   state=8 time=4.8394s comm=0.640518MB intersection=4
+2026-12-10T13:43:01.529737333Z PROGRESS 23/36
+2026-12-10T13:43:01.530029522Z START deletion-N16-u1-LAN repetition=1 output=results/paper-local-20261210-final/deletion-N16-u1-LAN/repetition-1
+2026-12-10T13:44:13.715604217Z PASS results/paper-local-20261210-final/deletion-N16-u1-LAN/repetition-1: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:44:13.715631018Z   state=0 time=47.2220s comm=2.160717MB intersection=8
+2026-12-10T13:44:13.715632892Z   state=1 time=3.1239s comm=0.379884MB intersection=7
+2026-12-10T13:44:13.715634092Z   state=2 time=3.1189s comm=0.379856MB intersection=7
+2026-12-10T13:44:13.715635247Z   state=3 time=3.1684s comm=0.379850MB intersection=6
+2026-12-10T13:44:13.715636481Z   state=4 time=3.2066s comm=0.379860MB intersection=4
+2026-12-10T13:44:13.715637578Z   state=5 time=3.0989s comm=0.379879MB intersection=3
+2026-12-10T13:44:13.715638879Z   state=6 time=3.0800s comm=0.379880MB intersection=2
+2026-12-10T13:44:13.715639950Z   state=7 time=3.0658s comm=0.379871MB intersection=1
+2026-12-10T13:44:13.715641215Z   state=8 time=3.1298s comm=0.379861MB intersection=0
+2026-12-10T13:44:13.722708126Z PROGRESS 24/36
+2026-12-10T13:44:13.722973879Z START insertion-N32-u2-LAN repetition=1 output=results/paper-local-20261210-final/insertion-N32-u2-LAN/repetition-1
+2026-12-10T13:45:46.524534758Z PASS results/paper-local-20261210-final/insertion-N32-u2-LAN/repetition-1: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:45:46.524584344Z   state=0 time=51.7792s comm=2.160520MB intersection=16
+2026-12-10T13:45:46.524586643Z   state=1 time=5.1915s comm=0.924968MB intersection=17
+2026-12-10T13:45:46.524588143Z   state=2 time=3.7031s comm=0.806548MB intersection=18
+2026-12-10T13:45:46.524589390Z   state=3 time=5.1920s comm=0.924939MB intersection=19
+2026-12-10T13:45:46.524590691Z   state=4 time=5.2253s comm=0.924956MB intersection=20
+2026-12-10T13:45:46.524592182Z   state=5 time=6.6575s comm=1.043399MB intersection=21
+2026-12-10T13:45:46.524593427Z   state=6 time=5.0653s comm=0.924955MB intersection=22
+2026-12-10T13:45:46.524594642Z   state=7 time=6.5166s comm=1.043405MB intersection=23
+2026-12-10T13:45:46.524595987Z   state=8 time=3.7074s comm=0.806551MB intersection=24
+2026-12-10T13:45:46.531109449Z PROGRESS 25/36
+2026-12-10T13:45:46.531744554Z START deletion-N16-u1-LAN repetition=3 output=results/paper-local-20261210-final/deletion-N16-u1-LAN/repetition-3
+2026-12-10T13:47:00.020789781Z PASS results/paper-local-20261210-final/deletion-N16-u1-LAN/repetition-3: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:47:00.020853844Z   state=0 time=48.4495s comm=2.160282MB intersection=8
+2026-12-10T13:47:00.020861433Z   state=1 time=3.0365s comm=0.379840MB intersection=6
+2026-12-10T13:47:00.020862930Z   state=2 time=3.0588s comm=0.379843MB intersection=5
+2026-12-10T13:47:00.020864227Z   state=3 time=3.1354s comm=0.379858MB intersection=4
+2026-12-10T13:47:00.020865317Z   state=4 time=3.1451s comm=0.379834MB intersection=2
+2026-12-10T13:47:00.020866373Z   state=5 time=3.1104s comm=0.379824MB intersection=1
+2026-12-10T13:47:00.020867753Z   state=6 time=3.1726s comm=0.379844MB intersection=1
+2026-12-10T13:47:00.020868858Z   state=7 time=3.1303s comm=0.379870MB intersection=1
+2026-12-10T13:47:00.020869938Z   state=8 time=3.1356s comm=0.379854MB intersection=1
+2026-12-10T13:47:00.025932191Z PROGRESS 26/36
+2026-12-10T13:47:00.026282549Z START mixed-N32-u1-LAN repetition=3 output=results/paper-local-20261210-final/mixed-N32-u1-LAN/repetition-3
+2026-12-10T13:48:32.094270669Z PASS results/paper-local-20261210-final/mixed-N32-u1-LAN/repetition-3: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:48:32.094301284Z   state=0 time=45.4584s comm=2.160574MB intersection=16
+2026-12-10T13:48:32.094303842Z   state=1 time=4.9568s comm=0.783486MB intersection=15
+2026-12-10T13:48:32.094305345Z   state=2 time=4.9748s comm=0.783511MB intersection=13
+2026-12-10T13:48:32.094306766Z   state=3 time=6.4493s comm=0.901908MB intersection=14
+2026-12-10T13:48:32.094308127Z   state=4 time=6.4389s comm=0.901943MB intersection=13
+2026-12-10T13:48:32.094309468Z   state=5 time=5.1027s comm=0.783539MB intersection=13
+2026-12-10T13:48:32.094310810Z   state=6 time=6.4457s comm=0.901920MB intersection=13
+2026-12-10T13:48:32.094312512Z   state=7 time=6.4956s comm=0.901919MB intersection=14
+2026-12-10T13:48:32.094313926Z   state=8 time=6.4197s comm=0.901928MB intersection=13
+2026-12-10T13:48:32.097689421Z PROGRESS 27/36
+2026-12-10T13:48:33.936692178Z START insertion-N32-u2-WAN200 repetition=1 output=results/paper-local-20261210-final/insertion-N32-u2-WAN200/repetition-1
+2026-12-10T13:50:10.163043480Z PASS results/paper-local-20261210-final/insertion-N32-u2-WAN200/repetition-1: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:50:10.163121055Z   state=0 time=47.0496s comm=2.160259MB intersection=16
+2026-12-10T13:50:10.163124123Z   state=1 time=5.7771s comm=0.924916MB intersection=17
+2026-12-10T13:50:10.163125441Z   state=2 time=5.6934s comm=0.924962MB intersection=18
+2026-12-10T13:50:10.163126591Z   state=3 time=4.1215s comm=0.806522MB intersection=19
+2026-12-10T13:50:10.163137040Z   state=4 time=7.1119s comm=1.043334MB intersection=20
+2026-12-10T13:50:10.163137949Z   state=5 time=7.1749s comm=1.043334MB intersection=21
+2026-12-10T13:50:10.163138774Z   state=6 time=7.1647s comm=1.043334MB intersection=22
+2026-12-10T13:50:10.163139576Z   state=7 time=7.1317s comm=1.043340MB intersection=23
+2026-12-10T13:50:10.163182895Z   state=8 time=4.1920s comm=0.806537MB intersection=24
+2026-12-10T13:50:10.168365901Z PROGRESS 28/36
+2026-12-10T13:50:10.168451727Z START insertion-N32-u2-WAN200 repetition=2 output=results/paper-local-20261210-final/insertion-N32-u2-WAN200/repetition-2
+2026-12-10T13:51:44.998472743Z PASS results/paper-local-20261210-final/insertion-N32-u2-WAN200/repetition-2: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:51:44.998518550Z   state=0 time=46.6625s comm=2.160189MB intersection=16
+2026-12-10T13:51:44.998520506Z   state=1 time=7.0977s comm=1.043317MB intersection=17
+2026-12-10T13:51:44.998521714Z   state=2 time=5.5792s comm=0.924910MB intersection=18
+2026-12-10T13:51:44.998523239Z   state=3 time=5.6145s comm=0.924886MB intersection=19
+2026-12-10T13:51:44.998524348Z   state=4 time=5.6310s comm=0.924879MB intersection=20
+2026-12-10T13:51:44.998525501Z   state=5 time=7.1381s comm=1.043303MB intersection=21
+2026-12-10T13:51:44.998526621Z   state=6 time=7.0437s comm=1.043273MB intersection=22
+2026-12-10T13:51:44.998527712Z   state=7 time=5.5542s comm=0.924917MB intersection=23
+2026-12-10T13:51:44.998528791Z   state=8 time=4.1806s comm=0.806516MB intersection=24
+2026-12-10T13:51:45.002371670Z PROGRESS 29/36
+2026-12-10T13:51:45.002420213Z START insertion-N32-u2-WAN200 repetition=3 output=results/paper-local-20261210-final/insertion-N32-u2-WAN200/repetition-3
+2026-12-10T13:53:23.544456497Z PASS results/paper-local-20261210-final/insertion-N32-u2-WAN200/repetition-3: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:53:23.544487639Z   state=0 time=46.9022s comm=2.160555MB intersection=16
+2026-12-10T13:53:23.544489307Z   state=1 time=7.0154s comm=1.043409MB intersection=17
+2026-12-10T13:53:23.544490620Z   state=2 time=5.6738s comm=0.924973MB intersection=18
+2026-12-10T13:53:23.544491790Z   state=3 time=7.1019s comm=1.043378MB intersection=19
+2026-12-10T13:53:23.544492861Z   state=4 time=4.2355s comm=0.806524MB intersection=20
+2026-12-10T13:53:23.544494058Z   state=5 time=7.0650s comm=1.043395MB intersection=21
+2026-12-10T13:53:23.544495159Z   state=6 time=5.5324s comm=0.924965MB intersection=22
+2026-12-10T13:53:23.544496230Z   state=7 time=7.0527s comm=1.043372MB intersection=23
+2026-12-10T13:53:23.544497318Z   state=8 time=7.1692s comm=1.043386MB intersection=24
+2026-12-10T13:53:23.548192095Z PROGRESS 30/36
+2026-12-10T13:53:25.470084089Z START insertion-N32-u2-WAN50 repetition=1 output=results/paper-local-20261210-final/insertion-N32-u2-WAN50/repetition-1
+2026-12-10T13:55:07.145930718Z PASS results/paper-local-20261210-final/insertion-N32-u2-WAN50/repetition-1: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:55:07.145976079Z   state=0 time=49.4199s comm=2.160217MB intersection=16
+2026-12-10T13:55:07.145977915Z   state=1 time=5.7054s comm=0.924941MB intersection=17
+2026-12-10T13:55:07.145979118Z   state=2 time=7.2496s comm=1.043349MB intersection=18
+2026-12-10T13:55:07.145980442Z   state=3 time=4.2757s comm=0.806543MB intersection=19
+2026-12-10T13:55:07.145981559Z   state=4 time=5.6772s comm=0.924913MB intersection=20
+2026-12-10T13:55:07.145982639Z   state=5 time=7.1911s comm=1.043358MB intersection=21
+2026-12-10T13:55:07.145983794Z   state=6 time=7.2158s comm=1.043352MB intersection=22
+2026-12-10T13:55:07.145984849Z   state=7 time=7.1807s comm=1.043356MB intersection=23
+2026-12-10T13:55:07.145985965Z   state=8 time=7.1134s comm=1.043340MB intersection=24
+2026-12-10T13:55:07.150437852Z PROGRESS 31/36
+2026-12-10T13:55:07.150530024Z START insertion-N32-u2-WAN50 repetition=2 output=results/paper-local-20261210-final/insertion-N32-u2-WAN50/repetition-2
+2026-12-10T13:56:41.097496795Z PASS results/paper-local-20261210-final/insertion-N32-u2-WAN50/repetition-2: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:56:41.097527627Z   state=0 time=46.2264s comm=2.160288MB intersection=16
+2026-12-10T13:56:41.097529484Z   state=1 time=5.7345s comm=0.924914MB intersection=17
+2026-12-10T13:56:41.097530661Z   state=2 time=7.1887s comm=1.043328MB intersection=18
+2026-12-10T13:56:41.097532297Z   state=3 time=5.7398s comm=0.924908MB intersection=19
+2026-12-10T13:56:41.097533648Z   state=4 time=5.7470s comm=0.924904MB intersection=20
+2026-12-10T13:56:41.097534859Z   state=5 time=5.5650s comm=0.924923MB intersection=21
+2026-12-10T13:56:41.097535907Z   state=6 time=5.6648s comm=0.924913MB intersection=22
+2026-12-10T13:56:41.097536995Z   state=7 time=7.0736s comm=1.043310MB intersection=23
+2026-12-10T13:56:41.097538099Z   state=8 time=4.2614s comm=0.806503MB intersection=24
+2026-12-10T13:56:41.101514997Z PROGRESS 32/36
+2026-12-10T13:56:41.101536364Z START insertion-N32-u2-WAN50 repetition=3 output=results/paper-local-20261210-final/insertion-N32-u2-WAN50/repetition-3
+2026-12-10T13:58:21.656847660Z PASS results/paper-local-20261210-final/insertion-N32-u2-WAN50/repetition-3: every state verified; sender/receiver/cloud exit 0
+2026-12-10T13:58:21.656916173Z   state=0 time=47.6460s comm=2.160576MB intersection=16
+2026-12-10T13:58:21.656918479Z   state=1 time=5.7428s comm=0.924981MB intersection=17
+2026-12-10T13:58:21.656919655Z   state=2 time=7.2426s comm=1.043405MB intersection=18
+2026-12-10T13:58:21.656920765Z   state=3 time=7.2258s comm=1.043421MB intersection=19
+2026-12-10T13:58:21.656921913Z   state=4 time=5.7628s comm=0.924996MB intersection=20
+2026-12-10T13:58:21.656923039Z   state=5 time=7.1617s comm=1.043410MB intersection=21
+2026-12-10T13:58:21.656935145Z   state=6 time=5.7089s comm=0.925000MB intersection=22
+2026-12-10T13:58:21.656936040Z   state=7 time=7.2828s comm=1.043437MB intersection=23
+2026-12-10T13:58:21.656936888Z   state=8 time=5.7556s comm=0.925009MB intersection=24
+2026-12-10T13:58:21.665824537Z PROGRESS 33/36
+2026-12-10T13:58:25.023264696Z START insertion-N32-u2-WAN5 repetition=1 output=results/paper-local-20261210-final/insertion-N32-u2-WAN5/repetition-1
+2026-12-10T14:00:14.352506059Z PASS results/paper-local-20261210-final/insertion-N32-u2-WAN5/repetition-1: every state verified; sender/receiver/cloud exit 0
+2026-12-10T14:00:14.352639613Z   state=0 time=50.5713s comm=2.160729MB intersection=16
+2026-12-10T14:00:14.352643555Z   state=1 time=8.4387s comm=1.043431MB intersection=17
+2026-12-10T14:00:14.352644818Z   state=2 time=6.9415s comm=0.924995MB intersection=18
+2026-12-10T14:00:14.352646039Z   state=3 time=6.8146s comm=0.924999MB intersection=19
+2026-12-10T14:00:14.352647137Z   state=4 time=8.2810s comm=1.043422MB intersection=20
+2026-12-10T14:00:14.352648239Z   state=5 time=5.2662s comm=0.806550MB intersection=21
+2026-12-10T14:00:14.352649935Z   state=6 time=6.7800s comm=0.924964MB intersection=22
+2026-12-10T14:00:14.352651329Z   state=7 time=8.4587s comm=1.043420MB intersection=23
+2026-12-10T14:00:14.352652441Z   state=8 time=6.8518s comm=0.924968MB intersection=24
+2026-12-10T14:00:14.359273054Z PROGRESS 34/36
+2026-12-10T14:00:14.359300673Z START insertion-N32-u2-WAN5 repetition=2 output=results/paper-local-20261210-final/insertion-N32-u2-WAN5/repetition-2
+2026-12-10T14:02:03.555527895Z PASS results/paper-local-20261210-final/insertion-N32-u2-WAN5/repetition-2: every state verified; sender/receiver/cloud exit 0
+2026-12-10T14:02:03.555557389Z   state=0 time=51.4601s comm=2.160951MB intersection=16
+2026-12-10T14:02:03.555559622Z   state=1 time=6.9528s comm=0.925027MB intersection=17
+2026-12-10T14:02:03.555560951Z   state=2 time=7.0338s comm=0.925020MB intersection=18
+2026-12-10T14:02:03.555562051Z   state=3 time=5.3272s comm=0.806574MB intersection=19
+2026-12-10T14:02:03.555563163Z   state=4 time=6.8278s comm=0.925030MB intersection=20
+2026-12-10T14:02:03.555564213Z   state=5 time=5.2789s comm=0.806599MB intersection=21
+2026-12-10T14:02:03.555565249Z   state=6 time=8.5243s comm=1.043454MB intersection=22
+2026-12-10T14:02:03.555566295Z   state=7 time=8.6052s comm=1.043513MB intersection=23
+2026-12-10T14:02:03.555567533Z   state=8 time=8.4142s comm=1.043471MB intersection=24
+2026-12-10T14:02:03.565764751Z PROGRESS 35/36
+2026-12-10T14:02:03.565837496Z START insertion-N32-u2-WAN5 repetition=3 output=results/paper-local-20261210-final/insertion-N32-u2-WAN5/repetition-3
+2026-12-10T14:03:52.075512373Z PASS results/paper-local-20261210-final/insertion-N32-u2-WAN5/repetition-3: every state verified; sender/receiver/cloud exit 0
+2026-12-10T14:03:52.075601990Z   state=0 time=49.8956s comm=2.160212MB intersection=16
+2026-12-10T14:03:52.075606148Z   state=1 time=6.7086s comm=0.924945MB intersection=17
+2026-12-10T14:03:52.075608393Z   state=2 time=8.3676s comm=1.043360MB intersection=18
+2026-12-10T14:03:52.075610584Z   state=3 time=6.8987s comm=0.924914MB intersection=19
+2026-12-10T14:03:52.075612596Z   state=4 time=6.7853s comm=0.924937MB intersection=20
+2026-12-10T14:03:52.075614454Z   state=5 time=8.3792s comm=1.043358MB intersection=21
+2026-12-10T14:03:52.075616250Z   state=6 time=6.8278s comm=0.924915MB intersection=22
+2026-12-10T14:03:52.075618051Z   state=7 time=6.8789s comm=0.924898MB intersection=23
+2026-12-10T14:03:52.075620012Z   state=8 time=6.8572s comm=0.924915MB intersection=24
+2026-12-10T14:03:52.082292488Z PROGRESS 36/36

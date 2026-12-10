@@ -1,0 +1,79 @@
+cuckoo
+[Adaptive] constructor...
+[Dataset] Read: start_size = 32, days = 8,
+		 add_size = 0, del_size = 1
+[Dataset] Reading initial sets...
+[Dataset] Reading daily sets...
+[Dataset] done.
+
+[Dataset] initial set:
+7c5450c071d9ac196b687ec722ec4711 886182a8573f361c9aa74b9eba3bde00 5f5fc35f80dc0fb02217d22b922ba8b7 d7a348305d4b737118a1f941013e25dc bb2560e5d41f54b8aa861beac0498cbc 7e5344f7c62ac4dc59f9f7430a5888bc 8d09884858ee53155c4f0cec46c77d87 0a2bad247435c66a22b3f27d948989dc a6ed549827dd04ee0349826c6c4a4749 9b5324fda9b469b3762cf845c450b727 f9d482d0594205e39a9a0bc4bc3dd5f7 44988110b445675dd361bf3a91c86dc6 dd7fdf61d89c4f1136a9ab6c1acfc6fb 6719f60b951b64cf003567dc3c29a249 7f37730b3ddb2d888f4597e16da3e300 a173ddf1d7cf539bec826e996d39ea75 9e18126333c7ab56321de480d150f734 dd224e45d9f5eea51f3b3dbd01ce9beb 220e98b5a903328ed9f058ebcd271715 758d350c953cc1595fbc5f1004bd7d3b 371fef826497a15a98836aa2982e4779 6564c64bbbb33e6071f3b8b638362837 a516fffbe8dc0c9e9e1705c663aedc6d 21341d7393c02bc77052aa91114c2235 29d8d2f9cf474f1feec9cb8ddb23d455 89bd7d05f0a7382daacb71245f688a45 2c6a572340cc18a19154638ad9287ba9 cd36ab113e9413d460172c19fb38bc4f c6d43c86c8eeacdf8f61d1b33b0eff30 0061e8cbcbee752bb608256742c206e0 1bcd20f0c6c8ec965e2604e6479008b6 ee5fc8e1f8abc4e7c491c47856eeee34 
+[Dataset] intersection:
+220e98b5a903328ed9f058ebcd271715 c6d43c86c8eeacdf8f61d1b33b0eff30 ee5fc8e1f8abc4e7c491c47856eeee34 9e18126333c7ab56321de480d150f734 21341d7393c02bc77052aa91114c2235 6564c64bbbb33e6071f3b8b638362837 758d350c953cc1595fbc5f1004bd7d3b 89bd7d05f0a7382daacb71245f688a45 cd36ab113e9413d460172c19fb38bc4f 29d8d2f9cf474f1feec9cb8ddb23d455 a516fffbe8dc0c9e9e1705c663aedc6d 371fef826497a15a98836aa2982e4779 2c6a572340cc18a19154638ad9287ba9 1bcd20f0c6c8ec965e2604e6479008b6 0061e8cbcbee752bb608256742c206e0 dd224e45d9f5eea51f3b3dbd01ce9beb 
+
+[Dataset] day 0:
+[Dataset] deletion:
+758d350c953cc1595fbc5f1004bd7d3b 
+[Dataset] addition:
+
+
+[Dataset] day 1:
+[Dataset] deletion:
+d7a348305d4b737118a1f941013e25dc 
+[Dataset] addition:
+
+
+[Dataset] day 2:
+[Dataset] deletion:
+1bcd20f0c6c8ec965e2604e6479008b6 
+[Dataset] addition:
+
+
+[Dataset] day 3:
+[Dataset] deletion:
+29d8d2f9cf474f1feec9cb8ddb23d455 
+[Dataset] addition:
+
+
+[Dataset] day 4:
+[Dataset] deletion:
+9e18126333c7ab56321de480d150f734 
+[Dataset] addition:
+
+
+[Dataset] day 5:
+[Dataset] deletion:
+371fef826497a15a98836aa2982e4779 
+[Dataset] addition:
+
+
+[Dataset] day 6:
+[Dataset] deletion:
+89bd7d05f0a7382daacb71245f688a45 
+[Dataset] addition:
+
+
+[Dataset] day 7:
+[Dataset] deletion:
+5f5fc35f80dc0fb02217d22b922ba8b7 
+[Dataset] addition:
+
+
+[Adaptive] setup initial sets...
+[VOLE] setup used: 1638
+[Adaptive] setup done.
+
+[Day 0]: -2, +0
+[Day 1]: -0, +0
+[Day 2]: -1, +0
+[Day 3]: -1, +0
+[Day 4]: -2, +0
+[Day 5]: -1, +0
+[Day 6]: -2, +0
+terminate called after throwing an instance of 'std::system_error'
+  what():  
+0 /home/fastupsi/upsi/network.h:99
+1 /home/fastupsi/libOTe/out/macoro/macoro/sync_wait.h:125
+2 /home/fastupsi/upsi/party.cpp:149
+: End of file
+timeout: the monitored command dumped core

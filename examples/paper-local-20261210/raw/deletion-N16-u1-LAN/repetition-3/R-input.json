@@ -1,0 +1,70 @@
+{
+  "initial": [
+    "59236313938e2670b457c896458f9f86",
+    "2d1f43e7844107beb51101eb62ae4c2f",
+    "ab6068e6ab6fa11f0069eafcb1e01cd3",
+    "269738d583ebec1f770930314195b411",
+    "389db90ad5fa95d9809e55df2ac0271a",
+    "4b3859e6880c3a34ef47e2f2f7194f62",
+    "dbba1faf449d244ade36c5410a8b7d50",
+    "bccabd13363dddf5b48e2402d306ed39",
+    "0150257292c54898bf795d4e3022cbf4",
+    "6e20415cb9746f5fe3226a682f869f72",
+    "3678a9c108c6d7db033d678b99a760a4",
+    "70927d98b51c49721956693ff5f3a7b1",
+    "21f0f31935130c70f45008eca25c333c",
+    "8ed6239dc705fdceb62ae18a99f93c34",
+    "b3e673be7c37ab6adc70743377aba931",
+    "f4e0574dd90fce56141a63e041931d2d"
+  ],
+  "updates": [
+    {
+      "minus": [
+        "70927d98b51c49721956693ff5f3a7b1"
+      ],
+      "plus": []
+    },
+    {
+      "minus": [
+        "f4e0574dd90fce56141a63e041931d2d"
+      ],
+      "plus": []
+    },
+    {
+      "minus": [
+        "bccabd13363dddf5b48e2402d306ed39"
+      ],
+      "plus": []
+    },
+    {
+      "minus": [
+        "b3e673be7c37ab6adc70743377aba931"
+      ],
+      "plus": []
+    },
+    {
+      "minus": [
+        "3678a9c108c6d7db033d678b99a760a4"
+      ],
+      "plus": []
+    },
+    {
+      "minus": [
+        "59236313938e2670b457c896458f9f86"
+      ],
+      "plus": []
+    },
+    {
+      "minus": [
+        "389db90ad5fa95d9809e55df2ac0271a"
+      ],
+      "plus": []
+    },
+    {
+      "minus": [
+        "ab6068e6ab6fa11f0069eafcb1e01cd3"
+      ],
+      "plus": []
+    }
+  ]
+}

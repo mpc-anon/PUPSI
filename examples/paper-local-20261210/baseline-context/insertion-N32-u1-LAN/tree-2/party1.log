@@ -1,0 +1,91 @@
+tree
+[Tree] constructor...
+[Dataset] Read: start_size = 32, days = 8,
+		 add_size = 1, del_size = 0
+[Dataset] Reading initial sets...
+[Dataset] Reading daily sets...
+[Dataset] done.
+
+[Dataset] initial set:
+7c5450c071d9ac196b687ec722ec4711 886182a8573f361c9aa74b9eba3bde00 5f5fc35f80dc0fb02217d22b922ba8b7 d7a348305d4b737118a1f941013e25dc bb2560e5d41f54b8aa861beac0498cbc 7e5344f7c62ac4dc59f9f7430a5888bc 8d09884858ee53155c4f0cec46c77d87 0a2bad247435c66a22b3f27d948989dc a6ed549827dd04ee0349826c6c4a4749 9b5324fda9b469b3762cf845c450b727 f9d482d0594205e39a9a0bc4bc3dd5f7 44988110b445675dd361bf3a91c86dc6 dd7fdf61d89c4f1136a9ab6c1acfc6fb 6719f60b951b64cf003567dc3c29a249 7f37730b3ddb2d888f4597e16da3e300 a173ddf1d7cf539bec826e996d39ea75 9e18126333c7ab56321de480d150f734 dd224e45d9f5eea51f3b3dbd01ce9beb 220e98b5a903328ed9f058ebcd271715 758d350c953cc1595fbc5f1004bd7d3b 371fef826497a15a98836aa2982e4779 6564c64bbbb33e6071f3b8b638362837 a516fffbe8dc0c9e9e1705c663aedc6d 21341d7393c02bc77052aa91114c2235 29d8d2f9cf474f1feec9cb8ddb23d455 89bd7d05f0a7382daacb71245f688a45 2c6a572340cc18a19154638ad9287ba9 cd36ab113e9413d460172c19fb38bc4f c6d43c86c8eeacdf8f61d1b33b0eff30 0061e8cbcbee752bb608256742c206e0 1bcd20f0c6c8ec965e2604e6479008b6 ee5fc8e1f8abc4e7c491c47856eeee34 
+[Dataset] intersection:
+220e98b5a903328ed9f058ebcd271715 c6d43c86c8eeacdf8f61d1b33b0eff30 ee5fc8e1f8abc4e7c491c47856eeee34 9e18126333c7ab56321de480d150f734 21341d7393c02bc77052aa91114c2235 6564c64bbbb33e6071f3b8b638362837 758d350c953cc1595fbc5f1004bd7d3b 89bd7d05f0a7382daacb71245f688a45 cd36ab113e9413d460172c19fb38bc4f 29d8d2f9cf474f1feec9cb8ddb23d455 a516fffbe8dc0c9e9e1705c663aedc6d 371fef826497a15a98836aa2982e4779 2c6a572340cc18a19154638ad9287ba9 1bcd20f0c6c8ec965e2604e6479008b6 0061e8cbcbee752bb608256742c206e0 dd224e45d9f5eea51f3b3dbd01ce9beb 
+
+[Dataset] day 0:
+[Dataset] deletion:
+
+[Dataset] addition:
+bca82c8020485f37753dd104ab21aa5a 
+
+[Dataset] day 1:
+[Dataset] deletion:
+
+[Dataset] addition:
+175700d7621da86672c773e96ff003e8 
+
+[Dataset] day 2:
+[Dataset] deletion:
+
+[Dataset] addition:
+a4acc171a7fa2dff83673ce36690ca87 
+
+[Dataset] day 3:
+[Dataset] deletion:
+
+[Dataset] addition:
+607cf4e584deab8689951e722890e9f7 
+
+[Dataset] day 4:
+[Dataset] deletion:
+
+[Dataset] addition:
+0ee26d6503a12caadfb540920c23eea5 
+
+[Dataset] day 5:
+[Dataset] deletion:
+
+[Dataset] addition:
+7b05d51f2367c4c208a40052c91e1948 
+
+[Dataset] day 6:
+[Dataset] deletion:
+
+[Dataset] addition:
+f783e5e6fc10296a3360b22b81e1aee9 
+
+[Dataset] day 7:
+[Dataset] deletion:
+
+[Dataset] addition:
+d5af862f239169a5a03a8282bdb22d30 
+
+[Tree] setup initial sets...
+[VOLE] setup used: 2074
+[Tree] setup done.
+
+[Day 0]: -0, +1
+[Day 1]: -0, +0
+[Day 2]: -0, +1
+[Day 3]: -0, +0
+[Day 4]: -0, +1
+[Day 5]: -0, +0
+[Day 6]: -0, +1
+[Day 7]: -0, +0
+
+[VOLE] (receiver) used = 15856, amortized = 1983, max = 1982
+
+[Time] 
+Label  0  Time (ms)  diff (ms)
+__________________________________
+day 0000  0000006.8  00006.841  **********
+day 1000  0000012.4  00005.543  *********
+day 2000  0000017.7  00005.313  *********
+day 3000  0000023.5  00005.837  *********
+day 4000  0000029.0  00005.490  *********
+day 5000  0000034.6  00005.576  *********
+day 6000  0000040.5  00005.933  *********
+day 7000  0000046.3  00005.798  *********
+
+
+[Comm.(MB)] (both parties) total = 0.774, amortized = 0.097, max = 0.097
+
