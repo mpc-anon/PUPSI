@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .channel import Channel, connect, listener
 from .crypto import (Q, PublicKey, SecretKey, bucket, check_parameters, encode,
-                     eval_encrypted, evaluate, modpow, polynomial)
+                     encrypted_convolution, eval_encrypted, evaluate, polynomial)
 from .private import OT, evaluate_equality, garble_equality
 
 
@@ -23,36 +23,54 @@ class Owner:
         self.elements = set(inputs['initial'])
         if len(self.elements) != len(inputs['initial']):
             raise ValueError('duplicate initial input')
-        self.buckets = {j: set() for j in range(config['m'])}
-        for x in self.elements:
-            self.buckets[bucket(x, config)].add(x)
         self.polys, self.cache = {}, {}
-        self.encodings = {}
+        self.components = {}
+
+    def initial_buckets(self):
+        self.buckets = {j: set() for j in range(self.config['m'])}
+        self.encoding_to_element = {}
+        for x in self.elements:
+            a = encode(x, self.config)
+            if a in self.encoding_to_element:
+                raise ValueError('encoding collision detected')
+            self.encoding_to_element[a] = x
+            self.buckets[bucket(x, self.config)].add(x)
         self.check_state()
 
-    def check_state(self):
+    def component(self, name, start):
+        self.components[name] = self.components.get(name, 0.0) + time.perf_counter() - start
+
+    def check_state(self, indices=None):
         if len(self.elements) > self.config['nmax']:
             raise ValueError('Nmax exceeded')
-        alphas = [encode(x, self.config) for x in self.elements]
-        if len(set(alphas)) != len(alphas):
-            raise ValueError('encoding collision detected; abort, do not silently reseed')
-        if any(len(b) > self.config['delta'] for b in self.buckets.values()):
+        if any(len(self.buckets[j]) > self.config['delta'] for j in (self.buckets if indices is None else indices)):
             raise ValueError('bucket overflow')
 
     def refresh(self, minus, plus, send=True):
+        start = time.perf_counter()
         minus, plus = set(minus), set(plus)
         if not minus <= self.elements or plus & self.elements:
             raise ValueError('invalid update history')
         indices = sorted({bucket(x, self.config) for x in minus | plus})
-        self.elements = (self.elements - minus) | plus
+        self.elements.difference_update(minus)
+        self.elements.update(plus)
+        for x in minus:
+            del self.encoding_to_element[encode(x, self.config)]
+        for x in plus:
+            a = encode(x, self.config)
+            if a in self.encoding_to_element:
+                raise ValueError('encoding collision detected')
+            self.encoding_to_element[a] = x
         for j in indices:
             self.buckets[j] -= minus
             self.buckets[j] |= {x for x in plus if bucket(x, self.config) == j}
-        self.check_state()
+        self.check_state(indices)
         entries = []
         for j in indices:
             self.polys[j] = polynomial(self.buckets[j], self.role, self.config)
             entries.append([j, [self.sk.pk.encrypt(c) for c in self.polys[j]]])
+        self.component('refresh_local_seconds', start)
+        self.components['refreshed_buckets'] = self.components.get('refreshed_buckets', 0) + len(indices)
         if send:
             # Only indices and fixed-size ciphertext vectors, no bucket load.
             self.peer.send(entries)
@@ -70,6 +88,7 @@ class Owner:
     def match(self, owner, candidates, tag):
         """The peer holding the candidates does encrypted evaluation locally."""
         sid = self.session + tag.encode()
+        start = time.perf_counter()
         if self.role != owner:
             candidates = sorted(candidates)
             secrets.SystemRandom().shuffle(candidates)
@@ -80,15 +99,19 @@ class Owner:
                 j = bucket(candidates[len(encrypted)], self.config)
                 c = eval_encrypted(self.cache[j], a, self.other_pk)
                 encrypted.append(c * self.other_pk.encrypt(mask) % self.other_pk.n2)
+            self.component('encrypted_evaluation_and_mask_seconds', start)
             self.peer.send(encrypted)
             residues = [s % Q for s in masks]
         else:
             encrypted = self.peer.recv()
+            start = time.perf_counter()
             residues = [self.sk.decrypt(c) % Q for c in encrypted]
+            self.component('match_decryption_seconds', start)
             alpha = None
         count = len(residues)
         if count == 0:
             return set() if self.role == 'R' else None
+        start = time.perf_counter()
         if self.role == 'S':
             shares = garble_equality(self.peer, self.ot, residues, Q.bit_length(), sid)
         else:
@@ -96,8 +119,10 @@ class Owner:
         if owner == 'S':
             if self.role == 'S':
                 self.peer.send(shares)
+                self.component('private_match_wall_seconds', start)
                 return None
             sender_shares = self.peer.recv()
+            self.component('private_match_wall_seconds', start)
             return {x for x, a, b in zip(candidates, shares, sender_shares) if a == b}
         if self.role == 'S':
             messages = []
@@ -106,9 +131,11 @@ class Owner:
                 pair[share] = b'\x01' + a.to_bytes(32, 'big')
                 messages.append(pair)
             self.ot.send(messages)
+            self.component('private_match_wall_seconds', start)
             return None
         delivered = self.ot.recv(shares)
-        mapping = {encode(x, self.config): x for x in self.elements}
+        self.component('private_match_wall_seconds', start)
+        mapping = self.encoding_to_element
         result = set()
         for item in delivered:
             if item[0] == 1:
@@ -132,7 +159,10 @@ class Owner:
         cloud.send({'role': role})
         self.peer.barrier(role)
         start, sent0 = time.perf_counter(), self.peer.sent + cloud.sent
+        self.initial_buckets()
+        phase_start = time.perf_counter()
         self.sk = SecretKey(config['paillier_bits'])
+        self.component('key_generation_seconds', phase_start)
         if role == 'S':
             self.session = secrets.token_bytes(32)
             self.peer.send([self.sk.pk.n, self.session])
@@ -143,10 +173,14 @@ class Owner:
             self.peer.send(self.sk.pk.n)
         keys = [self.sk.pk, self.other_pk] if role == 'S' else [self.other_pk, self.sk.pk]
         self.tmax, self.smax = check_parameters(config, keys)
+        phase_start = time.perf_counter()
         self.ot = OT(self.peer, role, self.session)
+        self.component('base_ot_setup_wall_seconds', phase_start)
         # Build even empty buckets, with fresh owner-specific dummy roots.
+        phase_start = time.perf_counter()
         self.polys = {j: polynomial(self.buckets[j], role, config) for j in self.buckets}
         own_cache = [[j, [self.sk.pk.encrypt(c) for c in self.polys[j]]] for j in self.buckets]
+        self.component('initial_polynomials_and_cache_encryption_seconds', phase_start)
         if role == 'S':
             self.peer.send(own_cache)
             self.receive_refresh()
@@ -154,13 +188,17 @@ class Owner:
             self.receive_refresh()
             self.peer.send(own_cache)
         receiver_pk = keys[1]
+        phase_start = time.perf_counter()
         upload = [[receiver_pk.encrypt(c) for c in self.polys[j]] for j in self.buckets]
+        self.component('cloud_upload_encryption_seconds', phase_start)
         cloud.send({'pk': receiver_pk.n, 'smax': self.smax, 'coefficients': upload})
         response = cloud.recv()
         output = None
         if role == 'R':
+            phase_start = time.perf_counter()
             recovered = [[self.sk.decrypt(c) % Q for c in p] for p in response]
             output = {x for x in self.elements if evaluate(recovered[bucket(x, config)], encode(x, config)) == 0}
+            self.component('cloud_response_recovery_seconds', phase_start)
         elif response != 'done':
             raise ValueError('cloud status mismatch')
         self.peer.barrier(role)
@@ -174,6 +212,7 @@ class Owner:
                 raise ValueError('invalid input history')
             self.peer.barrier(role)
             start, sent0 = time.perf_counter(), self.peer.sent
+            self.components = {}
             # Receiver deletes first; sender performs its combined refresh.
             if role == 'R':
                 self.refresh(minus, set())
@@ -196,7 +235,7 @@ class Owner:
 
     def record(self, day, seconds, sent, output):
         record = {'role': self.role, 'state': day, 'seconds': seconds, 'sent_bytes': sent,
-                  'process_peak_rss_mb': memory_mb()}
+                  'process_peak_rss_mb': memory_mb(), 'components': dict(self.components)}
         if self.role == 'R':
             record['intersection'] = sorted(output)
         return record
@@ -219,23 +258,28 @@ def cloud_run(config):
     pk = PublicKey(data['R']['pk'])
     delta = config['delta']
     result = []
+    convolution_seconds = 0.0
+    mask_seconds = 0.0
     for j in range(config['m']):
         omega = {role: [secrets.randbelow(Q) for _ in range(delta + 1)] for role in ('S', 'R')}
+        phase_start = time.perf_counter()
+        terms = {role: encrypted_convolution(data[role]['coefficients'][j], omega[role], pk) for role in ('S', 'R')}
+        convolution_seconds += time.perf_counter() - phase_start
+        phase_start = time.perf_counter()
         out = []
         for k in range(2 * delta + 1):
             c = pk.encrypt(Q * secrets.randbelow(data['R']['smax'] + 1))
-            for role in ('S', 'R'):
-                for index in range(delta + 1):
-                    if 0 <= k - index <= delta:
-                        c = c * modpow(data[role]['coefficients'][j][index], omega[role][k - index], pk.n2) % pk.n2
+            c = c * terms['S'][k] * terms['R'][k] % pk.n2
             out.append(c)
         result.append(out)
+        mask_seconds += time.perf_counter() - phase_start
     parties['R'].send(result)
     parties['S'].send('done')
     for ch in parties.values():
         ch.sock.close()
     return [{'role': 'CS', 'state': 0, 'seconds': time.perf_counter() - start,
-             'sent_bytes': sum(c.sent for c in parties.values()), 'process_peak_rss_mb': memory_mb()}]
+             'sent_bytes': sum(c.sent for c in parties.values()), 'process_peak_rss_mb': memory_mb(),
+             'components': {'encrypted_convolution_seconds': convolution_seconds, 'cloud_masks_seconds': mask_seconds}}]
 
 
 def main():

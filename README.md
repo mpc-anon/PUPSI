@@ -10,6 +10,14 @@ certification or an optimized C++ implementation. Performance claims require
 the actual reports produced by the commands below. No manuscript placeholder
 has been filled with invented measurements.
 
+**Measurement revision (2026-12-10).** The current harness separates its
+synthetic-data seed and workload metadata from protocol-role inputs, and uses
+opaque temporary invocation paths. Earlier v1 smoke reports under
+`examples/reports/` are retained as development history, not paper evidence.
+The revised paper-local suite records source hashes, actual network probes,
+stage timings and independent per-instance repetitions. Full multi-party
+functional checks remain distinct from an independent security audit.
+
 ## What runs
 
 Three independent processes execute sender `S`, designated receiver `R`, and

@@ -13,8 +13,20 @@ import signal
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
+
+from .network import PROFILES, probe
+
+
+PUBLIC_CONFIG_FIELDS = ('security_bits', 'paillier_bits', 'nmax', 'delta', 'm',
+                        'days', 'hash_seed', 'peer_port', 'cloud_port', 'network', 'backend')
+
+
+def public_role_config(config):
+    """The harness knows both histories; protocol roles MUST NOT get its seed."""
+    return {name: config[name] for name in PUBLIC_CONFIG_FIELDS if name in config}
 
 
 def free_port():
@@ -59,6 +71,8 @@ def synthetic_history(size, update_size, rounds, workload, seed):
     if size < 1 or update_size < 1 or rounds < 1:
         raise ValueError('synthetic sizes and rounds must be positive')
     rng = random.Random(seed)  # Workloads only. Cryptographic coins use secrets.
+    def identifier(label):
+        return hashlib.sha256(f'PUPSI-dataset-v3/{seed}/{label}'.encode()).digest()[:16].hex()
     common = [f'initial-shared-{j}' for j in range(size // 2)]
     current = {role: set(common + [f'initial-{role}-{j}' for j in range(size - len(common))]) for role in ('S', 'R')}
     histories = {role: {'initial': sorted(current[role]), 'updates': []} for role in current}
@@ -70,11 +84,17 @@ def synthetic_history(size, update_size, rounds, workload, seed):
                     raise ValueError('not enough elements for requested deletions')
                 minus = rng.sample(sorted(current[role]), update_size)
             if workload in ('insertion', 'mixed'):
-                plus = [f'round-{day}-shared-{j}' for j in range(update_size // 2)]
+                shared_count = update_size // 2 + (update_size % 2 if day % 2 == 0 else 0)
+                plus = [f'round-{day}-shared-{j}' for j in range(shared_count)]
                 plus += [f'round-{day}-{role}-{j}' for j in range(update_size - len(plus))]
             histories[role]['updates'].append({'minus': minus, 'plus': plus})
             current[role].difference_update(minus)
             current[role].update(plus)
+    for history in histories.values():
+        history['initial'] = [identifier(x) for x in history['initial']]
+        for change in history['updates']:
+            for kind in ('minus', 'plus'):
+                change[kind] = [identifier(x) for x in change[kind]]
     return histories['S'], histories['R']
 
 
@@ -89,16 +109,26 @@ def execute(directory, s, r, config, timeout=600):
     config['peer_port'], config['cloud_port'] = free_port(), free_port()
     while config['cloud_port'] == config['peer_port']:
         config['cloud_port'] = free_port()
-    (directory / 'config.json').write_text(json.dumps(config, indent=2))
+    (directory / 'config.json').write_text(json.dumps(public_role_config(config), indent=2))
+    (directory / 'experiment-metadata.json').write_text(json.dumps(config, indent=2))
+    # Opaque invocation paths also keep case labels (N/u/workload) out of
+    # participants' argv. These are logical local roles, not OS sandboxes.
+    runtime_context = tempfile.TemporaryDirectory(prefix='pupsi-protocol-')
+    runtime = Path(runtime_context.name)
+    (runtime / 'config.json').write_text(json.dumps(public_role_config(config)))
+    (runtime / 'S-input.json').write_text(json.dumps(s))
+    (runtime / 'R-input.json').write_text(json.dumps(r))
     processes, handles = {}, []
+    launches = {}
     try:
         for role in ('CS', 'S', 'R'):
-            log = (directory / f'{role}.log').open('w')
+            log = (runtime / f'{role}.log').open('w')
             handles.append(log)
             cmd = [sys.executable, '-m', 'pupsi.role', '--role', role,
-                   '--config', str(directory / 'config.json'), '--output', str(directory / f'{role}-metrics.json')]
+                   '--config', str(runtime / 'config.json'), '--output', str(runtime / f'{role}-metrics.json')]
             if role != 'CS':
-                cmd += ['--input', str(directory / f'{role}-input.json')]
+                cmd += ['--input', str(runtime / f'{role}-input.json')]
+            launches[role] = cmd
             processes[role] = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         deadline = time.monotonic() + timeout
         while True:
@@ -117,6 +147,11 @@ def execute(directory, s, r, config, timeout=600):
                 p.wait(timeout=5)
         for h in handles:
             h.close()
+        for file in runtime.iterdir():
+            if file.name.endswith('.log') or file.name.endswith('-metrics.json'):
+                (directory / file.name).write_bytes(file.read_bytes())
+        (directory / 'role-launches.json').write_text(json.dumps(launches, indent=2))
+        runtime_context.cleanup()
     metrics = {role: json.loads((directory / f'{role}-metrics.json').read_text()) for role in processes}
     got = [v['intersection'] for v in metrics['R']]
     if got != expected:
@@ -156,7 +191,7 @@ def main():
     parser.add_argument('--output', default='results')
     parser.add_argument('--scenario', choices=['mixed', 'empty', 'all'], default='mixed')
     parser.add_argument('--repeat', type=int, default=1)
-    parser.add_argument('--network', choices=['loopback', 'LAN', 'WAN200'], default='loopback')
+    parser.add_argument('--network', choices=['loopback', *PROFILES], default='loopback')
     parser.add_argument('--s-input', help='Custom sender JSON; requires --r-input')
     parser.add_argument('--r-input', help='Custom receiver JSON')
     parser.add_argument('--nmax', type=int)
@@ -167,6 +202,7 @@ def main():
     parser.add_argument('--workload', choices=['insertion', 'deletion', 'mixed'], default='mixed')
     parser.add_argument('--dataset-seed', type=int, default=20261210)
     parser.add_argument('--paillier-bits', type=int, default=3072)
+    parser.add_argument('--timeout', type=int, default=1200)
     args = parser.parse_args()
     if args.repeat < 1:
         parser.error('repeat must be positive')
@@ -177,10 +213,11 @@ def main():
     net_set = False
     try:
         if args.network != 'loopback':
-            latency, bandwidth = ('0.1ms', '1000mbit') if args.network == 'LAN' else ('40ms', '200mbit')
+            latency, bandwidth, _, _ = PROFILES[args.network]
             subprocess.run(['tc', 'qdisc', 'add', 'dev', 'lo', 'root', 'netem', 'delay', latency,
                             'rate', bandwidth, 'limit', '100000'], check=True)
             net_set = True
+        network_evidence = probe(args.network)
         names = ['mixed', 'empty'] if args.scenario == 'all' else [args.scenario]
         if args.s_input:
             names = ['custom']
@@ -206,12 +243,13 @@ def main():
                 config = {'security_bits': 128, 'paillier_bits': args.paillier_bits,
                           'nmax': nmax, 'delta': delta,
                           'm': max(1, 4 * nmax // delta), 'days': len(s['updates']),
-                          'network': args.network, 'backend': 'python-paillier-yao-iknp-v1'}
+                          'network': args.network, 'backend': 'python-paillier-yao-iknp-v2-karatsuba'}
                 if args.synthetic_size is not None:
                     config['workload'] = {'initial_size_per_party': args.synthetic_size,
                                           'update_size_per_party': args.update_size,
                                           'kind': args.workload, 'dataset_seed': args.dataset_seed}
-                execute(Path(args.output) / f'{name}-{repeat + 1}', s, r, config)
+                config['network_evidence'] = network_evidence
+                execute(Path(args.output) / f'{name}-{repeat + 1}', s, r, config, timeout=args.timeout)
     finally:
         if net_set:
             subprocess.run(['tc', 'qdisc', 'del', 'dev', 'lo', 'root'], check=True)

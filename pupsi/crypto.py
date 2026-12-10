@@ -106,6 +106,46 @@ def eval_encrypted(coefficients, alpha, pk):
     return result
 
 
+def encrypted_convolution(ciphertexts, scalars, pk, threshold=4):
+    """Karatsuba convolution in the ciphertext group's integer module.
+
+    Ciphertext-group multiplication is polynomial addition; scalar integer
+    multiplication is ciphertext exponentiation. Negative intermediate terms
+    use group inverses. The final plaintext is the SAME integer convolution
+    modulo n; the protocol's fresh Enc(q*s) still rerandomizes every output.
+    No cloud access to plaintext coefficients or secret keys is introduced.
+    """
+    if not ciphertexts or not scalars:
+        return []
+    needed = len(ciphertexts) + len(scalars) - 1
+    size = 1 << (max(len(ciphertexts), len(scalars)) - 1).bit_length()
+    modulus = pk.n2
+
+    def rec(a, b):
+        n = len(a)
+        if n <= threshold:
+            out = [1] * (2 * n - 1)
+            for i, c in enumerate(a):
+                for j, v in enumerate(b):
+                    if c != 1 and v:
+                        out[i + j] = out[i + j] * modpow(c, v, modulus) % modulus
+            return out
+        half = n // 2
+        z0, z2 = rec(a[:half], b[:half]), rec(a[half:], b[half:])
+        middle = rec([x * y % modulus for x, y in zip(a[:half], a[half:])],
+                     [x + y for x, y in zip(b[:half], b[half:])])
+        for k in range(len(middle)):
+            middle[k] = middle[k] * int(gmpy2.invert(z0[k] * z2[k] % modulus, modulus)) % modulus
+        out = [1] * (2 * n - 1)
+        for offset, part in ((0, z0), (half, middle), (2 * half, z2)):
+            for k, c in enumerate(part):
+                out[offset + k] = out[offset + k] * c % modulus
+        return out
+
+    return rec(list(ciphertexts) + [1] * (size - len(ciphertexts)),
+               list(scalars) + [0] * (size - len(scalars)))[:needed]
+
+
 def check_parameters(config, keys):
     """Verify BOTH exact integer mask-budget inequalities from the manuscript."""
     nmax, days, delta, m = (config[k] for k in ('nmax', 'days', 'delta', 'm'))
