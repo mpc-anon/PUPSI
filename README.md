@@ -1,9 +1,32 @@
 # PUPSI: local polynomial refreshes
 
+## Sixteen-worker RR22 profile: build and verify
+
+The following profile uses 16 owner-local processes per party to construct
+and encrypt buckets, records precomputation separately, computes O0 with
+native RR22 and exchanges the complete cache at d=0. d>=1 reuses the cache
+and changes only affected buckets. Both parties share this host's CPU.
+
+```powershell
+docker build -f Dockerfile.rr22 -t pupsi:rr22 .
+New-Item -ItemType Directory -Force results | Out-Null
+docker run --rm -e PUPSI_RR22_BINARY=/opt/rr22-visa-build/pupsi_rr22 pupsi:rr22 -m unittest discover -s tests -v
+docker run --rm -e PYTHONPATH=/app/scripts:/app:/opt/pupsi-python --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/verify_16_workers.py --output /results/verify16-NEW
+```
+
+Use a new output directory each time. The end-to-end check uses 4096
+elements per party, verifies sixteen actual worker PIDs for each owner,
+all 327 cached buckets, native RR22 output, and one mixed update with
+eight deletions plus eight insertions per party against the oracle.
+The raw keys and OT random tapes are never exported. This check does not
+generate or measure the untested 2^18/2^20 cache profiles.
+
 Research reference implementation for **Updatable Private Set Intersection via
 Local Polynomial Refreshes**, based on the user-supplied
-`PUPSI_Masked_Reviewed_Final/main.tex` manuscript. This implements the version
-with **both initial cloud coefficient masks and update matching masks**.
+`PUPSI_Masked_Reviewed_Final/main.tex` manuscript. The primary profile now
+uses **native RR22 for O0, precomputed encrypted bucket caches and local
+updates**. The original cloud initialization with coefficient masks is
+retained as a separate baseline; update matching masks remain active.
 
 This repository is an executable reference backend, not a production security
 certification or an optimized C++ implementation. Performance claims require

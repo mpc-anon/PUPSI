@@ -1,0 +1,3 @@
+PASS results/release16-20261211: every state verified; all launched roles exit 0
+  state=0 time=0.2505s comm=24.031568MB intersection=2048
+  state=1 time=0.7156s comm=3.758022MB intersection=2043
