@@ -1,7 +1,7 @@
-# 16进程版本同步与验证
+# Sixteen-worker release verification
 
-每方16个工作进程，同时在本机运行；预计算构造和加密本方全部桶，d=0使用真实RR22和交换缓存，d>=1复用当前缓存只刷新受影响桶。
+Each party uses 16 owner-local worker processes. Local polynomial construction and fresh encryption are precomputed; online d=0 performs native RR22 and exchanges all prepared buckets. Updates reuse current caches and replace only affected buckets.
 
-本次28项回归通过。端到端测试每方4096元素、327桶，确认每方16个实际工作PID、完整缓存、无云及无预置交集。初始与一轮每方删除8/添加8的交集均逐元素核对正确。使用loopback，属于功能验证，不与此前LAN性能数字混用。
+All 28 tests passed in the recorded release. The end-to-end check used 4,096 elements per party and 327 buckets, verified sixteen actual worker PIDs per owner, full peer caches, no cloud and no oracle-supplied O0. Both initial and post-update intersections were checked element by element. The update deleted eight and inserted eight elements per party.
 
-复现命令见仓库README首节与scripts/verify_16_workers.py。RR22 ssp40、Paillier1024为实验参数。未运行2^18/2^20，未实现跨进程重启状态持久化。
+This loopback run is a functional verification, not a replacement for the shaped-LAN performance samples. Reproduction commands are in the main README and scripts/verify_16_workers.py. RR22 SSP40 and legacy Paillier-1024 are experimental profiles. Cross-process-restart cache persistence and 2^18/2^20 measurements are not included.

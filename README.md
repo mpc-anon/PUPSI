@@ -2,6 +2,16 @@
 
 ## Sixteen-worker RR22 profile: build and verify
 
+Current English performance reports:
+
+- [Controlled updates, initial N=4,096 and 65,536](examples/offline-4096-65536-20261211/report.md)
+- [Controlled updates, initial N=128 and 264](examples/offline-d0-updates-20261211/report.md)
+- [Sixteen-worker functional verification](examples/release16-20261211/report.md)
+
+Recorded numerical results and raw logs are preserved. Historical reports
+may retain their original language; current reports and new report output
+are in English.
+
 The following profile uses 16 owner-local processes per party to construct
 and encrypt buckets, records precomputation separately, computes O0 with
 native RR22 and exchanges the complete cache at d=0. d>=1 reuses the cache
@@ -68,6 +78,22 @@ Update element lists and complete per-phase bucket ID sets are identical.
 Each group builds its initial cache once and continues using current cache
 versions throughout the session. Cross-process-restart state persistence
 is not implemented; experiment logs never export private keys or OT tapes.
+
+Update totals are configurable. For example, to measure the additional
+512- and 1,024-change cases without repeating the previous three cases:
+
+```powershell
+docker run --rm --cap-add NET_ADMIN --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/compare_rr22_mixed.py --offline-initialization --sizes 4096 65536 --update-sizes 512 1024 --repetitions 3 --timeout 1800 --output /results/updates5121024-NEW
+```
+
+`u` is the **total per party**, with `u/2` deletions and `u/2` insertions.
+Thus u=1,024 means 512 deletions and 512 insertions per party. Totals must
+be distinct positive multiples of four, and `u/2` must fit the smaller
+initial set. Every target remains one update round, followed by a separately
+recorded inverse update restoring the baseline. Each new experiment process
+builds its own initial state once; state is reused within that session.
+Different experiment runs use fresh keys/hash seeds, so appended samples
+must be identified as separate runs rather than presented as one session.
 
 `parallel_initial_buckets=True` moves each initial bucket's polynomial
 construction and its fresh Paillier encryption into an owner-local worker

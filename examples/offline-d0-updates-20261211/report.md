@@ -1,22 +1,28 @@
-# 预计算、在线d=0、d>=1更新分阶段实测
+# Precomputation, online initialization and controlled updates
 
-双方先完成参数/密钥和base OT设置、本地桶多项式构造及全部系数加密，再同步进入在线d=0。d=0只执行真实RR22、交换预计算桶向量及同步。每方16个worker，本机共32个，delta100、m41、Paillier1024 legacy，RR22 ssp40四线程、LAN 0.2ms/1Gbps。没有云或预置交集。
+Initial set sizes are 128 and 264 per party. Both use m=41, delta=100 and 16 worker processes per party. Real RR22 computes O0; no oracle output or cloud is supplied to the protocol. The two groups have identical update elements, per-phase affected bucket ID sets and intersection histories.
 
-| 每方初始N | 预计算(s) | 在线d=0(s) | RR22核心(s) | 缓存交换阶段(s) |
+| Initial size per party | Precomputation (s) | Online d=0 (s) | RR22 core (s) | Cache exchange (s) |
 |---|---:|---:|---:|---:|
 | 128 | 1.969795 | 0.081376 | 0.014087 | 0.054594 |
 | 264 | 2.432875 | 0.094446 | 0.017428 | 0.060043 |
 
-预计算保留真实耗时和通信（公钥/base OT等离线交互），并非完全无交互的本地阶段。在线计时在双方均准备完成后重新开始，计入RR22包装、缓存编码/传输/解析和同步；未将已有缓存的生成加密重复计入。完整初始化总成本仍需包含预计算。
+Precomputation includes key generation, offline public-key/base-OT exchanges, local bucket polynomials and fresh coefficient encryption. Online timing restarts after both parties finish preparation and covers RR22, complete prepared-cache exchange and synchronization. Precomputation is retained as a separate cost.
 
-| 每方总增删u | 删除+添加 | N0=128均值(s) | N0=264均值(s) |
-|---|---|---:|---:|
-| 16 | 8+8 | 0.831644 | 0.875029 |
-| 64 | 32+32 | 2.926513 | 3.034394 |
-| 256 | 128+128 | 9.431954 | 9.712150 |
+| Total changes per party | Deletions + insertions | N=128 mean (s) | N=264 mean (s) |
+|---|---|---:|---:|---:|
+| 16 | 8 + 8 | 0.831644 | 0.875029 |
+| 64 | 32 + 32 | 2.926513 | 3.034394 |
+| 256 | 128 + 128 | 9.431954 | 9.712150 |
 
-两组更新元素、哈希、每个删除/插入阶段的桶编号集合、m和delta完全相同；O0均64且整个交集输出历史相同。每项3次会话内测量，每次一轮更新后真实逆向恢复基线，恢复时间不计入目标表。每轮更新包含新桶多项式/加密、求值/解密、匹配、OT、网络及增量交集维护；不包含初始化、全交集导出及oracle核验。
+Each cell contains 3 within-session measurements, one independent key/session instance per initial size. Each target is one update round starting from the original logical sets; real inverse updates restore the baseline afterward. Restoration costs are retained separately, not included in the target means. Keys, ciphertext randomness and OT counters are never rolled back.
 
-38个实际交集状态均核对通过。每组仅一个密钥实例，3次为会话内重复，不能据此证明严格常数时间。实测只支持固定参数与受影响桶时初始集合大小影响较小；更新开销仍依赖增删量、命中桶、delta、密码参数、并行资源和网络。整个组合不是128位安全承诺。
+The receiver refreshes deletion and insertion buckets in separate phases; a bucket touched in both phases is counted twice. The sender refreshes their union. Both full phase bucket ID sets and actual refresh counts are verified, not only their cardinalities. Updates use the real d=0 intersection and peer cache, preserving unaffected entries.
 
-复现：Dockerfile.rr22构建镜像后，带--cap-add NET_ADMIN运行scripts/compare_rr22_mixed.py --offline-initialization --output <新目录>；分析运行scripts/analyze_offline_d0.py。
+Update timing includes bucket refresh, fresh encryption, encrypted evaluation, decryption, private matching, OT, communication, synchronization and incremental intersection maintenance. It excludes initialization, complete-output export, JSON writing and the independent oracle. The encryption/evaluation/decryption pool has 16 processes per party; this does not parallelize all Python garbling, OT or communication. Both parties share one host.
+
+All 38 actual state outputs and baseline restorations passed independent element-level oracle checks. Differences must not be interpreted as a proof of constant time or statistical significance. The result is conditional on the fixed bucket configuration, affected bucket sets, cryptographic parameters, hardware and network.
+
+Parameters: Paillier-1024 is an explicit legacy performance profile; RR22 SSP=40, four native threads; PUPSI internal masking budget=128; LAN target RTT 0.2 ms / 1 Gbit/s; randomizer pools disabled. This combination is not a 128-bit computational/statistical security claim. Current cache reuse is within-session, not persistence across process restarts.
+
+Reproduce with Dockerfile.rr22 and scripts/compare_rr22_mixed.py --offline-initialization --sizes <small> <large> --update-sizes <totals> --repetitions <count> --output <fresh-directory>, using NET_ADMIN. Analyze with scripts/analyze_offline_d0.py.

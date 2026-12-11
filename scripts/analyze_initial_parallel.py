@@ -30,16 +30,16 @@ def main():
                      'worker_polynomial_elapsed_sum_seconds':[x['components']['polynomial_worker_seconds'] for x in (s,r)],
                      'worker_encryption_elapsed_sum_seconds':[x['components']['encryption_worker_seconds'] for x in (s,r)]})
     (out/'analysis.json').write_text(json.dumps({'rows':rows,'verified':True,'source_sha256':plan['source_sha256']},indent=2)+'\n')
-    lines=['# 每方16进程的完整初始化实测','',
-           '双方各16个算术工作进程（本机共32个）同时构造并加密各自桶；接收者真实RR22求O0，再生成并交换所有初始加密桶，未跳过未命中的桶。桶数按各档Nmax设置，delta100、m=floor(8Nmax/100)，仅d=0、不预留后续增长。','',
-           '| 每方元素数 | 每方桶数 | 每方密文数 | RR22核心(s) | 缓存构造/加密/交换(s) | 完整初始化(s) | 总通信(MB) |',
+    lines=['# Full initialization with sixteen workers per party','',
+           'Both owners construct bucket polynomials and freshly encrypt their coefficients concurrently using 16 worker processes each (32 on this host). Real RR22 computes O0 and every initial encrypted bucket is exchanged. No sparse-cache sampling is used. delta=100, m=floor(8*Nmax/100), with Nmax equal to the initial size and no update growth reserved.','',
+           '| Initial elements per party | Buckets per party | Ciphertexts per party | RR22 core (s) | Cache construction/encryption/exchange (s) | Full initialization (s) | Total communication (MB) |',
            '|---|---:|---:|---:|---:|---:|---:|']
     for x in rows:lines.append(f"| {x['n_per_party']} | {x['m']} | {x['ciphertexts_per_party']} | {x['RR22_core_seconds']:.6f} | {x['cache_construction_encryption_exchange_seconds']:.3f} | {x['full_initialization_seconds']:.3f} | {x['actual_initial_MB']:.3f} |")
-    lines+=['','构造桶多项式和该桶101个系数的真实Paillier加密合并为一个owner-local工作进程任务。一次最多32桶提交，批量交换控制峰值内存。每个工作进程仅持本方私钥和对方公钥；未接收另一方输入或私钥。每个密文使用新随机性。每方16个实际worker PID及全桶缓存数量均核对。','',
-            '完整初始化包含密钥生成、自有更新base OT准备、RR22包装、全桶多项式/加密及交换和同步；两组真实交集均经独立oracle逐元素核验。不含进程启动前的输入生成、最终完整交集排序/JSON落盘和oracle时间。RR22和缓存仍顺序执行，不宣称两者已流水重叠。','',
-            '运行配置：原生RR22/Baxos 4线程、ssp40；Paillier1024为显式legacy性能参数；掩码预算128不代表整个组合128位安全。双方各16worker运行在同一台i5-1340P/16逻辑线程主机，共享CPU；不等同于双方各自拥有16个独占核心。LAN模拟0.2ms/1Gbps。','',
-            '本报告两档都是16进程真实测量；未测单进程2^16、2^18或2^20。理想公式T(2^20,16)≈T(2^16,1)不能把右边换成这里的T(2^16,16)。worker分项为各任务墙钟之和，含被调度等待，不能当作单进程CPU时间或直接用于16倍加速推断。每档仅1个独立实例，是性能筛查。','',
-            '复现：构建Dockerfile.rr22，运行scripts/initial_parallel_scale.py --output <新目录>，加--cap-add NET_ADMIN；分析用scripts/analyze_initial_parallel.py。源模块SHA256保存于原始plan/summary及analysis。']
+    lines+=['','Each owner-local task builds one padded polynomial and encrypts all 101 coefficients. Up to 32 buckets are submitted per batch. Workers receive only their own owner key and the peer public key. Every ciphertext has fresh randomness. Sixteen actual worker PIDs per owner and all cached buckets were verified.','',
+            'Full initialization includes keys, base OT for later updates, the RR22 wrapper, all bucket construction/encryption/exchange and synchronization. Independent oracles checked both output intersections element by element. Input generation, final full-output serialization and oracle checks are outside timing. RR22 and cache preparation are sequential in this profile.','',
+            'Parameters: native RR22/Baxos, four threads, SSP40; legacy Paillier-1024, internal masking budget 128. This is not an overall 128-bit security claim. Both owners share one i5-1340P/16-logical-thread host, rather than owning sixteen exclusive cores each. LAN target RTT 0.2 ms / 1 Gbit/s.','',
+            'Both rows measure T(N,16). Neither a single-process calibration nor 2^18/2^20 was measured. The ideal T(2^20,16) approximately T(2^16,1) cannot substitute the measured T(2^16,16) on the right. Summed per-worker elapsed times include scheduling waits and are not single-process CPU times. There is one independent instance per size.','',
+            'Reproduce with Dockerfile.rr22, NET_ADMIN, and scripts/initial_parallel_scale.py --output <fresh-directory>. Analyze with scripts/analyze_initial_parallel.py. Source SHA256 maps are retained in the raw plan, summaries and analysis.']
     (out/'report.md').write_text('\n'.join(lines)+'\n',encoding='utf-8');print(json.dumps(rows,indent=2))
 
 if __name__=='__main__':main()
