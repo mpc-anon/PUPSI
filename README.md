@@ -22,6 +22,22 @@ functional checks remain distinct from an independent security audit.
 
 ### Native RR22 initialization and mixed updates
 
+`initial_cache_offline=True` defines the explicit precomputation boundary:
+keys/base OT setup and local initial polynomial/encryption work finish
+before an owner synchronization. State-0 timing then restarts and includes
+only RR22, exchange of all prepared bucket ciphertexts and synchronization.
+State-0 metrics retain `offline_initialization` costs separately. In this
+mode `rr22_cache_preparation_seconds` measures the cache exchange phase;
+without the flag it also includes local construction/encryption.
+Subsequent rounds use the real resulting O0 and peer caches, with fresh
+refreshed buckets and normal advancing OT state.
+
+Use `scripts/compare_rr22_mixed.py --offline-initialization --output <fresh>`
+and `scripts/analyze_offline_d0.py` to reproduce the controlled test. Both
+initial sizes use the same deletion and insertion bucket ID sets, not just
+equal bucket counts. These are single-round target measurements with real
+inverse updates restoring the logical baseline between repetitions.
+
 `parallel_initial_buckets=True` moves each initial bucket's polynomial
 construction and its fresh Paillier encryption into an owner-local worker
 job. It is opt-in; the previous initialization path remains the default.

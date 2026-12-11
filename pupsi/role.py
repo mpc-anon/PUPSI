@@ -215,6 +215,25 @@ class Owner:
         phase_start = time.perf_counter()
         self.ot = OT(self.peer, role, self.session)
         self.component('base_ot_setup_wall_seconds', phase_start)
+        offline_entries = None
+        if config.get('initial_cache_offline',False):
+            if not rr22 or preset:
+                raise ValueError('offline cache boundary requires real RR22 initialization')
+            offline_entries={}
+            batch=2*config.get('workers',1)
+            for first in range(0,config['m'],batch):
+                pending={j:self.workers.initial_bucket_async(self.buckets[j],role,config)
+                         for j in range(first,min(first+batch,config['m']))}
+                for j,job in pending.items():
+                    value=job.result()[0]
+                    self.polys[j]=value['coefficients']
+                    offline_entries[j]=value['encrypted']
+            self.peer.barrier(role)
+            self.offline_initialization={'seconds':time.perf_counter()-start,
+                'sent_bytes':self.peer.sent-sent0,'prepared_buckets':len(offline_entries),
+                'coefficient_encryptions':len(offline_entries)*(config['delta']+1)}
+            self.components={}
+            start,sent0=time.perf_counter(),self.peer.sent
         if rr22:
             from .rr22 import initial_intersection
             phase_start = time.perf_counter()
@@ -227,7 +246,9 @@ class Owner:
             batch = 2*config.get('workers',1) if config.get('parallel_initial_buckets',False) else 8
             for first in range(0, config['m'], batch):
                 indices = list(range(first, min(first + batch, config['m'])))
-                if config.get('parallel_initial_buckets',False):
+                if offline_entries is not None:
+                    entries=[[j,offline_entries[j]] for j in indices]
+                elif config.get('parallel_initial_buckets',False):
                     pending = {j:self.workers.initial_bucket_async(self.buckets[j],role,config) for j in indices}
                     entries=[]
                     for j in indices:
@@ -391,6 +412,8 @@ class Owner:
         record['output_materialization_seconds_outside_update'] = time.perf_counter() - recording_start
         if day == 0 and hasattr(self, 'rr22_stats'):
             record['rr22'] = dict(self.rr22_stats)
+        if day == 0 and hasattr(self,'offline_initialization'):
+            record['offline_initialization']=dict(self.offline_initialization)
         return record
 
 

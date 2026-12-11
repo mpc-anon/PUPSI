@@ -26,7 +26,7 @@ PUBLIC_CONFIG_FIELDS = ('security_bits', 'paillier_bits', 'nmax', 'delta', 'm',
                         'encrypt_chunk', 'evaluate_chunk', 'inline_decrypt_limit', 'resident_keys',
                         'experimental_legacy_paillier', 'preset_initial_state', 'computational_security_profile',
                         'bucket_expansion', 'cloud_workers', 'initial_psi',
-                        'rr22_binary', 'rr22_port', 'rr22_ssp', 'rr22_threads', 'parallel_initial_buckets')
+                        'rr22_binary', 'rr22_port', 'rr22_ssp', 'rr22_threads', 'parallel_initial_buckets', 'initial_cache_offline')
 
 
 def public_role_config(config):

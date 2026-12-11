@@ -37,7 +37,7 @@ def workload(n):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--offline-initialization',action='store_true');a=p.parse_args()
     root=Path(a.output);root.mkdir(parents=True,exist_ok=False)
     workloads={};commitments={}
     for n in (128,264):
@@ -55,6 +55,7 @@ def main():
            inline_decrypt_limit=1,resident_keys=True,precompute_updates=True,
            pipeline_updates=True,randomizer_cache_buckets=0,hash_seed=seed,
            network='LAN',backend='real-RR22-full-cache-controlled-mixed')
+    if a.offline_initialization:c.update(initial_cache_offline=True,parallel_initial_buckets=True,workers=16)
     plan={'scope':'Real RR22 O0, all encrypted buckets exchanged, no cloud in main runs.',
           'sizes':[128,264],'cases':[['mixed',u] for u in (16,64,256)],
           'repetitions':3,'round_labels':labels,'config':c,'input_sha256':commitments,
@@ -96,13 +97,13 @@ def main():
             result=execute(root/f'N{n}',*hs,{**c,'network_evidence':network},timeout=900)
             assert set(result['exit_codes'])=={'S','R'}
             progress.append(f'rr22-{n}');(root/'progress.json').write_text(json.dumps(progress))
-        for n,hs in workloads.items():
+        for n,hs in ([] if a.offline_initialization else workloads.items()):
             # Same inputs/parameters/runtime/network, real cloud-only d=0 comparison.
             print(f'START cloud baseline N={n}',flush=True)
             empty=[{'initial':h['initial'],'updates':[]} for h in hs]
             execute(root/f'cloud-N{n}',*empty,{**c,'days':0,'initial_psi':'cloud','network_evidence':network},timeout=600)
             progress.append(f'cloud-{n}');(root/'progress.json').write_text(json.dumps(progress))
-        (root/'complete.json').write_text(json.dumps({'all_passed':True,'instances':2,'measured_updates':18,'restoration_updates':18,'states':38,'cloud_baseline_states':2},indent=2))
+        (root/'complete.json').write_text(json.dumps({'all_passed':True,'instances':2,'measured_updates':18,'restoration_updates':18,'states':38,'cloud_baseline_states':0 if a.offline_initialization else 2},indent=2))
     finally:
         subprocess.run(['tc','qdisc','del','dev','lo','root'],check=True)
 
