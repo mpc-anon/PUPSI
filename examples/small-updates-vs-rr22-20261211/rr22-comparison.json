@@ -1,0 +1,166 @@
+{
+  "verified_RR22_runs": 30,
+  "rows": [
+    {
+      "initial_size": 4096,
+      "total_changes_per_party": 4,
+      "PUPSI_update_seconds": 0.253439714666456,
+      "PUPSI_update_MB": 0.9453596666666667,
+      "RR22_full_PSI_seconds": 0.015915188666666667,
+      "RR22_full_PSI_MB": 0.44757,
+      "RR22_wrapper_seconds": 0.0771551743321955,
+      "PUPSI_less_communication": false,
+      "PUPSI_less_protocol_time": false,
+      "RR22_core_samples": [
+        0.0165234,
+        0.015210803,
+        0.016011363
+      ]
+    },
+    {
+      "initial_size": 4096,
+      "total_changes_per_party": 8,
+      "PUPSI_update_seconds": 0.4901211933344409,
+      "PUPSI_update_MB": 1.8829253333333333,
+      "RR22_full_PSI_seconds": 0.018159000333333335,
+      "RR22_full_PSI_MB": 0.44757,
+      "RR22_wrapper_seconds": 0.07696567333308242,
+      "PUPSI_less_communication": false,
+      "PUPSI_less_protocol_time": false,
+      "RR22_core_samples": [
+        0.022836695,
+        0.015931879,
+        0.015708427
+      ]
+    },
+    {
+      "initial_size": 4096,
+      "total_changes_per_party": 16,
+      "PUPSI_update_seconds": 0.9677071546672474,
+      "PUPSI_update_MB": 3.75809,
+      "RR22_full_PSI_seconds": 0.015741251,
+      "RR22_full_PSI_MB": 0.44757,
+      "RR22_wrapper_seconds": 0.09267555033390333,
+      "PUPSI_less_communication": false,
+      "PUPSI_less_protocol_time": false,
+      "RR22_core_samples": [
+        0.015294662,
+        0.016129036,
+        0.015800055
+      ]
+    },
+    {
+      "initial_size": 4096,
+      "total_changes_per_party": 32,
+      "PUPSI_update_seconds": 2.066554418001033,
+      "PUPSI_update_MB": 7.510434,
+      "RR22_full_PSI_seconds": 0.015131467333333332,
+      "RR22_full_PSI_MB": 0.44757,
+      "RR22_wrapper_seconds": 0.0771321979991626,
+      "PUPSI_less_communication": false,
+      "PUPSI_less_protocol_time": false,
+      "RR22_core_samples": [
+        0.014679293,
+        0.015666041,
+        0.015049068
+      ]
+    },
+    {
+      "initial_size": 4096,
+      "total_changes_per_party": 64,
+      "PUPSI_update_seconds": 4.189940233332891,
+      "PUPSI_update_MB": 15.01526,
+      "RR22_full_PSI_seconds": 0.015672224999999998,
+      "RR22_full_PSI_MB": 0.44757,
+      "RR22_wrapper_seconds": 0.07845156933399267,
+      "PUPSI_less_communication": false,
+      "PUPSI_less_protocol_time": false,
+      "RR22_core_samples": [
+        0.015315587,
+        0.015764252,
+        0.015936836
+      ]
+    },
+    {
+      "initial_size": 65536,
+      "total_changes_per_party": 4,
+      "PUPSI_update_seconds": 0.24282357133415644,
+      "PUPSI_update_MB": 0.9454033333333333,
+      "RR22_full_PSI_seconds": 0.06777775033333333,
+      "RR22_full_PSI_MB": 2.347106,
+      "RR22_wrapper_seconds": 0.2765809243331508,
+      "PUPSI_less_communication": true,
+      "PUPSI_less_protocol_time": false,
+      "RR22_core_samples": [
+        0.08398218,
+        0.058593839,
+        0.060757232
+      ]
+    },
+    {
+      "initial_size": 65536,
+      "total_changes_per_party": 8,
+      "PUPSI_update_seconds": 0.4616351743316045,
+      "PUPSI_update_MB": 1.8829726666666666,
+      "RR22_full_PSI_seconds": 0.05994313,
+      "RR22_full_PSI_MB": 2.347106,
+      "RR22_wrapper_seconds": 0.22563018800065038,
+      "PUPSI_less_communication": true,
+      "PUPSI_less_protocol_time": false,
+      "RR22_core_samples": [
+        0.060168158,
+        0.05962585,
+        0.060035382
+      ]
+    },
+    {
+      "initial_size": 65536,
+      "total_changes_per_party": 16,
+      "PUPSI_update_seconds": 1.0212717560001086,
+      "PUPSI_update_MB": 3.7581433333333334,
+      "RR22_full_PSI_seconds": 0.05984821333333333,
+      "RR22_full_PSI_MB": 2.347106,
+      "RR22_wrapper_seconds": 0.2472826350009806,
+      "PUPSI_less_communication": false,
+      "PUPSI_less_protocol_time": false,
+      "RR22_core_samples": [
+        0.060356605,
+        0.058354155,
+        0.06083388
+      ]
+    },
+    {
+      "initial_size": 65536,
+      "total_changes_per_party": 32,
+      "PUPSI_update_seconds": 2.1230447643332204,
+      "PUPSI_update_MB": 7.510586,
+      "RR22_full_PSI_seconds": 0.05889231833333333,
+      "RR22_full_PSI_MB": 2.347106,
+      "RR22_wrapper_seconds": 0.24960835666691614,
+      "PUPSI_less_communication": false,
+      "PUPSI_less_protocol_time": false,
+      "RR22_core_samples": [
+        0.058004205,
+        0.058568681,
+        0.060104069
+      ]
+    },
+    {
+      "initial_size": 65536,
+      "total_changes_per_party": 64,
+      "PUPSI_update_seconds": 4.163847369001208,
+      "PUPSI_update_MB": 15.015615,
+      "RR22_full_PSI_seconds": 0.059116515333333335,
+      "RR22_full_PSI_MB": 2.347106,
+      "RR22_wrapper_seconds": 0.2815343900001608,
+      "PUPSI_less_communication": false,
+      "PUPSI_less_protocol_time": false,
+      "RR22_core_samples": [
+        0.062321041,
+        0.05725434,
+        0.057774165
+      ]
+    }
+  ],
+  "comparison": "resident-state PUPSI round vs native RR22 init/run/flush; wrapper I/O excluded from primary RR22 timing"
+}

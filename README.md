@@ -2,10 +2,13 @@
 
 ## Sixteen-worker RR22 profile: build and verify
 
+Current default update totals are **4, 8, 16, 32 and 64 per party** (equal deletion/insertion halves). Larger-update reports are historical measurements, not the default run profile.
+
 Current English performance reports:
 
+- [Current small updates (4–64) versus full RR22 reruns](examples/small-updates-vs-rr22-20261211/rr22-comparison.md)
 - [Experiment guide and configurable update budgets](docs/EXPERIMENT_GUIDE.md)
-- [Added totals 512 and 1,024, initial N=4,096 and 65,536](examples/offline-updates5121024-20261211/report.md)
+- [Historical totals 512 and 1,024, initial N=4,096 and 65,536](examples/offline-updates5121024-20261211/report.md)
 - [Controlled updates, initial N=4,096 and 65,536](examples/offline-4096-65536-20261211/report.md)
 - [Controlled updates, initial N=128 and 264](examples/offline-d0-updates-20261211/report.md)
 - [Sixteen-worker functional verification](examples/release16-20261211/report.md)
@@ -81,11 +84,11 @@ Each group builds its initial cache once and continues using current cache
 versions throughout the session. Cross-process-restart state persistence
 is not implemented; experiment logs never export private keys or OT tapes.
 
-Update totals are configurable. For example, to measure the additional
-512- and 1,024-change cases without repeating the previous three cases:
+Update totals are configurable. The current recommended small-update
+profile compares cached updates with full RR22 reruns:
 
 ```powershell
-docker run --rm --cap-add NET_ADMIN --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/compare_rr22_mixed.py --offline-initialization --sizes 4096 65536 --update-sizes 512 1024 --repetitions 3 --timeout 1800 --output /results/updates5121024-NEW
+docker run --rm --cap-add NET_ADMIN --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/compare_rr22_mixed.py --offline-initialization --sizes 4096 65536 --update-sizes 4 8 16 32 64 --repetitions 3 --rr22-update-baseline --timeout 1800 --output /results/small-updates-NEW
 ```
 
 `u` is the **total per party**, with `u/2` deletions and `u/2` insertions.
@@ -120,7 +123,8 @@ is supplied. Both owners then build and exchange every encrypted bucket
 and execute the existing PUPSI updates. The RR22 backend launches no cloud.
 
 Run `scripts/compare_rr22_mixed.py` for small N=128/264, delta=100, m=41.
-Each party's total mixed budget 16/64/256 means delete/add 8/32/128 each.
+The default per-party mixed budgets 4/8/16/32/64 mean equal deletion and
+insertion halves. Historical 16/64/256 runs require those explicit totals.
 The two sizes have identical deletion, insertion and union bucket ID sets,
 and identical intersection histories. Three within-session repetitions
 restore the original sets through actual inverse updates after each target

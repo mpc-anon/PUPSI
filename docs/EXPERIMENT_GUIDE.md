@@ -33,11 +33,12 @@ All totals are **per party**, not a combined total for both parties.
 
 | Total u | Deletions | Insertions |
 |---:|---:|---:|
+| 4 | 2 | 2 |
+| 8 | 4 | 4 |
 | 16 | 8 | 8 |
 | 64 | 32 | 32 |
 | 256 | 128 | 128 |
-| 512 | 256 | 256 |
-| 1,024 | 512 | 512 |
+
 
 Totals must be distinct positive multiples of four. The smaller initial
 set must contain at least u/2 elements for deletion. Invalid workloads are
@@ -64,32 +65,51 @@ its cost is recorded separately. Keys, OT counters and randomness are not
 rolled back. Three repetitions share one key/session per initial size;
 these are not three independent-key trials.
 
-## Reproduce the added cases
+## Reproduce the current small-update comparison
 
 From the repository root in PowerShell:
 
 ```powershell
 docker build -f Dockerfile.rr22 -t pupsi:rr22 .
 New-Item -ItemType Directory -Force results | Out-Null
-docker run --rm --cap-add NET_ADMIN --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/compare_rr22_mixed.py --offline-initialization --sizes 4096 65536 --update-sizes 512 1024 --repetitions 3 --timeout 1800 --output /results/updates5121024-NEW
-docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/analyze_offline_d0.py --suite /results/updates5121024-NEW --output /results/updates5121024-NEW-analysis
+docker run --rm --cap-add NET_ADMIN --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/compare_rr22_mixed.py --offline-initialization --sizes 4096 65536 --update-sizes 4 8 16 32 64 --repetitions 3 --rr22-update-baseline --timeout 1800 --output /results/small-updates-NEW
+docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/analyze_offline_d0.py --suite /results/small-updates-NEW --output /results/small-updates-NEW-analysis
+docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/analyze_rr22_reruns.py --suite /results/small-updates-NEW --analysis /results/small-updates-NEW-analysis
 ```
 
-Use a fresh output directory. To run all five totals in one session, pass
-`--update-sizes 16 64 256 512 1024` and allow a longer timeout. Each session
+Use a fresh output directory. Current defaults stop at u=64. Earlier
+512/1,024 results are retained only as historical records. Each session
 builds its own full cache once. Reuse is within-session; restoring protocol
 state across process restarts is not implemented.
 
 ## Read the results
 
+- [Current totals 4 through 64 versus full RR22](../examples/small-updates-vs-rr22-20261211/rr22-comparison.md)
 - [Previous totals 16, 64 and 256](../examples/offline-4096-65536-20261211/report.md)
-- [Added totals 512 and 1,024](../examples/offline-updates5121024-20261211/report.md)
+- [Historical totals 512 and 1,024](../examples/offline-updates5121024-20261211/report.md)
+
+In the recorded small-update comparison, PUPSI sends fewer bytes than a
+full RR22 rerun only for u=4 and u=8 at initial N=65,536. It sends more
+bytes at N=4,096 for all tested totals and at N=65,536 for u>=16. Its
+elapsed protocol time is higher in every tested cell. These findings apply
+to this Python/Paillier/garbling backend and the recorded parameters;
+communication savings must not be described as a computation-time win.
 
 Separate runs use fresh keys and public hashes. Their rows must retain
 their run identity when combined in a paper table. Precomputation, online
 d=0 and target update timings are separate; complete-output export and
 oracle checking are outside update timing. Raw logs preserve measured
 values even when report prose is translated.
+
+For the direct comparison, RR22 is rerun on each exact post-update set.
+Native protocol timing excludes file I/O, connection setup, process startup
+and output-file writing; wrapper times are retained separately. Cached
+PUPSI timings include its complete target round with resident state.
+Both are elapsed protocol times including communication, not CPU-only
+measurements. RR22 has four native threads per party; PUPSI has sixteen
+arithmetic workers and serial Python stages. The comparison therefore
+describes these implementations/configurations, not equal CPU allocation
+or a general theoretical superiority result.
 
 Paillier-1024 is a legacy performance profile, RR22 uses SSP40, and the
 internal PUPSI masking budget is 128. The combined system is not a 128-bit

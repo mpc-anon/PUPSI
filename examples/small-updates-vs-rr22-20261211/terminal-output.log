@@ -1,0 +1,68 @@
+START RR22 N=4096; O0 + full cache, then mixed updates
+PASS results/small-updates-vs-rr22-20261211/N4096: every state verified; all launched roles exit 0
+  state=0 time=6.4835s comm=378.513532MB intersection=2048
+  state=1 time=0.2387s comm=0.945359MB intersection=2049
+  state=2 time=0.2313s comm=0.945348MB intersection=2048
+  state=3 time=0.3707s comm=1.882959MB intersection=2048
+  state=4 time=0.3867s comm=1.882936MB intersection=2048
+  state=5 time=0.8898s comm=3.758085MB intersection=2049
+  state=6 time=1.0471s comm=3.758044MB intersection=2048
+  state=7 time=2.0070s comm=7.510441MB intersection=2048
+  state=8 time=2.2263s comm=7.510449MB intersection=2048
+  state=9 time=4.3774s comm=15.015329MB intersection=2048
+  state=10 time=4.2454s comm=15.015261MB intersection=2048
+  state=11 time=0.2427s comm=0.945369MB intersection=2049
+  state=12 time=0.3044s comm=0.945351MB intersection=2048
+  state=13 time=0.6034s comm=1.882897MB intersection=2048
+  state=14 time=0.5056s comm=1.882922MB intersection=2048
+  state=15 time=0.9999s comm=3.758106MB intersection=2049
+  state=16 time=0.9948s comm=3.758071MB intersection=2048
+  state=17 time=1.9939s comm=7.510452MB intersection=2048
+  state=18 time=2.0544s comm=7.510451MB intersection=2048
+  state=19 time=4.1822s comm=15.015206MB intersection=2048
+  state=20 time=4.1987s comm=15.015310MB intersection=2048
+  state=21 time=0.2789s comm=0.945351MB intersection=2049
+  state=22 time=0.3012s comm=0.945385MB intersection=2048
+  state=23 time=0.4963s comm=1.882920MB intersection=2048
+  state=24 time=0.5068s comm=1.882957MB intersection=2048
+  state=25 time=1.0134s comm=3.758079MB intersection=2049
+  state=26 time=0.9565s comm=3.758063MB intersection=2048
+  state=27 time=2.1987s comm=7.510409MB intersection=2048
+  state=28 time=1.9808s comm=7.510452MB intersection=2048
+  state=29 time=4.0103s comm=15.015245MB intersection=2048
+  state=30 time=4.1412s comm=15.015385MB intersection=2048
+START RR22 N=65536; O0 + full cache, then mixed updates
+PASS results/small-updates-vs-rr22-20261211/N65536: every state verified; all launched roles exit 0
+  state=0 time=6.7601s comm=380.440596MB intersection=2048
+  state=1 time=0.2658s comm=0.945421MB intersection=2049
+  state=2 time=0.2459s comm=0.945380MB intersection=2048
+  state=3 time=0.3790s comm=1.882981MB intersection=2048
+  state=4 time=0.4623s comm=1.882981MB intersection=2048
+  state=5 time=1.0055s comm=3.758173MB intersection=2049
+  state=6 time=1.0376s comm=3.758162MB intersection=2048
+  state=7 time=2.0857s comm=7.510598MB intersection=2048
+  state=8 time=2.0433s comm=7.510593MB intersection=2048
+  state=9 time=4.2085s comm=15.015636MB intersection=2048
+  state=10 time=4.0779s comm=15.015651MB intersection=2048
+  state=11 time=0.2332s comm=0.945390MB intersection=2049
+  state=12 time=0.2439s comm=0.945380MB intersection=2048
+  state=13 time=0.5095s comm=1.882967MB intersection=2048
+  state=14 time=0.5309s comm=1.882990MB intersection=2048
+  state=15 time=1.0325s comm=3.758137MB intersection=2049
+  state=16 time=0.9896s comm=3.758124MB intersection=2048
+  state=17 time=2.2688s comm=7.510578MB intersection=2048
+  state=18 time=2.0041s comm=7.510601MB intersection=2048
+  state=19 time=4.0468s comm=15.015586MB intersection=2048
+  state=20 time=4.1167s comm=15.015646MB intersection=2048
+  state=21 time=0.2295s comm=0.945399MB intersection=2049
+  state=22 time=0.2628s comm=0.945374MB intersection=2048
+  state=23 time=0.4964s comm=1.882970MB intersection=2048
+  state=24 time=0.5103s comm=1.882987MB intersection=2048
+  state=25 time=1.0258s comm=3.758120MB intersection=2049
+  state=26 time=0.9867s comm=3.758115MB intersection=2048
+  state=27 time=2.0146s comm=7.510582MB intersection=2048
+  state=28 time=2.0013s comm=7.510603MB intersection=2048
+  state=29 time=4.2362s comm=15.015623MB intersection=2048
+  state=30 time=4.3529s comm=15.015590MB intersection=2048
+START full RR22 reruns on updated sets N=4096
+START full RR22 reruns on updated sets N=65536

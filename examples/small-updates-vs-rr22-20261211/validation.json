@@ -1,0 +1,10 @@
+{
+  "PUPSI_states": 62,
+  "RR22_reruns": 30,
+  "all_outputs_correct": true,
+  "unit_tests_passed": 30,
+  "maximum_total_changes_per_party": 64,
+  "same_phase_bucket_sets": true,
+  "docker_reanalysis_identical": true,
+  "measured_source_bytes_match": true
+}

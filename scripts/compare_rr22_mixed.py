@@ -23,7 +23,7 @@ def validate_workload(base_size,update_sizes,repetitions):
         raise ValueError('Each total must be a positive multiple of four with u/2 <= smaller initial size')
 
 
-def workload(n,base_size=128,update_sizes=(16,64,256),repetitions=3):
+def workload(n,base_size=128,update_sizes=(4,8,16,32,64),repetitions=3):
     validate_workload(base_size,update_sizes,repetitions)
     histories=[]
     for role in ('S','R'):
@@ -47,7 +47,7 @@ def workload(n,base_size=128,update_sizes=(16,64,256),repetitions=3):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--offline-initialization',action='store_true');p.add_argument('--sizes',type=int,nargs=2,default=[128,264]);p.add_argument('--update-sizes',type=int,nargs='+',default=[16,64,256]);p.add_argument('--repetitions',type=int,default=3);p.add_argument('--timeout',type=int,default=1800);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--offline-initialization',action='store_true');p.add_argument('--sizes',type=int,nargs=2,default=[128,264]);p.add_argument('--update-sizes',type=int,nargs='+',default=[4,8,16,32,64]);p.add_argument('--repetitions',type=int,default=3);p.add_argument('--timeout',type=int,default=1800);p.add_argument('--rr22-update-baseline',action='store_true');a=p.parse_args()
     validate_workload(a.sizes[0],a.update_sizes,a.repetitions)
     root=Path(a.output);root.mkdir(parents=True,exist_ok=False)
     assert 128<=a.sizes[0]<a.sizes[1] and a.sizes[0]%2==0
@@ -71,7 +71,7 @@ def main():
     c.update(nmax=max(520,max(a.sizes)));c['m']=8*c['nmax']//100
     plan={'scope':'Real RR22 O0, all encrypted buckets exchanged, no cloud in main runs.',
           'sizes':a.sizes,'cases':[['mixed',u] for u in a.update_sizes],
-          'repetitions':a.repetitions,'round_labels':labels,'config':c,'input_sha256':commitments,
+          'rr22_update_baseline':a.rr22_update_baseline,'repetitions':a.repetitions,'round_labels':labels,'config':c,'input_sha256':commitments,
           'restoration':'Each measured one-round replacement is followed by inverse update restoring exact baseline sets and O0; restore cost retained separately.',
           'mixed_budget':'PER PARTY total u = deletions + insertions, equal halves.',
           'native_binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest(),
@@ -116,6 +116,11 @@ def main():
             empty=[{'initial':h['initial'],'updates':[]} for h in hs]
             execute(root/f'cloud-N{n}',*empty,{**c,'days':0,'initial_psi':'cloud','network_evidence':network},timeout=600)
             progress.append(f'cloud-{n}');(root/'progress.json').write_text(json.dumps(progress))
+        if a.rr22_update_baseline:
+            from rr22_rerun_baseline import measure
+            for n,hs in workloads.items():
+                print(f'START full RR22 reruns on updated sets N={n}',flush=True)
+                measure(root/'rr22-reruns'/f'N{n}',hs,labels,c)
         (root/'complete.json').write_text(json.dumps({'all_passed':True,'instances':2,'measured_updates':2*len(a.update_sizes)*a.repetitions,'restoration_updates':2*len(a.update_sizes)*a.repetitions,'states':2*(c['days']+1),'cloud_baseline_states':0 if a.offline_initialization else 2},indent=2))
     finally:
         subprocess.run(['tc','qdisc','del','dev','lo','root'],check=True)
