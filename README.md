@@ -18,6 +18,56 @@ The revised paper-local suite records source hashes, actual network probes,
 stage timings and independent per-instance repetitions. Full multi-party
 functional checks remain distinct from an independent security audit.
 
+## Pipeline and one-use randomizer cache
+
+The CLI enables `--pipeline-updates` by default. R publishes its deletion
+refresh once its first-stage preparation is ready while its future insertion
+ciphertexts continue in its local worker pool. The insertion snapshot is
+installed only after private matching and intersection maintenance, preserving
+publication order and the active surviving receiver state.
+
+The optional randomizer cache is **off by default**. Enable it with
+`--randomizer-cache-buckets 2 --randomizer-cache-masks 4`. At delta=48 this
+stores up to 98 own-key randomization factors and 4 peer-key factors per owner.
+These are public capacity settings, not an update-size limit. Cache misses
+use fresh ordinary encryption and are explicitly counted. No current or
+future batch contents determine refill targets; only capacity and previously
+unused inventory do. Factors are key-bound and removed before use, retained
+only in volatile owner-local memory, and excluded from serialization/logging.
+The non-copyable API is not protection against a malicious process reading
+its own memory or a claim of secure erasure.
+
+Timing fields now distinguish:
+
+- `seconds`: full per-update cost, including cold randomizer fill, refill,
+  current-batch preparation, online processing and ordinary peer waits.
+- `response_seconds`: time after that owner's randomizer refill finishes,
+  including its batch-specific preparation and any wait for the peer.
+- `online_seconds`: time after that owner's first-stage preparation is ready;
+  includes any remaining deferred insertion wait.
+- `randomizer_precompute_seconds`: explicitly charged refill time.
+
+The legacy `online_seconds` boundary changes with scheduling: pipeline
+execution starts while insertion preparation is still in flight, so that
+field can rise even when full time falls. Use full time and response time
+for comparisons between modes, rather than comparing the legacy field.
+Do not add independently maximized S/R phase columns. A lower response time
+with the cache does not imply less total computation; unused ending stock is
+retained in the accounting. See
+[`examples/pipeline-screening-20261211/report.md`](examples/pipeline-screening-20261211/report.md).
+The screening uses one instance/configuration, three epochs, with cold costs
+included. The v4 baseline is archived as a separate build context.
+
+```powershell
+docker build -t pupsi:baseline-v4 examples/pipeline-screening-20261211/baseline-v4
+docker build -t pupsi:pipeline .
+python scripts/run_pipeline_samples.py --output-name pipeline-NEW
+python scripts/analyze_pipeline_samples.py --suite results/pipeline-NEW --output results/pipeline-NEW-analysis
+```
+
+For broken local registry mirrors, use the pinned direct-registry base-image
+override documented below. Cloud CS remains initial-only at d=0.
+
 ## Optimized screening revision (2026-12-11)
 
 The current CLI backend adds own-key CRT Paillier encryption, CRT decryption,

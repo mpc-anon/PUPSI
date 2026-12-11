@@ -1,0 +1,39 @@
+{
+  "CS": [
+    "/usr/local/bin/python",
+    "-m",
+    "pupsi.role",
+    "--role",
+    "CS",
+    "--config",
+    "/tmp/pupsi-protocol-cadnkpsx/config.json",
+    "--output",
+    "/tmp/pupsi-protocol-cadnkpsx/CS-metrics.json"
+  ],
+  "S": [
+    "/usr/local/bin/python",
+    "-m",
+    "pupsi.role",
+    "--role",
+    "S",
+    "--config",
+    "/tmp/pupsi-protocol-cadnkpsx/config.json",
+    "--output",
+    "/tmp/pupsi-protocol-cadnkpsx/S-metrics.json",
+    "--input",
+    "/tmp/pupsi-protocol-cadnkpsx/S-input.json"
+  ],
+  "R": [
+    "/usr/local/bin/python",
+    "-m",
+    "pupsi.role",
+    "--role",
+    "R",
+    "--config",
+    "/tmp/pupsi-protocol-cadnkpsx/config.json",
+    "--output",
+    "/tmp/pupsi-protocol-cadnkpsx/R-metrics.json",
+    "--input",
+    "/tmp/pupsi-protocol-cadnkpsx/R-input.json"
+  ]
+}

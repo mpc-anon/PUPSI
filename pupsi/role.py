@@ -235,14 +235,26 @@ class Owner:
         records = [self.record(0, time.perf_counter() - start, self.peer.sent + cloud.sent - sent0, output)]
         cloud.sock.close()
         for day, change in enumerate(self.inputs['updates'], 1):
+            self.peer.barrier(role)
+            start, sent0 = time.perf_counter(), self.peer.sent
+            self.components = {}
+            cache_buckets = config.get('randomizer_cache_buckets', 0)
+            offline_start = time.perf_counter()
+            if cache_buckets:
+                # Before inspecting the current batch. Public cache capacities
+                # and previous unused inventory alone determine the refill.
+                self.workers.refill_randomizers(self.sk.pk, self.other_pk,
+                    cache_buckets * (config['delta'] + 1),
+                    config.get('randomizer_cache_masks', 4), self.sk)
+            offline_seconds = time.perf_counter() - offline_start if cache_buckets else 0.0
+            self.components['randomizer_precompute_seconds'] = offline_seconds
+            response_start = time.perf_counter()
             minus, plus = set(change['minus']), set(change['plus'])
             if len(minus) != len(change['minus']) or len(plus) != len(change['plus']):
                 raise ValueError('duplicate update elements')
             if not minus <= self.elements or plus & self.elements:
                 raise ValueError('invalid input history')
-            self.peer.barrier(role)
-            start, sent0 = time.perf_counter(), self.peer.sent
-            self.components = {}
+            pipeline = config.get('pipeline_updates', False)
             prepared_first = prepared_last = None
             self.prepared_match_material = {}
             preparation_seconds = preparation_sync_seconds = 0.0
@@ -252,15 +264,17 @@ class Owner:
                 # installed until matching and intersection merge have finished.
                 phase_start = time.perf_counter()
                 prepared_first = self.prepare_refresh(minus, set() if role == 'R' else plus)
-                if role == 'R':
+                if role == 'R' and not pipeline:
                     prepared_last = self.prepare_refresh(set(), plus, base_minus=minus)
                 # Candidate order, mask coins and mask ciphertexts are local;
                 # polynomial evaluation must wait for the peer's refreshed cache.
                 batches = [('S-del', minus), ('S-add', plus)] if role == 'S' else [('R-add', plus)]
                 for label, candidates in batches:
                     self.prepared_match_material[f'{day}/{label}'] = self.prepare_match_material(candidates)
+                if role == 'R' and pipeline:
+                    prepared_last = self.prepare_refresh(set(), plus, base_minus=minus)
                 self.finish_preparation(prepared_first)
-                if prepared_last is not None:
+                if prepared_last is not None and not pipeline:
                     self.finish_preparation(prepared_last)
                 for tag, material in self.prepared_match_material.items():
                     candidates, alpha, masks, pending = material
@@ -270,6 +284,7 @@ class Owner:
                 # No new network barrier: proceed as soon as this owner's
                 # preparation is ready; ordinary protocol receives await data.
             online_start = time.perf_counter()
+            deferred_insertion_seconds = 0.0
             # Publish R deletion, S combined, then R insertion in paper order.
             if role == 'R':
                 self.refresh(minus, set(), prepared=prepared_first)
@@ -282,13 +297,18 @@ class Owner:
             added_r = self.match('S', plus if role == 'R' else None, f'{day}/R-add')
             if role == 'R':
                 output = (output - minus - deleted) | added_s | added_r
+                insertion_start = time.perf_counter()
                 self.refresh(set(), plus, prepared=prepared_last)
+                deferred_insertion_seconds = time.perf_counter() - insertion_start
             else:
                 self.receive_refresh()
             self.peer.barrier(role)
             end = time.perf_counter()
             record = self.record(day, end - start, self.peer.sent - sent0, output)
             record.update(online_seconds=end - online_start,
+                          final_receiver_refresh_seconds=deferred_insertion_seconds,
+                          response_seconds=end - response_start,
+                          randomizer_precompute_seconds=offline_seconds,
                           local_precompute_seconds=preparation_seconds,
                           precompute_sync_seconds=preparation_sync_seconds)
             records.append(record)
@@ -299,7 +319,8 @@ class Owner:
     def record(self, day, seconds, sent, output):
         record = {'role': self.role, 'state': day, 'seconds': seconds, 'sent_bytes': sent,
                   'process_peak_rss_mb': memory_mb(), 'components': dict(self.components),
-                  'local_worker_peak_rss_mb_by_pid': dict(self.workers.peak_rss)}
+                  'local_worker_peak_rss_mb_by_pid': dict(self.workers.peak_rss),
+                  'randomizer_inventory': self.workers.randomizer_counters()}
         if self.role == 'R':
             record['intersection'] = sorted(output)
         return record

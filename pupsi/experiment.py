@@ -21,7 +21,8 @@ from .network import PROFILES, probe
 
 
 PUBLIC_CONFIG_FIELDS = ('security_bits', 'paillier_bits', 'nmax', 'delta', 'm',
-                        'days', 'hash_seed', 'peer_port', 'cloud_port', 'network', 'backend', 'workers', 'precompute_updates')
+                        'days', 'hash_seed', 'peer_port', 'cloud_port', 'network', 'backend', 'workers', 'precompute_updates',
+                        'pipeline_updates', 'randomizer_cache_buckets', 'randomizer_cache_masks')
 
 
 def public_role_config(config):
@@ -167,6 +168,8 @@ def execute(directory, s, r, config, timeout=600):
                      'correct': True, 'intersection_size': len(expected[day])})
         if day > 0:
             owner_records = [v for v in records if v['role'] in ('S', 'R')]
+            rows[-1]['response_seconds'] = max(v['response_seconds'] for v in owner_records)
+            rows[-1]['randomizer_precompute_seconds_max_owner'] = max(v['randomizer_precompute_seconds'] for v in owner_records)
             rows[-1]['online_seconds'] = max(v['online_seconds'] for v in owner_records)
             rows[-1]['local_precompute_seconds_max_owner'] = max(v['local_precompute_seconds'] for v in owner_records)
     result = {'status': 'passed', 'config': config, 'rows': rows,
@@ -176,12 +179,14 @@ def execute(directory, s, r, config, timeout=600):
                         'Real Paillier, DH base OT, IKNP extension, garbled singleton equality.',
                         'No cleartext equality shortcut or ideal OT in measured protocol.',
                         'd=0 includes keygen, OT setup, cache exchange and masked cloud response.',
-                        'Full update seconds include local preparation; online_seconds starts after that owner is prepared.',
-                        'Online time includes waiting for peer readiness; no extra preparation barrier.',
+                        'Full update seconds include randomizer refill, batch preparation and online execution. Response excludes only randomizer refill.',
+                        'Online time includes peer readiness and deferred insertion preparation waits; no extra preparation barrier.',
+                        'Randomizer cache misses use fresh online encryption, are counted, and never reuse a factor.',
+                        'Randomizer cache targets depend only on public cache sizes and previously unused inventory.',
                         'Updates include refresh, matching, OT, communication and output recovery.',
                         'CS exits after d=0; no cloud messages or arithmetic at d>=1.',
                         'Worker RSS values are per-process cumulative peaks, not simultaneous total memory.',
-                        'JSON/hex wire overhead and length frames included; MB=10^6 bytes.',
+                        'Actual reversible wire encoding and length frames included; MB=10^6 bytes.',
                         'Authenticated channels assumed; loopback TCP is not remote-deployment ready.',
                         'Inputs and plaintext verification oracle belong to the test harness only.']}
     # Source provenance, no private keys, random tapes, or mask values are logged.
@@ -199,6 +204,9 @@ def main():
     parser.add_argument('--output', default='results')
     parser.add_argument('--scenario', choices=['mixed', 'empty', 'all'], default='mixed')
     parser.add_argument('--workers', type=int, choices=range(1, 17), default=4)
+    parser.add_argument('--pipeline-updates', action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument('--randomizer-cache-buckets', type=int, choices=range(0, 17), default=0)
+    parser.add_argument('--randomizer-cache-masks', type=int, choices=range(0, 1025), default=4)
     parser.add_argument('--precompute-updates', action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument('--repeat', type=int, default=1)
     parser.add_argument('--network', choices=['loopback', *PROFILES], default='loopback')
@@ -255,7 +263,10 @@ def main():
                           'm': max(1, 4 * nmax // delta), 'days': len(s['updates']),
                           'network': args.network, 'workers': args.workers,
                           'precompute_updates': args.precompute_updates,
-                          'backend': 'python-paillier-yao-iknp-v4-crt-product-tree'}
+                          'pipeline_updates': args.pipeline_updates,
+                          'randomizer_cache_buckets': args.randomizer_cache_buckets,
+                          'randomizer_cache_masks': args.randomizer_cache_masks,
+                          'backend': 'python-paillier-yao-iknp-v5-pipeline-one-use-cache'}
                 if args.synthetic_size is not None:
                     config['workload'] = {'initial_size_per_party': args.synthetic_size,
                                           'update_size_per_party': args.update_size,

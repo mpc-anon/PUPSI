@@ -1,0 +1,5 @@
+PASS results/pipeline-samples-20261211/deletion-pipeline-pool: every state verified; sender/receiver/cloud exit 0
+  state=0 time=36.2444s comm=1.240318MB intersection=16
+  state=1 time=0.6698s comm=0.215796MB intersection=15
+  state=2 time=0.3475s comm=0.215778MB intersection=15
+  state=3 time=0.3747s comm=0.215780MB intersection=14

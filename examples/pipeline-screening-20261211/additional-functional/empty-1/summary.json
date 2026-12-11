@@ -1,0 +1,137 @@
+{
+  "status": "passed",
+  "config": {
+    "security_bits": 128,
+    "paillier_bits": 3072,
+    "nmax": 8,
+    "delta": 8,
+    "m": 4,
+    "days": 3,
+    "network": "loopback",
+    "workers": 4,
+    "precompute_updates": true,
+    "pipeline_updates": true,
+    "randomizer_cache_buckets": 1,
+    "randomizer_cache_masks": 1,
+    "backend": "python-paillier-yao-iknp-v5-pipeline-one-use-cache",
+    "network_evidence": {
+      "profile": "loopback",
+      "target_rtt_ms": null,
+      "target_mbps": null,
+      "observed_rtt_ms_median": 0.035624500014819205,
+      "observed_rtt_ms_samples": [
+        0.03576900053303689,
+        0.03484800072328653,
+        0.03715299862960819,
+        0.03911000021616928,
+        0.03933100015274249,
+        0.03365500015206635,
+        0.033463000363553874,
+        0.03351200030010659,
+        0.03320399991935119,
+        0.03547999949660152,
+        0.03831100002571475,
+        0.036638999517890625
+      ],
+      "payload_probe_bytes": 1048576,
+      "payload_probe_seconds": 0.0025207920007233042,
+      "effective_payload_mbps_including_startup_and_ack": 3327.766827883067,
+      "tc_qdisc": [
+        {
+          "kind": "noqueue",
+          "handle": "0:",
+          "root": true,
+          "refcnt": 2,
+          "options": {}
+        }
+      ],
+      "note": "Probe excluded from protocol timing. Effective throughput includes TCP startup and final RTT."
+    },
+    "hash_seed": "7ab5566e09e2e5bfdf978a3e76b60a7758911650e8569bcee833eabaed4d5509",
+    "peer_port": 50743,
+    "cloud_port": 38441
+  },
+  "rows": [
+    {
+      "state": 0,
+      "seconds": 6.2564279709986295,
+      "sent_bytes_all_roles": 244798,
+      "communication_MB_decimal": 0.244798,
+      "correct": true,
+      "intersection_size": 0
+    },
+    {
+      "state": 1,
+      "seconds": 0.17575966000003973,
+      "sent_bytes_all_roles": 246328,
+      "communication_MB_decimal": 0.246328,
+      "correct": true,
+      "intersection_size": 1,
+      "response_seconds": 0.07055961900005059,
+      "randomizer_precompute_seconds_max_owner": 0.10811999999896216,
+      "online_seconds": 0.06998125000063737,
+      "local_precompute_seconds_max_owner": 0.000603251999564236
+    },
+    {
+      "state": 2,
+      "seconds": 0.14271258500048134,
+      "sent_bytes_all_roles": 123500,
+      "communication_MB_decimal": 0.1235,
+      "correct": true,
+      "intersection_size": 0,
+      "response_seconds": 0.038904721001017606,
+      "randomizer_precompute_seconds_max_owner": 0.11206320800010872,
+      "online_seconds": 0.038859947000673856,
+      "local_precompute_seconds_max_owner": 0.0005286840005283011
+    },
+    {
+      "state": 3,
+      "seconds": 0.13017890799892484,
+      "sent_bytes_all_roles": 123496,
+      "communication_MB_decimal": 0.123496,
+      "correct": true,
+      "intersection_size": 1,
+      "response_seconds": 0.13016543199955777,
+      "randomizer_precompute_seconds_max_owner": 0.09801837300074112,
+      "online_seconds": 0.1301437239999359,
+      "local_precompute_seconds_max_owner": 0.0004980220001016278
+    }
+  ],
+  "environment": {
+    "python": "3.12.12 (main, Feb 24 2026, 20:29:11) [GCC 12.2.0]",
+    "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.36"
+  },
+  "exit_codes": {
+    "CS": 0,
+    "S": 0,
+    "R": 0
+  },
+  "notes": [
+    "Research reference backend; not security audited.",
+    "Real Paillier, DH base OT, IKNP extension, garbled singleton equality.",
+    "No cleartext equality shortcut or ideal OT in measured protocol.",
+    "d=0 includes keygen, OT setup, cache exchange and masked cloud response.",
+    "Full update seconds include randomizer refill, batch preparation and online execution. Response excludes only randomizer refill.",
+    "Online time includes peer readiness and deferred insertion preparation waits; no extra preparation barrier.",
+    "Randomizer cache misses use fresh online encryption, are counted, and never reuse a factor.",
+    "Randomizer cache targets depend only on public cache sizes and previously unused inventory.",
+    "Updates include refresh, matching, OT, communication and output recovery.",
+    "CS exits after d=0; no cloud messages or arithmetic at d>=1.",
+    "Worker RSS values are per-process cumulative peaks, not simultaneous total memory.",
+    "Actual reversible wire encoding and length frames included; MB=10^6 bytes.",
+    "Authenticated channels assumed; loopback TCP is not remote-deployment ready.",
+    "Inputs and plaintext verification oracle belong to the test harness only."
+  ],
+  "source_sha256": {
+    "__init__.py": "e057a2b057900e7535b469eba041f4d1a7668a21852e47ac3d03418540589816",
+    "channel.py": "36b4465c17a3ccc56a88d6c31a4268c610f68171ecf43297dcd5ca7bf3205e27",
+    "crypto.py": "5aca9988643a8be51e58202182c7655a51e1b1f2640ce110c6b8afb2c4eacb7d",
+    "experiment.py": "a053b43f5dfb021f95e088e2f51ef5d5463f6dcd2cc886358ea354ca4b66adcd",
+    "network.py": "30b8afcb827f5c38dc0f09c39f73ff40183bea1b2b215eaa41020fbb52581668",
+    "paperbench.py": "0b875c5fbc5c981054442ff68efa4196eedd10ff4cf42d4afc531a9ffadb15f0",
+    "parallel.py": "afbe1d5ffbee66d7c9fb26de1deec2267f7b1e824d05eeb63fa4618a27399c25",
+    "private.py": "996d5ee54b2fa44d2993e09a986beb490d5937ecfd3e07ec5f7902a03d3f0feb",
+    "randomizers.py": "991a1f495ed89ae7fec375a11b2d01cb5a739142076ff267e2ee593ee5a873f9",
+    "role.py": "2a31c3bceb2f49f335943947eab0f52cfbedf0f638ebfd6edbb610c9f06afcca"
+  }
+}

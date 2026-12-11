@@ -100,3 +100,31 @@ and byte strings use tagged base64 JSON. Frame lengths and actual sent bytes
 are still counted. This does not hide the refreshed bucket indices. Old and
 new roles must not be mixed. Neither CRT nor windowed arithmetic is claimed
 constant-time or fault resistant by this reference implementation.
+
+## v5 local scheduling and one-use randomness cache
+
+Receiver deletion and insertion preparations share no mutable installed
+state: only ciphertext/polynomial snapshot work overlaps. Messages and OT
+sessions remain in their original order. No new readiness barrier is added.
+
+Precomputed factors are exactly r^n mod n² with independent r sampled from
+Z_n*. Multiplication by (1+n*m) gives the same Paillier ciphertext expression
+as v4. Each factor is removed from its key-bound local pool before use; failed
+sends/aborts do not refund it. Batch and pool objects reject normal Python
+copying and serialization. Local workers generate factors but never receive
+the pool object. API guards do not prevent a malicious owner from inspecting
+its own memory; volatile storage does not promise forensic erasure.
+
+Cache capacities are public performance settings, not per-batch input bounds;
+refill amount uses only those settings and previous unused inventory before
+the current batch is inspected. Misses use the ordinary fresh-randomness
+algorithm online, with explicit counters and timing. Cache capacity therefore
+does not narrow the accepted input domain or disclose a new exact update size.
+No secret factors, masks, or key factorizations are persisted in evidence.
+
+Full time includes cold fill and all replenishment. Response excludes only
+factor precomputation; online time still includes peer readiness and any late
+insertion completion. Per-key aggregate generated/consumed/remaining/miss
+counts allow an independent lifecycle audit without exposing factors.
+The cache remains opt-in, since moving computation earlier is not a decrease
+in total work. Tests and accounting are not an independent security audit.
