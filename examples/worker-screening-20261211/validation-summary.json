@@ -1,0 +1,70 @@
+{
+  "regression_tests_passed": 19,
+  "test_command": "docker run --rm --entrypoint python pupsi:worker-tuned -m unittest discover -s tests -v",
+  "full_instances": 6,
+  "measured_updates": 18,
+  "verified_states": 24,
+  "functional_inventory_audits": {
+    "empty-1": {
+      "S": {
+        "own": {
+          "generated": 27,
+          "consumed": 27,
+          "remaining": 0,
+          "fresh_online_fallbacks": 0
+        },
+        "peer": {
+          "generated": 3,
+          "consumed": 3,
+          "remaining": 0,
+          "fresh_online_fallbacks": 0
+        }
+      },
+      "R": {
+        "own": {
+          "generated": 18,
+          "consumed": 9,
+          "remaining": 9,
+          "fresh_online_fallbacks": 0
+        },
+        "peer": {
+          "generated": 2,
+          "consumed": 1,
+          "remaining": 1,
+          "fresh_online_fallbacks": 0
+        }
+      }
+    },
+    "mixed-1": {
+      "S": {
+        "own": {
+          "generated": 36,
+          "consumed": 27,
+          "remaining": 9,
+          "fresh_online_fallbacks": 9
+        },
+        "peer": {
+          "generated": 4,
+          "consumed": 3,
+          "remaining": 1,
+          "fresh_online_fallbacks": 3
+        }
+      },
+      "R": {
+        "own": {
+          "generated": 36,
+          "consumed": 27,
+          "remaining": 9,
+          "fresh_online_fallbacks": 27
+        },
+        "peer": {
+          "generated": 4,
+          "consumed": 3,
+          "remaining": 1,
+          "fresh_online_fallbacks": 0
+        }
+      }
+    }
+  },
+  "security_audit_claim": false
+}

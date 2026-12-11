@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "insertion",
+    "mode": "resident-only-v6",
+    "label": "insertion-resident-only-v6",
+    "wall_seconds": 36.625
+  },
+  {
+    "kind": "mixed",
+    "mode": "baseline-v5",
+    "label": "mixed-baseline-v5",
+    "wall_seconds": 38.40600000007544
+  },
+  {
+    "kind": "mixed",
+    "mode": "selected-v6",
+    "label": "mixed-selected-v6",
+    "wall_seconds": 41.92200000002049
+  },
+  {
+    "kind": "mixed",
+    "mode": "resident-only-v6",
+    "label": "mixed-resident-only-v6",
+    "wall_seconds": 38.625
+  },
+  {
+    "kind": "insertion",
+    "mode": "selected-v6",
+    "label": "insertion-selected-v6",
+    "wall_seconds": 42.76599999994505
+  },
+  {
+    "kind": "insertion",
+    "mode": "baseline-v5",
+    "label": "insertion-baseline-v5",
+    "wall_seconds": 40.54599999997299
+  }
+]

@@ -1,0 +1,5 @@
+PASS results/worker-samples-20261211/mixed-resident-only-v6: every state verified; sender/receiver/cloud exit 0
+  state=0 time=35.0235s comm=1.240318MB intersection=16
+  state=1 time=0.7232s comm=0.544982MB intersection=16
+  state=2 time=0.7383s comm=0.544966MB intersection=15
+  state=3 time=0.7291s comm=0.544957MB intersection=15

@@ -1,0 +1,5 @@
+PASS results/worker-samples-20261211/mixed-baseline-v5: every state verified; sender/receiver/cloud exit 0
+  state=0 time=34.7154s comm=1.240318MB intersection=16
+  state=1 time=0.7685s comm=0.544957MB intersection=16
+  state=2 time=0.7672s comm=0.544987MB intersection=15
+  state=3 time=0.7646s comm=0.544956MB intersection=15

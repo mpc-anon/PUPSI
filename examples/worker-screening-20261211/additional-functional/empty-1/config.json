@@ -1,0 +1,22 @@
+{
+  "security_bits": 128,
+  "paillier_bits": 3072,
+  "nmax": 8,
+  "delta": 8,
+  "m": 4,
+  "days": 3,
+  "hash_seed": "5ad9b2805591a6ef856795f6cca5f2ac9b0478f340680473b662724bbb6ddb00",
+  "peer_port": 53685,
+  "cloud_port": 46717,
+  "network": "loopback",
+  "backend": "python-paillier-yao-iknp-v6-resident-worker-tuning",
+  "workers": 6,
+  "precompute_updates": true,
+  "pipeline_updates": true,
+  "randomizer_cache_buckets": 1,
+  "randomizer_cache_masks": 1,
+  "encrypt_chunk": 16,
+  "evaluate_chunk": 16,
+  "inline_decrypt_limit": 1,
+  "resident_keys": true
+}

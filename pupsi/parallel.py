@@ -12,16 +12,46 @@ from .crypto import PublicKey, modpow, multi_exponentiate
 from .randomizers import RandomizerBatch, RandomizerPool
 
 
+_OWN_KEY = None
+_PUBLIC_KEYS = {}
+
+
+def _initialize_keys(own_key, peer_key):
+    global _OWN_KEY, _PUBLIC_KEYS
+    _OWN_KEY = own_key
+    _PUBLIC_KEYS = {own_key.pk.n: own_key.pk, peer_key.n: peer_key}
+    for pk in _PUBLIC_KEYS.values():
+        _ = pk.n2
+
+
 def _arithmetic(operation, arguments):
+    if operation.endswith('_resident'):
+        operation = operation[:-len('_resident')]
+        if operation == 'decrypt':
+            n, values = arguments
+            if _OWN_KEY is None or _OWN_KEY.pk.n != n:
+                raise ValueError('resident decryption key mismatch')
+            arguments = _OWN_KEY, values
+        else:
+            n = arguments[0]
+            if n not in _PUBLIC_KEYS:
+                raise ValueError('key not registered in this owner worker')
+            if operation == 'evaluate_terms':
+                arguments = _PUBLIC_KEYS[n].n2, arguments[1]
+            else:
+                _, values, use_secret = arguments
+                if use_secret and (_OWN_KEY is None or _OWN_KEY.pk.n != n):
+                    raise ValueError('resident encryption key mismatch')
+                arguments = n, values, _OWN_KEY if use_secret else None
     if operation == 'encrypt':
         n, values, sk = arguments
-        encryptor = sk if sk is not None else PublicKey(n)
+        encryptor = sk if sk is not None else (_PUBLIC_KEYS.get(n) or PublicKey(n))
         if sk is not None and sk.pk.n != n:
             raise ValueError('local encryption key mismatch')
         result = [encryptor.encrypt(v) for v in values]
     elif operation == 'randomizers':
         n, count, sk = arguments
-        pk = PublicKey(n)
+        pk = _PUBLIC_KEYS.get(n) or PublicKey(n)
         if sk is not None and sk.pk.n != n:
             raise ValueError('local randomizer key mismatch')
         result = [(sk._randomizer_power(pk.random_unit()) if sk is not None
@@ -60,21 +90,47 @@ class Pending:
 
 
 class LocalWorkers:
-    def __init__(self, workers):
+    def __init__(self, workers, *, encrypt_chunk=8, evaluate_chunk=16,
+                 inline_decrypt_limit=0, resident_keys=False, own_key=None, peer_key=None):
         if not 1 <= workers <= 16:
             raise ValueError('local workers must be between 1 and 16')
+        if not 1 <= encrypt_chunk <= 256 or not 1 <= evaluate_chunk <= 256:
+            raise ValueError('task chunks must be between 1 and 256')
+        if not 0 <= inline_decrypt_limit <= 64:
+            raise ValueError('invalid inline decryption threshold')
+        if resident_keys and (own_key is None or peer_key is None or own_key.pk.n == peer_key.n):
+            raise ValueError('resident workers require distinct own and peer keys')
+        self.encrypt_chunk, self.evaluate_chunk = encrypt_chunk, evaluate_chunk
+        self.inline_decrypt_limit, self.resident_keys = inline_decrypt_limit, resident_keys
+        self.own_key, self.peer_key = own_key, peer_key
+        initialization = ({'initializer': _initialize_keys, 'initargs': (own_key, peer_key)}
+                          if resident_keys else {})
         self.pool = (ProcessPoolExecutor(max_workers=workers,
-                     mp_context=multiprocessing.get_context('spawn')) if workers > 1 else None)
+                     mp_context=multiprocessing.get_context('spawn'), **initialization) if workers > 1 else None)
         self.peak_rss = {}
         self.randomizer_pools = {}
         self.randomizer_fallbacks = {}
+        self.inline_decryptions = 0
 
     def submit(self, operation, arguments):
         if self.pool:
             return self.pool.submit(_arithmetic, operation, arguments)
         return _arithmetic(operation, arguments)
 
+    def submit_keyed(self, operation, pk, values, sk=None):
+        if sk is not None and sk.pk.n != pk.n:
+            raise ValueError('local encryption key mismatch')
+        if self.pool and self.resident_keys:
+            if pk.n not in (self.own_key.pk.n, self.peer_key.n):
+                raise ValueError('key not registered in this owner pool')
+            if sk is not None and sk.pk.n != self.own_key.pk.n:
+                raise ValueError('another owner private key is not permitted')
+            return self.submit(operation + '_resident', (pk.n, values, sk is not None))
+        return self.submit(operation, (pk.n, values, sk))
+
     def encrypt_async(self, pk, values, sk=None):
+        if sk is not None and sk.pk.n != pk.n:
+            raise ValueError('local encryption key mismatch')
         if pk.n in self.randomizer_pools:
             # Combining a precomputed factor with a message is inexpensive;
             # consume in the sole parent, never copy a pool into workers.
@@ -85,16 +141,24 @@ class LocalWorkers:
             self.randomizer_fallbacks[pk.n] = self.randomizer_fallbacks.get(pk.n, 0) + len(missing)
             # A miss retains the original fresh online algorithm and is counted.
             # Cache capacity never restricts the protocol's accepted input set.
-            pending = Pending(self, [self.submit('encrypt', (pk.n, missing[i:i + 8], sk))
-                                    for i in range(0, len(missing), 8)])
+            pending = Pending(self, [self.submit_keyed('encrypt', pk, missing[i:i + self.encrypt_chunk], sk)
+                                    for i in range(0, len(missing), self.encrypt_chunk)])
             return PrefixPending(prefix, pending)
-        return Pending(self, [self.submit('encrypt', (pk.n, values[i:i + 8], sk))
-                             for i in range(0, len(values), 8)])
+        return Pending(self, [self.submit_keyed('encrypt', pk, values[i:i + self.encrypt_chunk], sk)
+                             for i in range(0, len(values), self.encrypt_chunk)])
 
     def encrypt(self, pk, values, sk=None):
         return self.encrypt_async(pk, values, sk=sk).result()
 
     def decrypt(self, sk, values):
+        if self.resident_keys and sk.pk.n != self.own_key.pk.n:
+            raise ValueError('another owner decryption key is not permitted')
+        if len(values) <= self.inline_decrypt_limit:
+            self.inline_decryptions += len(values)
+            return [sk.decrypt(v) for v in values]
+        if self.pool and self.resident_keys:
+            return Pending(self, [self.submit('decrypt_resident', (sk.pk.n, values[i:i + 8]))
+                                  for i in range(0, len(values), 8)]).result()
         return Pending(self, [self.submit('decrypt', (sk, values[i:i + 8]))
                               for i in range(0, len(values), 8)]).result()
 
@@ -105,8 +169,13 @@ class LocalWorkers:
             for c in coefficients:
                 pairs.append((c, power))
                 power = power * alpha % q
-            pending.append(Pending(self, [self.submit('evaluate_terms', (pk.n2, pairs[i:i + 16]))
-                                          for i in range(0, len(pairs), 16)], flatten=False))
+            if self.pool and self.resident_keys:
+                jobs = [self.submit('evaluate_terms_resident', (pk.n, pairs[i:i + self.evaluate_chunk]))
+                        for i in range(0, len(pairs), self.evaluate_chunk)]
+            else:
+                jobs = [self.submit('evaluate_terms', (pk.n2, pairs[i:i + self.evaluate_chunk]))
+                        for i in range(0, len(pairs), self.evaluate_chunk)]
+            pending.append(Pending(self, jobs, flatten=False))
         if encrypted_masks is None:
             encrypted_masks = self.encrypt_async(pk, masks).result()
         results = []
@@ -131,8 +200,8 @@ class LocalWorkers:
         for pk, target, secret in ((peer_key, peer_target, None), (own_key, own_target, sk)):
             pool = self.randomizer_pools.setdefault(pk.n, RandomizerPool(pk))
             count = max(0, target - len(pool))
-            pending = Pending(self, [self.submit('randomizers', (pk.n, min(8, count - i), secret))
-                                    for i in range(0, count, 8)])
+            pending = Pending(self, [self.submit_keyed('randomizers', pk, min(self.encrypt_chunk, count - i), secret)
+                                    for i in range(0, count, self.encrypt_chunk)])
             batches.append((pool, RandomizerBatch(pk.n, pending)))
         for pool, batch in batches:
             pool.load(batch)

@@ -1,0 +1,180 @@
+[
+  {
+    "role": "R",
+    "state": 0,
+    "seconds": 34.71527366199916,
+    "sent_bytes": 417326,
+    "process_peak_rss_mb": 29.17578125,
+    "components": {
+      "key_generation_seconds": 1.179327204999936,
+      "base_ot_setup_wall_seconds": 0.2553401160002977,
+      "initial_polynomials_and_cache_encryption_seconds": 1.7511143740011903,
+      "cloud_upload_encryption_seconds": 1.3615471229986724,
+      "cloud_response_recovery_seconds": 0.7012450839993107
+    },
+    "local_worker_peak_rss_mb_by_pid": {
+      "26": 28.8671875,
+      "25": 28.80078125,
+      "24": 28.92578125,
+      "21": 28.82421875
+    },
+    "randomizer_inventory": {},
+    "intersection": [
+      "044cdac5529b422157986fdbd3105d24",
+      "131de6cf68a810f08c80cf4eecdf0c74",
+      "18ffabc8776f201006678f6c5021da72",
+      "1c6dcd64dd234df881359173a80fa79b",
+      "3d7b9e04df86ea70c590c4124b03e267",
+      "5d3bbef9b66bfe1b86464f9f6e9227a8",
+      "73c786a80af4bfc06e2ab4883d0aaf55",
+      "7a37ac27b8eaceab01a068418b6ea72e",
+      "83940f2a2ebd41e9c560da85a4190365",
+      "9b37a327ca3f2091d1084d59d1b3ab6f",
+      "9e6070a2c6f156855e51359acbb6406d",
+      "b35e4a05493d33fc01cb2581db6e99de",
+      "c7d74abff77af35060774f2776e37fe1",
+      "e15ba5705c8bad2111cabdbe671b676f",
+      "e81cfdab95950add0abf1067322cfbe0",
+      "fa191e35af1a07188713ebcf408a0923"
+    ]
+  },
+  {
+    "role": "R",
+    "state": 1,
+    "seconds": 0.7684581510002317,
+    "sent_bytes": 133633,
+    "process_peak_rss_mb": 29.30078125,
+    "components": {
+      "randomizer_precompute_seconds": 0.0,
+      "refresh_preparation_seconds": 0.3387567379995744,
+      "refresh_local_seconds": 0.00014126400128589012,
+      "refreshed_buckets": 2,
+      "match_decryption_seconds": 0.014859223998428206,
+      "private_match_wall_seconds": 0.05812420200163615,
+      "encrypted_evaluation_and_mask_seconds": 0.017015715999150416
+    },
+    "local_worker_peak_rss_mb_by_pid": {
+      "26": 28.8671875,
+      "25": 28.80078125,
+      "24": 28.92578125,
+      "21": 28.82421875
+    },
+    "randomizer_inventory": {},
+    "intersection": [
+      "044cdac5529b422157986fdbd3105d24",
+      "131de6cf68a810f08c80cf4eecdf0c74",
+      "18ffabc8776f201006678f6c5021da72",
+      "1c6dcd64dd234df881359173a80fa79b",
+      "3d7b9e04df86ea70c590c4124b03e267",
+      "5d3bbef9b66bfe1b86464f9f6e9227a8",
+      "73c786a80af4bfc06e2ab4883d0aaf55",
+      "7a37ac27b8eaceab01a068418b6ea72e",
+      "83940f2a2ebd41e9c560da85a4190365",
+      "9b37a327ca3f2091d1084d59d1b3ab6f",
+      "9e6070a2c6f156855e51359acbb6406d",
+      "c7d74abff77af35060774f2776e37fe1",
+      "dee9d06837cbab22c67da88c5ee0b97e",
+      "e15ba5705c8bad2111cabdbe671b676f",
+      "e81cfdab95950add0abf1067322cfbe0",
+      "fa191e35af1a07188713ebcf408a0923"
+    ],
+    "online_seconds": 0.4296348839998245,
+    "final_receiver_refresh_seconds": 0.0003002339999511605,
+    "response_seconds": 0.7684557140000834,
+    "randomizer_precompute_seconds": 0.0,
+    "local_precompute_seconds": 0.3387567379995744,
+    "precompute_sync_seconds": 0.0
+  },
+  {
+    "role": "R",
+    "state": 2,
+    "seconds": 0.7671901659996365,
+    "sent_bytes": 133663,
+    "process_peak_rss_mb": 29.30078125,
+    "components": {
+      "randomizer_precompute_seconds": 0.0,
+      "refresh_preparation_seconds": 0.3988062459993671,
+      "refresh_local_seconds": 0.0001426169983460568,
+      "refreshed_buckets": 2,
+      "match_decryption_seconds": 0.013989425999170635,
+      "private_match_wall_seconds": 0.05736297599833051,
+      "encrypted_evaluation_and_mask_seconds": 0.017433105000236537
+    },
+    "local_worker_peak_rss_mb_by_pid": {
+      "26": 28.8671875,
+      "25": 28.80078125,
+      "24": 28.92578125,
+      "21": 28.94921875
+    },
+    "randomizer_inventory": {},
+    "intersection": [
+      "044cdac5529b422157986fdbd3105d24",
+      "131de6cf68a810f08c80cf4eecdf0c74",
+      "18ffabc8776f201006678f6c5021da72",
+      "1c6dcd64dd234df881359173a80fa79b",
+      "3d7b9e04df86ea70c590c4124b03e267",
+      "5d3bbef9b66bfe1b86464f9f6e9227a8",
+      "73c786a80af4bfc06e2ab4883d0aaf55",
+      "7a37ac27b8eaceab01a068418b6ea72e",
+      "9b37a327ca3f2091d1084d59d1b3ab6f",
+      "9e6070a2c6f156855e51359acbb6406d",
+      "c7d74abff77af35060774f2776e37fe1",
+      "dee9d06837cbab22c67da88c5ee0b97e",
+      "e15ba5705c8bad2111cabdbe671b676f",
+      "e81cfdab95950add0abf1067322cfbe0",
+      "fa191e35af1a07188713ebcf408a0923"
+    ],
+    "online_seconds": 0.36834529699990526,
+    "final_receiver_refresh_seconds": 0.00028109400045650546,
+    "response_seconds": 0.7671878649998689,
+    "randomizer_precompute_seconds": 0.0,
+    "local_precompute_seconds": 0.3988062459993671,
+    "precompute_sync_seconds": 0.0
+  },
+  {
+    "role": "R",
+    "state": 3,
+    "seconds": 0.7645476650013734,
+    "sent_bytes": 133632,
+    "process_peak_rss_mb": 29.30078125,
+    "components": {
+      "randomizer_precompute_seconds": 0.0,
+      "refresh_preparation_seconds": 0.40260742099962954,
+      "refresh_local_seconds": 0.00011673300105030648,
+      "refreshed_buckets": 2,
+      "match_decryption_seconds": 0.014766068001335952,
+      "private_match_wall_seconds": 0.05855979300031322,
+      "encrypted_evaluation_and_mask_seconds": 0.017487394999989192
+    },
+    "local_worker_peak_rss_mb_by_pid": {
+      "26": 28.8671875,
+      "25": 28.80078125,
+      "24": 28.92578125,
+      "21": 28.94921875
+    },
+    "randomizer_inventory": {},
+    "intersection": [
+      "044cdac5529b422157986fdbd3105d24",
+      "131de6cf68a810f08c80cf4eecdf0c74",
+      "18ffabc8776f201006678f6c5021da72",
+      "1c6dcd64dd234df881359173a80fa79b",
+      "3d7b9e04df86ea70c590c4124b03e267",
+      "5d3bbef9b66bfe1b86464f9f6e9227a8",
+      "73c786a80af4bfc06e2ab4883d0aaf55",
+      "7a37ac27b8eaceab01a068418b6ea72e",
+      "9b37a327ca3f2091d1084d59d1b3ab6f",
+      "9e6070a2c6f156855e51359acbb6406d",
+      "d34cf7f8c39cceaac69244f309b4ba18",
+      "dee9d06837cbab22c67da88c5ee0b97e",
+      "e15ba5705c8bad2111cabdbe671b676f",
+      "e81cfdab95950add0abf1067322cfbe0",
+      "fa191e35af1a07188713ebcf408a0923"
+    ],
+    "online_seconds": 0.3619035800002166,
+    "final_receiver_refresh_seconds": 0.0003052850006497465,
+    "response_seconds": 0.7645459110008233,
+    "randomizer_precompute_seconds": 0.0,
+    "local_precompute_seconds": 0.40260742099962954,
+    "precompute_sync_seconds": 0.0
+  }
+]

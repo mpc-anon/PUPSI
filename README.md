@@ -18,6 +18,49 @@ The revised paper-local suite records source hashes, actual network probes,
 stage timings and independent per-instance repetitions. Full multi-party
 functional checks remain distinct from an independent security audit.
 
+## Worker scheduling revision
+
+Each owner's spawned worker pool can initialize with **its own private key and
+its peer's public key once**. Task requests then reference key IDs rather than
+serializing private-key objects repeatedly. No initializer receives the other
+owner's private key, an input history, sockets or the experiment's dataset
+seed. Workers remain inside their owner's existing trust boundary; resident
+keys are not OS isolation or secure memory erasure.
+
+The CLI exposes `--resident-keys` (default on), `--encrypt-chunk` (default 8),
+`--evaluate-chunk` (default 16), and `--inline-decrypt-limit` (default 1).
+At or below the threshold, actual CRT decryption runs in the owner's parent
+process rather than taking an IPC round trip. Use `--no-resident-keys
+--inline-decrypt-limit 0` to retain the older task dispatch strategy.
+
+Evidence and the archived v5 build context are in
+[`examples/worker-screening-20261211/`](examples/worker-screening-20261211/).
+Two-owner primitive screening chose 6 workers and encryption chunks of 16,
+but full protocol screening found that profile slower for insertion than
+4-worker resident execution. **The default remains 4 workers**, with the
+6-worker profile available explicitly for workload-specific experiments.
+The small full-protocol samples were 0.4158/0.4039/0.4511 s for insertion and
+0.7668/0.7302/0.7106 s for mixed updates (old/resident-only/selected profile).
+These are one-instance screening observations, not stable speedup claims.
+
+Reproduce from the repository root:
+
+```powershell
+docker build -t pupsi:baseline-v5 examples/worker-screening-20261211/baseline-v5
+docker build -t pupsi:worker-tuned .
+# Reuse the recorded primitive selection for paired protocol checks:
+python scripts/run_worker_samples.py --selection examples/worker-screening-20261211/worker-sweep.json --output-name worker-NEW
+python scripts/analyze_worker_samples.py --suite results/worker-NEW --output results/worker-NEW-analysis
+```
+
+To repeat primitive selection, mount `scripts/worker_sweep.py` into the tuned
+image, invoke it with `--output` pointing to a writable results mount, and pass
+that new JSON to the protocol runner. Selection runs both owners at once for
+49- and 98-coefficient batches; cold pool startup is recorded separately.
+For a failed registry mirror use the pinned direct-registry build override
+shown in the experiment PowerShell scripts. Full protocol initialization and
+any workers first spawned during updates retain their actual startup costs.
+
 ## Pipeline and one-use randomizer cache
 
 The CLI enables `--pipeline-updates` by default. R publishes its deletion

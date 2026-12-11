@@ -1,0 +1,406 @@
+{
+  "scope": "primitive screening, two simultaneous owner pools; no end-to-end speedup claim",
+  "selection_rule": "minimize sum of two-owner 49 and 98 coefficient medians among resident configurations",
+  "key_bits": 3072,
+  "configs": [
+    {
+      "workers": 2,
+      "encrypt_chunk": 8,
+      "resident_keys": true,
+      "pool_startup_and_warmup_seconds": 0.6446195110002009,
+      "two_owners_49_coefficients": {
+        "median_seconds": 0.3343260680012463,
+        "samples_seconds": [
+          0.3271154620015295,
+          0.3355759330006549,
+          0.3343260680012463
+        ]
+      },
+      "two_owners_98_coefficients": {
+        "median_seconds": 0.7162299390001863,
+        "samples_seconds": [
+          0.7162299390001863,
+          0.7169091910000134,
+          0.711110987000211
+        ]
+      },
+      "score": 1.0505560070014326
+    },
+    {
+      "workers": 2,
+      "encrypt_chunk": 16,
+      "resident_keys": true,
+      "pool_startup_and_warmup_seconds": 0.7658132219985418,
+      "two_owners_49_coefficients": {
+        "median_seconds": 0.4118736189993797,
+        "samples_seconds": [
+          0.4286047959994903,
+          0.4118736189993797,
+          0.40075926200006506
+        ]
+      },
+      "two_owners_98_coefficients": {
+        "median_seconds": 0.7066458440003771,
+        "samples_seconds": [
+          0.7425905319996673,
+          0.7066458440003771,
+          0.6885347250008635
+        ]
+      },
+      "score": 1.1185194629997568
+    },
+    {
+      "workers": 2,
+      "encrypt_chunk": 7,
+      "resident_keys": true,
+      "pool_startup_and_warmup_seconds": 0.6845685970001796,
+      "two_owners_49_coefficients": {
+        "median_seconds": 0.38407495399951586,
+        "samples_seconds": [
+          0.38407495399951586,
+          0.4029266560010001,
+          0.36538730899883376
+        ]
+      },
+      "two_owners_98_coefficients": {
+        "median_seconds": 0.7316463090010075,
+        "samples_seconds": [
+          0.8076266949992714,
+          0.7183472689994232,
+          0.7316463090010075
+        ]
+      },
+      "score": 1.1157212630005233
+    },
+    {
+      "workers": 6,
+      "encrypt_chunk": 16,
+      "resident_keys": true,
+      "pool_startup_and_warmup_seconds": 0.7597144459996343,
+      "two_owners_49_coefficients": {
+        "median_seconds": 0.33535562200086133,
+        "samples_seconds": [
+          0.33535562200086133,
+          0.31656783500147867,
+          0.3489921630007302
+        ]
+      },
+      "two_owners_98_coefficients": {
+        "median_seconds": 0.4910035880002397,
+        "samples_seconds": [
+          0.4902020919998904,
+          0.494571843999438,
+          0.4910035880002397
+        ]
+      },
+      "score": 0.826359210001101
+    },
+    {
+      "workers": 2,
+      "encrypt_chunk": 4,
+      "resident_keys": true,
+      "pool_startup_and_warmup_seconds": 0.6555100940004195,
+      "two_owners_49_coefficients": {
+        "median_seconds": 0.3598707569999533,
+        "samples_seconds": [
+          0.3598707569999533,
+          0.3761960750016442,
+          0.3582430930000555
+        ]
+      },
+      "two_owners_98_coefficients": {
+        "median_seconds": 0.8699776280009246,
+        "samples_seconds": [
+          0.7874224349998258,
+          1.031186128999252,
+          0.8699776280009246
+        ]
+      },
+      "score": 1.229848385000878
+    },
+    {
+      "workers": 6,
+      "encrypt_chunk": 8,
+      "resident_keys": true,
+      "pool_startup_and_warmup_seconds": 1.0004745469996124,
+      "two_owners_49_coefficients": {
+        "median_seconds": 0.31891376100065827,
+        "samples_seconds": [
+          0.31891376100065827,
+          0.30369075599992357,
+          0.3334799690001091
+        ]
+      },
+      "two_owners_98_coefficients": {
+        "median_seconds": 0.6315234749999945,
+        "samples_seconds": [
+          0.6386907920004887,
+          0.6218646279994573,
+          0.6315234749999945
+        ]
+      },
+      "score": 0.9504372360006528
+    },
+    {
+      "workers": 4,
+      "encrypt_chunk": 8,
+      "resident_keys": true,
+      "pool_startup_and_warmup_seconds": 0.9610766589994455,
+      "two_owners_49_coefficients": {
+        "median_seconds": 0.40168425499905425,
+        "samples_seconds": [
+          0.42423084099937114,
+          0.3768344899999647,
+          0.40168425499905425
+        ]
+      },
+      "two_owners_98_coefficients": {
+        "median_seconds": 0.7244423989995994,
+        "samples_seconds": [
+          0.7736958349996712,
+          0.7244423989995994,
+          0.7151808559992787
+        ]
+      },
+      "score": 1.1261266539986536
+    },
+    {
+      "workers": 6,
+      "encrypt_chunk": 7,
+      "resident_keys": true,
+      "pool_startup_and_warmup_seconds": 1.0786282230001234,
+      "two_owners_49_coefficients": {
+        "median_seconds": 0.37408961100118177,
+        "samples_seconds": [
+          0.33910097000079986,
+          0.37408961100118177,
+          0.38356296100027976
+        ]
+      },
+      "two_owners_98_coefficients": {
+        "median_seconds": 0.6928855010010011,
+        "samples_seconds": [
+          0.6906760999991093,
+          0.7180389020013536,
+          0.6928855010010011
+        ]
+      },
+      "score": 1.0669751120021829
+    },
+    {
+      "workers": 4,
+      "encrypt_chunk": 16,
+      "resident_keys": true,
+      "pool_startup_and_warmup_seconds": 0.9698140870004863,
+      "two_owners_49_coefficients": {
+        "median_seconds": 0.4465667370004667,
+        "samples_seconds": [
+          0.39994635400034895,
+          0.4465667370004667,
+          0.47321447700051067
+        ]
+      },
+      "two_owners_98_coefficients": {
+        "median_seconds": 0.8291566419993615,
+        "samples_seconds": [
+          0.8152923919988098,
+          0.8291566419993615,
+          0.8329348379993462
+        ]
+      },
+      "score": 1.2757233789998281
+    },
+    {
+      "workers": 6,
+      "encrypt_chunk": 4,
+      "resident_keys": true,
+      "pool_startup_and_warmup_seconds": 1.0098596570005611,
+      "two_owners_49_coefficients": {
+        "median_seconds": 0.3329008150012669,
+        "samples_seconds": [
+          0.3329008150012669,
+          0.30892211200080055,
+          0.3367295339994598
+        ]
+      },
+      "two_owners_98_coefficients": {
+        "median_seconds": 0.637356549001197,
+        "samples_seconds": [
+          0.637356549001197,
+          0.6548267809994286,
+          0.6317583030013338
+        ]
+      },
+      "score": 0.9702573640024639
+    },
+    {
+      "workers": 4,
+      "encrypt_chunk": 8,
+      "resident_keys": false,
+      "pool_startup_and_warmup_seconds": 1.0130639330000122,
+      "two_owners_49_coefficients": {
+        "median_seconds": 0.44938912100042216,
+        "samples_seconds": [
+          0.45002190100058215,
+          0.44938912100042216,
+          0.4490036009992764
+        ]
+      },
+      "two_owners_98_coefficients": {
+        "median_seconds": 0.7455978369998775,
+        "samples_seconds": [
+          0.7535289960014779,
+          0.7455978369998775,
+          0.7330760380009451
+        ]
+      },
+      "score": 1.1949869580002996
+    },
+    {
+      "workers": 4,
+      "encrypt_chunk": 7,
+      "resident_keys": true,
+      "pool_startup_and_warmup_seconds": 1.0073653689996718,
+      "two_owners_49_coefficients": {
+        "median_seconds": 0.41502674799994566,
+        "samples_seconds": [
+          0.42201034800018533,
+          0.40459675599959155,
+          0.41502674799994566
+        ]
+      },
+      "two_owners_98_coefficients": {
+        "median_seconds": 0.8004766419999214,
+        "samples_seconds": [
+          0.8004766419999214,
+          0.7896116990013979,
+          0.8223658820006676
+        ]
+      },
+      "score": 1.215503389999867
+    },
+    {
+      "workers": 4,
+      "encrypt_chunk": 4,
+      "resident_keys": true,
+      "pool_startup_and_warmup_seconds": 0.9177251300006901,
+      "two_owners_49_coefficients": {
+        "median_seconds": 0.38201783600015915,
+        "samples_seconds": [
+          0.38201783600015915,
+          0.36441838599967014,
+          0.38633149599991157
+        ]
+      },
+      "two_owners_98_coefficients": {
+        "median_seconds": 0.7587985339996521,
+        "samples_seconds": [
+          0.7414559909993841,
+          0.7594840980000299,
+          0.7587985339996521
+        ]
+      },
+      "score": 1.1408163699998113
+    }
+  ],
+  "evaluation_configs": [
+    {
+      "evaluate_chunk": 8,
+      "median_seconds": 0.02434875099970668,
+      "samples_seconds": [
+        0.022095398999226745,
+        0.02285416100130533,
+        0.028607311998712248,
+        0.02434875099970668,
+        0.028566615999807254
+      ]
+    },
+    {
+      "evaluate_chunk": 12,
+      "median_seconds": 0.0244521069998882,
+      "samples_seconds": [
+        0.021499612999832607,
+        0.019530016001226613,
+        0.02578485800040653,
+        0.0244521069998882,
+        0.028122800998971798
+      ]
+    },
+    {
+      "evaluate_chunk": 16,
+      "median_seconds": 0.01935288899949228,
+      "samples_seconds": [
+        0.02066693699998723,
+        0.01891646399963065,
+        0.01935288899949228,
+        0.019391134999750648,
+        0.018907869000031496
+      ]
+    },
+    {
+      "evaluate_chunk": 25,
+      "median_seconds": 0.022227228999327053,
+      "samples_seconds": [
+        0.022792563000621158,
+        0.022227228999327053,
+        0.021802174998811097,
+        0.022235939000893268,
+        0.021778003001600155
+      ]
+    },
+    {
+      "evaluate_chunk": 49,
+      "median_seconds": 0.03147921799973119,
+      "samples_seconds": [
+        0.031564502000037464,
+        0.03147921799973119,
+        0.03138682299868378,
+        0.0320744040000136,
+        0.03085681700031273
+      ]
+    }
+  ],
+  "single_decryption_pool": {
+    "median_seconds": 0.007138666000173544,
+    "samples_seconds": [
+      0.006912341001225286,
+      0.007457370000338415,
+      0.007138666000173544,
+      0.0073158790000888985,
+      0.006942345000425121,
+      0.006817973000579514,
+      0.007256343000335619
+    ]
+  },
+  "single_decryption_inline": {
+    "median_seconds": 0.006200436999279191,
+    "samples_seconds": [
+      0.006349670000417973,
+      0.006029400999977952,
+      0.006016362000082154,
+      0.006192372000441537,
+      0.006200436999279191,
+      0.006226003000847413,
+      0.006343527000353788
+    ]
+  },
+  "selected": {
+    "workers": 6,
+    "encrypt_chunk": 16,
+    "evaluate_chunk": 16,
+    "resident_keys": true,
+    "inline_decrypt_limit": 1
+  },
+  "source_sha256": {
+    "__init__.py": "e057a2b057900e7535b469eba041f4d1a7668a21852e47ac3d03418540589816",
+    "channel.py": "36b4465c17a3ccc56a88d6c31a4268c610f68171ecf43297dcd5ca7bf3205e27",
+    "crypto.py": "5aca9988643a8be51e58202182c7655a51e1b1f2640ce110c6b8afb2c4eacb7d",
+    "experiment.py": "31189339d7921ed2a1d01a4ab4e7f451e9aee1a57dfe92e185b4c6f89acb9cfa",
+    "network.py": "30b8afcb827f5c38dc0f09c39f73ff40183bea1b2b215eaa41020fbb52581668",
+    "paperbench.py": "0b875c5fbc5c981054442ff68efa4196eedd10ff4cf42d4afc531a9ffadb15f0",
+    "parallel.py": "74a2feb52c635ebb7e99fa134d76d3a9ea09402d850869cfbb054c7097626f35",
+    "private.py": "996d5ee54b2fa44d2993e09a986beb490d5937ecfd3e07ec5f7902a03d3f0feb",
+    "randomizers.py": "991a1f495ed89ae7fec375a11b2d01cb5a739142076ff267e2ee593ee5a873f9",
+    "role.py": "632df5812a11186fbdeafa3b150ff68ba9b122309a3f1efa61b38466350ff464"
+  }
+}

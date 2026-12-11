@@ -22,7 +22,8 @@ from .network import PROFILES, probe
 
 PUBLIC_CONFIG_FIELDS = ('security_bits', 'paillier_bits', 'nmax', 'delta', 'm',
                         'days', 'hash_seed', 'peer_port', 'cloud_port', 'network', 'backend', 'workers', 'precompute_updates',
-                        'pipeline_updates', 'randomizer_cache_buckets', 'randomizer_cache_masks')
+                        'pipeline_updates', 'randomizer_cache_buckets', 'randomizer_cache_masks',
+                        'encrypt_chunk', 'evaluate_chunk', 'inline_decrypt_limit', 'resident_keys')
 
 
 def public_role_config(config):
@@ -203,6 +204,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', default='results')
     parser.add_argument('--scenario', choices=['mixed', 'empty', 'all'], default='mixed')
+    parser.add_argument('--encrypt-chunk', type=int, choices=range(1,257), default=8)
+    parser.add_argument('--evaluate-chunk', type=int, choices=range(1,257), default=16)
+    parser.add_argument('--inline-decrypt-limit', type=int, choices=range(0,65), default=1)
+    parser.add_argument('--resident-keys', action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument('--workers', type=int, choices=range(1, 17), default=4)
     parser.add_argument('--pipeline-updates', action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument('--randomizer-cache-buckets', type=int, choices=range(0, 17), default=0)
@@ -263,10 +268,12 @@ def main():
                           'm': max(1, 4 * nmax // delta), 'days': len(s['updates']),
                           'network': args.network, 'workers': args.workers,
                           'precompute_updates': args.precompute_updates,
+                          'encrypt_chunk': args.encrypt_chunk, 'evaluate_chunk': args.evaluate_chunk,
+                          'inline_decrypt_limit': args.inline_decrypt_limit, 'resident_keys': args.resident_keys,
                           'pipeline_updates': args.pipeline_updates,
                           'randomizer_cache_buckets': args.randomizer_cache_buckets,
                           'randomizer_cache_masks': args.randomizer_cache_masks,
-                          'backend': 'python-paillier-yao-iknp-v5-pipeline-one-use-cache'}
+                          'backend': 'python-paillier-yao-iknp-v6-resident-worker-tuning'}
                 if args.synthetic_size is not None:
                     config['workload'] = {'initial_size_per_party': args.synthetic_size,
                                           'update_size_per_party': args.update_size,

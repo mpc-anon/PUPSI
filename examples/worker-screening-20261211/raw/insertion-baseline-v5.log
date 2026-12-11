@@ -1,0 +1,5 @@
+PASS results/worker-samples-20261211/insertion-baseline-v5: every state verified; sender/receiver/cloud exit 0
+  state=0 time=37.9069s comm=1.240318MB intersection=16
+  state=1 time=0.4180s comm=0.329277MB intersection=17
+  state=2 time=0.4171s comm=0.329266MB intersection=17
+  state=3 time=0.4124s comm=0.329279MB intersection=18

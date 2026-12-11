@@ -188,7 +188,6 @@ class Owner:
         cloud.send({'role': role})
         self.peer.barrier(role)
         start, sent0 = time.perf_counter(), self.peer.sent + cloud.sent
-        self.workers = LocalWorkers(config.get('workers', 1))
         self.initial_buckets()
         phase_start = time.perf_counter()
         self.sk = SecretKey(config['paillier_bits'])
@@ -203,6 +202,11 @@ class Owner:
             self.peer.send(self.sk.pk.n)
         keys = [self.sk.pk, self.other_pk] if role == 'S' else [self.other_pk, self.sk.pk]
         self.tmax, self.smax = check_parameters(config, keys)
+        self.workers = LocalWorkers(config.get('workers', 1),
+            encrypt_chunk=config.get('encrypt_chunk', 8),
+            evaluate_chunk=config.get('evaluate_chunk', 16),
+            inline_decrypt_limit=config.get('inline_decrypt_limit', 0),
+            resident_keys=config.get('resident_keys', False), own_key=self.sk, peer_key=self.other_pk)
         phase_start = time.perf_counter()
         self.ot = OT(self.peer, role, self.session)
         self.component('base_ot_setup_wall_seconds', phase_start)
@@ -320,7 +324,8 @@ class Owner:
         record = {'role': self.role, 'state': day, 'seconds': seconds, 'sent_bytes': sent,
                   'process_peak_rss_mb': memory_mb(), 'components': dict(self.components),
                   'local_worker_peak_rss_mb_by_pid': dict(self.workers.peak_rss),
-                  'randomizer_inventory': self.workers.randomizer_counters()}
+                  'randomizer_inventory': self.workers.randomizer_counters(),
+                  'inline_decryption_count': self.workers.inline_decryptions}
         if self.role == 'R':
             record['intersection'] = sorted(output)
         return record

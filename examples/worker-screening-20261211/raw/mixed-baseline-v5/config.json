@@ -1,0 +1,17 @@
+{
+  "security_bits": 128,
+  "paillier_bits": 3072,
+  "nmax": 48,
+  "delta": 48,
+  "m": 4,
+  "days": 3,
+  "hash_seed": "432f07b870666a60a04bf16593b56c77c17518e38c7b5450866fdbdd53031c8f",
+  "peer_port": 36659,
+  "cloud_port": 40135,
+  "network": "LAN",
+  "backend": "python-paillier-yao-iknp-v5-pipeline-one-use-cache",
+  "workers": 4,
+  "precompute_updates": true,
+  "pipeline_updates": true,
+  "randomizer_cache_buckets": 0
+}

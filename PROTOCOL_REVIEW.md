@@ -128,3 +128,26 @@ insertion completion. Per-key aggregate generated/consumed/remaining/miss
 counts allow an independent lifecycle audit without exposing factors.
 The cache remains opt-in, since moving computation earlier is not a decrease
 in total work. Tests and accounting are not an independent security audit.
+
+## v6 resident worker contexts and configurable task granularity
+
+A spawned process pool can initialize once with its owner's private key and
+peer's public key. Per-task requests use explicit key IDs and a flag selecting
+the owner secret path; the worker refuses unregistered keys and refuses to
+use the owner's private key under a peer key ID. No pool receives another
+owner's private key, input history or sockets. Keys are resident within the
+same trusted owner boundary that previously received them with each task.
+This changes storage lifetime, not the party/corruption model.
+
+Encryption/evaluation chunks and the small-decryption inline threshold are
+public performance settings. Inline decryption uses the same validation and
+CRT implementation. Randomizer pools remain parent-local, non-copyable and
+one-use; resident worker jobs never carry pool instances. Tests cover key-ID
+routing, rejection of unknown/peer-secret requests, exact arithmetic,
+inline execution counts, and resident randomizer refill/fallback behavior.
+
+Two-owner primitive selection is independently validated by full protocol
+samples, including a deliberately retained case where the primitive winner
+regressed end-to-end insertion time. No default worker-count increase is
+inferred from the microbenchmark alone. Cold startup remains in setup/full
+update measurements, rather than being hidden as free acceleration.

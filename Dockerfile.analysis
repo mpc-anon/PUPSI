@@ -8,4 +8,5 @@ COPY scripts/analyze_paper.py /app/analyze_paper.py
 COPY scripts/analyze_parallel_updates.py /app/analyze_parallel_updates.py
 COPY scripts/analyze_optimization_samples.py /app/analyze_optimization_samples.py
 COPY scripts/analyze_pipeline_samples.py /app/analyze_pipeline_samples.py
+COPY scripts/analyze_worker_samples.py /app/analyze_worker_samples.py
 ENTRYPOINT ["python", "/app/analyze_paper.py"]
