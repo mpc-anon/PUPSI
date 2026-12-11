@@ -151,3 +151,24 @@ samples, including a deliberately retained case where the primitive winner
 regressed end-to-end insertion time. No default worker-count increase is
 inferred from the microbenchmark alone. Cold startup remains in setup/full
 update measurements, rather than being hidden as free acceleration.
+
+## v7 initialized-state benchmark and legacy experiment
+
+Legacy 1024/2048-bit moduli require explicit opt-in; the default key-size
+rejection and 3072-bit default remain. Statistical mask/collision/overflow
+checks still run against the actual modulus. This does not provide 128-bit
+computational security and must not be compared as a matched-security profile.
+
+The preset-state mode is not the cloud PSI protocol. The harness supplies
+the already allowed I0 to R only, commits both histories before hashing,
+and withholds its generation seed from roles. Every cache polynomial is
+freshly padded, encrypted, and exchanged; receiver cache validation checks
+vector shape/index and the completed map must contain every bucket. Normal
+real OT/garbling/masked matching then executes on that state. Measurements
+characterize d>=1, not the missing d=0 cloud initialization.
+
+Incremental intersection mutation replaces copying set expressions. Full
+sorted intersection materialization is timed separately outside the update
+clock. Independent verification still compares every recorded state to a
+cleartext oracle after roles exit. Large raw logs/data are local artifacts;
+Git contains the compact summary and parameter audit.

@@ -23,7 +23,8 @@ from .network import PROFILES, probe
 PUBLIC_CONFIG_FIELDS = ('security_bits', 'paillier_bits', 'nmax', 'delta', 'm',
                         'days', 'hash_seed', 'peer_port', 'cloud_port', 'network', 'backend', 'workers', 'precompute_updates',
                         'pipeline_updates', 'randomizer_cache_buckets', 'randomizer_cache_masks',
-                        'encrypt_chunk', 'evaluate_chunk', 'inline_decrypt_limit', 'resident_keys')
+                        'encrypt_chunk', 'evaluate_chunk', 'inline_decrypt_limit', 'resident_keys',
+                        'experimental_legacy_paillier', 'preset_initial_state', 'computational_security_profile')
 
 
 def public_role_config(config):
@@ -102,6 +103,11 @@ def synthetic_history(size, update_size, rounds, workload, seed):
 
 def execute(directory, s, r, config, timeout=600):
     expected = expected_history(s, r)
+    config['computational_security_profile'] = ('experimental-legacy-not-128-bit-computational-security'
+        if config['paillier_bits'] < 3072 else 'reference-3072-or-larger-modulus')
+    if config.get('preset_initial_state', False):
+        r = {**r, 'preset_initial_intersection': expected[0]}
+    roles = ('S', 'R') if config.get('preset_initial_state', False) else ('CS', 'S', 'R')
     directory.mkdir(parents=True, exist_ok=False)
     (directory / 'S-input.json').write_text(json.dumps(s, indent=2))
     (directory / 'R-input.json').write_text(json.dumps(r, indent=2))
@@ -123,7 +129,7 @@ def execute(directory, s, r, config, timeout=600):
     processes, handles = {}, []
     launches = {}
     try:
-        for role in ('CS', 'S', 'R'):
+        for role in roles:
             log = (runtime / f'{role}.log').open('w')
             handles.append(log)
             cmd = [sys.executable, '-m', 'pupsi.role', '--role', role,
@@ -158,7 +164,7 @@ def execute(directory, s, r, config, timeout=600):
     got = [v['intersection'] for v in metrics['R']]
     if got != expected:
         raise AssertionError(f'intersection mismatch: got={got}, expected={expected}')
-    if any('intersection' in v for role in ('S', 'CS') for v in metrics[role]):
+    if any('intersection' in v for role in ('S', 'CS') if role in metrics for v in metrics[role]):
         raise AssertionError('non-receiver was given intersection output')
     rows = []
     for day in range(config['days'] + 1):
@@ -179,7 +185,11 @@ def execute(directory, s, r, config, timeout=600):
               'notes': ['Research reference backend; not security audited.',
                         'Real Paillier, DH base OT, IKNP extension, garbled singleton equality.',
                         'No cleartext equality shortcut or ideal OT in measured protocol.',
-                        'd=0 includes keygen, OT setup, cache exchange and masked cloud response.',
+                        'Default d=0 includes keygen, OT setup, cache exchange and masked cloud response.',
+                        'PRESET MODE: d=0 cloud PSI is skipped; only R receives oracle-supplied I0, all encrypted cache buckets are real.',
+                        'Preset mode benchmarks d>=1 from a valid prepared state, not full initialization performance.',
+                        'security_bits is a statistical parameter; a legacy modulus does not provide 128-bit computational security.',
+                        'Incremental intersection maintenance is timed; full sorted output serialization/verification is outside update timing.',
                         'Full update seconds include randomizer refill, batch preparation and online execution. Response excludes only randomizer refill.',
                         'Online time includes peer readiness and deferred insertion preparation waits; no extra preparation barrier.',
                         'Randomizer cache misses use fresh online encryption, are counted, and never reuse a factor.',
@@ -194,7 +204,7 @@ def execute(directory, s, r, config, timeout=600):
     root = Path(__file__).parent
     result['source_sha256'] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.glob('*.py'))}
     (directory / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
-    print(f'PASS {directory}: every state verified; sender/receiver/cloud exit 0', flush=True)
+    print(f'PASS {directory}: every state verified; all launched roles exit 0', flush=True)
     for row in rows:
         print(f"  state={row['state']} time={row['seconds']:.4f}s comm={row['communication_MB_decimal']:.6f}MB intersection={row['intersection_size']}", flush=True)
     return result
@@ -224,6 +234,8 @@ def main():
     parser.add_argument('--rounds', type=int, default=2)
     parser.add_argument('--workload', choices=['insertion', 'deletion', 'mixed'], default='mixed')
     parser.add_argument('--dataset-seed', type=int, default=20261210)
+    parser.add_argument('--experimental-legacy-paillier', action='store_true')
+    parser.add_argument('--preset-initial-state', action='store_true')
     parser.add_argument('--paillier-bits', type=int, default=3072)
     parser.add_argument('--timeout', type=int, default=1200)
     args = parser.parse_args()
@@ -264,6 +276,8 @@ def main():
                         nmax = 8
                 delta = args.delta if args.delta is not None else min(nmax, 256)
                 config = {'security_bits': 128, 'paillier_bits': args.paillier_bits,
+                          'experimental_legacy_paillier': args.experimental_legacy_paillier,
+                          'preset_initial_state': args.preset_initial_state,
                           'nmax': nmax, 'delta': delta,
                           'm': max(1, 4 * nmax // delta), 'days': len(s['updates']),
                           'network': args.network, 'workers': args.workers,
@@ -273,7 +287,7 @@ def main():
                           'pipeline_updates': args.pipeline_updates,
                           'randomizer_cache_buckets': args.randomizer_cache_buckets,
                           'randomizer_cache_masks': args.randomizer_cache_masks,
-                          'backend': 'python-paillier-yao-iknp-v6-resident-worker-tuning'}
+                          'backend': 'python-paillier-yao-iknp-v7-incremental-update-state'}
                 if args.synthetic_size is not None:
                     config['workload'] = {'initial_size_per_party': args.synthetic_size,
                                           'update_size_per_party': args.update_size,

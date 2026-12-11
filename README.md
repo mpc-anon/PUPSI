@@ -18,6 +18,46 @@ The revised paper-local suite records source hashes, actual network probes,
 stage timings and independent per-instance repetitions. Full multi-party
 functional checks remain distinct from an independent security audit.
 
+## Fixed-delta scale test and explicit legacy modulus profile
+
+The normal modulus remains 3072 bits. The explicit opt-in
+`--paillier-bits 1024 --experimental-legacy-paillier` enables a **legacy
+performance experiment**, not 128-bit computational security. The retained
+`security_bits=128` configuration field controls statistical masking/error
+budgets only. See NIST SP800-57 Part1 Rev5 Table2 for the distinction between
+IFC modulus size and security strength; it is not a Paillier certification.
+
+`--preset-initial-state` is a distinct initialized-state benchmark mode:
+trusted test setup supplies I0 only to R, instead of executing the cloud PSI
+at d=0. Both owners really construct and exchange **every** encrypted cache
+bucket, stream batches of eight to bound memory, and execute the real d>=1
+protocol. No generation seed/other owner's input is provided to a role.
+It is not a full-cloud-initialization reproduction. Full mode remains the
+default and is separately regression checked.
+
+Intersection maintenance now uses in-place difference/update operations,
+removing full-intersection copies from update timing. Full intersection
+sorting for audit output is outside update timing and separately recorded
+in `output_materialization_seconds_outside_update`; JSON output/verification
+are also outside the timer. Do not claim all output I/O is independent of N.
+
+[`examples/fixed-delta-scale-20261211/`](examples/fixed-delta-scale-20261211/)
+contains the scoped report and summary. With delta=255, N=32 used m=1 and
+N=262144 used m=4112; every large owner cached 1,052,672 real ciphertexts.
+The large valid-state preparation took 434.28 seconds. Incremental insertion
+was 0.2033 s/epoch, compared with 0.1444/0.1998 s for the small before/after
+controls; deletion was 0.1413 s, versus 0.1106/0.1573 s. Each phase has only
+3 epochs, and the large case only one independent instance. These samples
+support the locality hypothesis, not exact equality or a Liu2026 speedup.
+
+To reproduce the scale experiment, mount `scripts/fixed_delta_scale.py` into
+the protocol image, run it with `--output` pointing to a fresh writable
+results directory, and add NET_ADMIN for LAN simulation. The script fixes
+delta, uses actual distinct equal-size input sets, prepares the complete
+cache and excludes no preselected update observations. Raw large data are
+kept in the local delivery archive rather than duplicated in Git.
+Analyze a complete run with `scripts/analyze_fixed_delta_scale.py`.
+
 ## Worker scheduling revision
 
 Each owner's spawned worker pool can initialize with **its own private key and

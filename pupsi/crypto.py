@@ -34,8 +34,8 @@ class PublicKey:
 
 
 class SecretKey:
-    def __init__(self, bits=3072):
-        if bits < 3072:
+    def __init__(self, bits=3072, *, experimental_legacy=False):
+        if bits < 3072 and not (experimental_legacy and bits in (1024, 2048)):
             raise ValueError('experiments require a Paillier modulus of at least 3072 bits')
         while True:
             p, q = getPrime(bits // 2), getPrime(bits - bits // 2)
@@ -232,11 +232,13 @@ def check_parameters(config, keys):
         raise ValueError('m must follow the manuscript bucket-count rule')
     lam = config['security_bits']
     if lam != 128:
-        raise ValueError('this version supports the 128-bit target only')
+        raise ValueError('this version supports the 128-bit statistical target only')
     tmax = (delta + 1) * (Q - 1)**2
     smax = m * (2 * delta + 1) * (2 * tmax // Q) * 2**(lam + 1)
+    requested = config.get('paillier_bits', 3072)
+    minimum = requested if config.get('experimental_legacy_paillier', False) and requested in (1024, 2048) else 3072
     for pk in keys:
-        if pk.n.bit_length() < 3072 or pk.n <= 2 * tmax:
+        if pk.n.bit_length() < minimum or pk.n <= 2 * tmax:
             raise ValueError('Paillier modulus too small')
         if 3 * days * nmax * tmax * 2**(lam + 1) > pk.n - tmax:
             raise ValueError('update statistical masking budget violated')

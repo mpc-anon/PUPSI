@@ -184,13 +184,15 @@ class Owner:
             server.close()
         else:
             self.peer = connect(config['peer_port'])
-        cloud = connect(config['cloud_port'])
-        cloud.send({'role': role})
+        preset = config.get('preset_initial_state', False)
+        cloud = None if preset else connect(config['cloud_port'])
+        if cloud is not None:
+            cloud.send({'role': role})
         self.peer.barrier(role)
-        start, sent0 = time.perf_counter(), self.peer.sent + cloud.sent
+        start, sent0 = time.perf_counter(), self.peer.sent + (cloud.sent if cloud is not None else 0)
         self.initial_buckets()
         phase_start = time.perf_counter()
-        self.sk = SecretKey(config['paillier_bits'])
+        self.sk = SecretKey(config['paillier_bits'], experimental_legacy=config.get('experimental_legacy_paillier', False))
         self.component('key_generation_seconds', phase_start)
         if role == 'S':
             self.session = secrets.token_bytes(32)
@@ -210,34 +212,60 @@ class Owner:
         phase_start = time.perf_counter()
         self.ot = OT(self.peer, role, self.session)
         self.component('base_ot_setup_wall_seconds', phase_start)
-        # Build even empty buckets, with fresh owner-specific dummy roots.
-        phase_start = time.perf_counter()
-        self.polys = {j: polynomial(self.buckets[j], role, config) for j in self.buckets}
-        own_cache = [[j, self.workers.encrypt(self.sk.pk, self.polys[j], sk=self.sk)] for j in self.buckets]
-        self.component('initial_polynomials_and_cache_encryption_seconds', phase_start)
-        if role == 'S':
-            self.peer.send(own_cache)
-            self.receive_refresh()
-        else:
-            self.receive_refresh()
-            self.peer.send(own_cache)
-        receiver_pk = keys[1]
-        phase_start = time.perf_counter()
-        upload = [self.workers.encrypt(receiver_pk, self.polys[j], sk=self.sk if role == 'R' else None) for j in self.buckets]
-        self.component('cloud_upload_encryption_seconds', phase_start)
-        cloud.send({'pk': receiver_pk.n, 'smax': self.smax, 'coefficients': upload})
-        response = cloud.recv()
-        output = None
-        if role == 'R':
+        if preset:
+            # Valid-state benchmark, NOT execution of the cloud PSI at d=0.
+            # Every peer cache bucket is genuinely encrypted and exchanged.
             phase_start = time.perf_counter()
-            recovered = [[v % Q for v in self.workers.decrypt(self.sk, p)] for p in response]
-            output = {x for x in self.elements if evaluate(recovered[bucket(x, config)], encode(x, config)) == 0}
-            self.component('cloud_response_recovery_seconds', phase_start)
-        elif response != 'done':
-            raise ValueError('cloud status mismatch')
+            for first in range(0, config['m'], 8):
+                indices = list(range(first, min(first + 8, config['m'])))
+                for j in indices:
+                    self.polys[j] = polynomial(self.buckets[j], role, config)
+                pending = {j: self.workers.encrypt_async(self.sk.pk, self.polys[j], sk=self.sk) for j in indices}
+                entries = [[j, pending[j].result()] for j in indices]
+                if role == 'S':
+                    self.peer.send(entries)
+                    self.receive_refresh()
+                else:
+                    self.receive_refresh()
+                    self.peer.send(entries)
+                if (first // 8) % 32 == 0 or first + 8 >= config['m']:
+                    print(f'CACHE {role}: {min(first+8, config["m"])}/{config["m"]} buckets', flush=True)
+            if len(self.cache) != config['m']:
+                raise ValueError('incomplete peer coefficient cache')
+            self.component('preset_cache_preparation_seconds', phase_start)
+            output = set(self.inputs['preset_initial_intersection']) if role == 'R' else None
+            if role == 'R' and not output <= self.elements:
+                raise ValueError('invalid preset receiver intersection')
+        else:
+            # Build even empty buckets, with fresh owner-specific dummy roots.
+            phase_start = time.perf_counter()
+            self.polys = {j: polynomial(self.buckets[j], role, config) for j in self.buckets}
+            own_cache = [[j, self.workers.encrypt(self.sk.pk, self.polys[j], sk=self.sk)] for j in self.buckets]
+            self.component('initial_polynomials_and_cache_encryption_seconds', phase_start)
+            if role == 'S':
+                self.peer.send(own_cache)
+                self.receive_refresh()
+            else:
+                self.receive_refresh()
+                self.peer.send(own_cache)
+            receiver_pk = keys[1]
+            phase_start = time.perf_counter()
+            upload = [self.workers.encrypt(receiver_pk, self.polys[j], sk=self.sk if role == 'R' else None) for j in self.buckets]
+            self.component('cloud_upload_encryption_seconds', phase_start)
+            cloud.send({'pk': receiver_pk.n, 'smax': self.smax, 'coefficients': upload})
+            response = cloud.recv()
+            output = None
+            if role == 'R':
+                phase_start = time.perf_counter()
+                recovered = [[v % Q for v in self.workers.decrypt(self.sk, p)] for p in response]
+                output = {x for x in self.elements if evaluate(recovered[bucket(x, config)], encode(x, config)) == 0}
+                self.component('cloud_response_recovery_seconds', phase_start)
+            elif response != 'done':
+                raise ValueError('cloud status mismatch')
         self.peer.barrier(role)
-        records = [self.record(0, time.perf_counter() - start, self.peer.sent + cloud.sent - sent0, output)]
-        cloud.sock.close()
+        records = [self.record(0, time.perf_counter() - start, self.peer.sent + (cloud.sent if cloud is not None else 0) - sent0, output)]
+        if cloud is not None:
+            cloud.sock.close()
         for day, change in enumerate(self.inputs['updates'], 1):
             self.peer.barrier(role)
             start, sent0 = time.perf_counter(), self.peer.sent
@@ -300,7 +328,10 @@ class Owner:
             added_s = self.match('R', plus if role == 'S' else None, f'{day}/S-add')
             added_r = self.match('S', plus if role == 'R' else None, f'{day}/R-add')
             if role == 'R':
-                output = (output - minus - deleted) | added_s | added_r
+                output.difference_update(minus)
+                output.difference_update(deleted)
+                output.update(added_s)
+                output.update(added_r)
                 insertion_start = time.perf_counter()
                 self.refresh(set(), plus, prepared=prepared_last)
                 deferred_insertion_seconds = time.perf_counter() - insertion_start
@@ -321,13 +352,16 @@ class Owner:
         return records
 
     def record(self, day, seconds, sent, output):
+        recording_start = time.perf_counter()
         record = {'role': self.role, 'state': day, 'seconds': seconds, 'sent_bytes': sent,
                   'process_peak_rss_mb': memory_mb(), 'components': dict(self.components),
                   'local_worker_peak_rss_mb_by_pid': dict(self.workers.peak_rss),
                   'randomizer_inventory': self.workers.randomizer_counters(),
-                  'inline_decryption_count': self.workers.inline_decryptions}
+                  'inline_decryption_count': self.workers.inline_decryptions,
+                  'peer_cache_bucket_count': len(self.cache)}
         if self.role == 'R':
             record['intersection'] = sorted(output)
+        record['output_materialization_seconds_outside_update'] = time.perf_counter() - recording_start
         return record
 
 

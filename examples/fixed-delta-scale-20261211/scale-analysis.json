@@ -1,0 +1,145 @@
+{
+  "scope": "d>=1 valid-state benchmark, NOT full cloud PSI initialization reproduction",
+  "security": "1024-bit Paillier is experimental legacy; security_bits=128 is statistical only",
+  "counts": {
+    "all_passed": true,
+    "instances": 3,
+    "updates": 18,
+    "states": 21
+  },
+  "source_sha256": {
+    "__init__.py": "e057a2b057900e7535b469eba041f4d1a7668a21852e47ac3d03418540589816",
+    "channel.py": "36b4465c17a3ccc56a88d6c31a4268c610f68171ecf43297dcd5ca7bf3205e27",
+    "crypto.py": "be1f189b717d52a6992f7bb32860a6320ba9d85e6c419eb5891aa6dcecb7ac94",
+    "experiment.py": "2039bfd0576e2654cf3df46137df1e5f2d38bd90ac916c98bb84802f0aa4060a",
+    "network.py": "30b8afcb827f5c38dc0f09c39f73ff40183bea1b2b215eaa41020fbb52581668",
+    "paperbench.py": "0b875c5fbc5c981054442ff68efa4196eedd10ff4cf42d4afc531a9ffadb15f0",
+    "parallel.py": "74a2feb52c635ebb7e99fa134d76d3a9ea09402d850869cfbb054c7097626f35",
+    "private.py": "996d5ee54b2fa44d2993e09a986beb490d5937ecfd3e07ec5f7902a03d3f0feb",
+    "randomizers.py": "991a1f495ed89ae7fec375a11b2d01cb5a739142076ff267e2ee593ee5a873f9",
+    "role.py": "960819d0068d740ba9e22ea0cd63376bdd56a329e47cba558b9ba90a88b15a70"
+  },
+  "rows": [
+    {
+      "case": "small-before",
+      "n": 32,
+      "m": 1,
+      "delta": 255,
+      "kind": "insertion",
+      "mean_update_seconds": 0.14440521499939982,
+      "seconds_by_epoch": [
+        0.14622598599999037,
+        0.14365822599938838,
+        0.14333143299882067
+      ],
+      "mean_update_MB_decimal": 0.409048,
+      "mean_receiver_output_materialization_seconds_outside_update": 1.7610332482339192e-05,
+      "cache_preparation_seconds_not_cloud_psi": 0.896398044000307,
+      "cache_preparation_MB_decimal": 0.205663,
+      "peer_ciphertexts_per_owner": 256,
+      "refreshed_buckets_per_owner": 1,
+      "coefficient_encryptions_both_owners_per_epoch": 512
+    },
+    {
+      "case": "small-before",
+      "n": 32,
+      "m": 1,
+      "delta": 255,
+      "kind": "deletion",
+      "mean_update_seconds": 0.11059222533367574,
+      "seconds_by_epoch": [
+        0.10809301600056642,
+        0.11124460700011696,
+        0.11243905300034385
+      ],
+      "mean_update_MB_decimal": 0.296251,
+      "mean_receiver_output_materialization_seconds_outside_update": 1.3894667063141242e-05,
+      "cache_preparation_seconds_not_cloud_psi": 0.896398044000307,
+      "cache_preparation_MB_decimal": 0.205663,
+      "peer_ciphertexts_per_owner": 256,
+      "refreshed_buckets_per_owner": 1,
+      "coefficient_encryptions_both_owners_per_epoch": 512
+    },
+    {
+      "case": "large",
+      "n": 262144,
+      "m": 4112,
+      "delta": 255,
+      "kind": "insertion",
+      "mean_update_seconds": 0.20330832599999363,
+      "seconds_by_epoch": [
+        0.23803341100028774,
+        0.19420171700039646,
+        0.1776898499992967
+      ],
+      "mean_update_MB_decimal": 0.4090683333333333,
+      "mean_receiver_output_materialization_seconds_outside_update": 0.03368882266659057,
+      "cache_preparation_seconds_not_cloud_psi": 434.2769920999999,
+      "cache_preparation_MB_decimal": 751.626533,
+      "peer_ciphertexts_per_owner": 1052672,
+      "refreshed_buckets_per_owner": 1,
+      "coefficient_encryptions_both_owners_per_epoch": 512
+    },
+    {
+      "case": "large",
+      "n": 262144,
+      "m": 4112,
+      "delta": 255,
+      "kind": "deletion",
+      "mean_update_seconds": 0.14132176366668622,
+      "seconds_by_epoch": [
+        0.1398391040002025,
+        0.1463110679997044,
+        0.13781511900015175
+      ],
+      "mean_update_MB_decimal": 0.29625433333333334,
+      "mean_receiver_output_materialization_seconds_outside_update": 0.03510884566640016,
+      "cache_preparation_seconds_not_cloud_psi": 434.2769920999999,
+      "cache_preparation_MB_decimal": 751.626533,
+      "peer_ciphertexts_per_owner": 1052672,
+      "refreshed_buckets_per_owner": 1,
+      "coefficient_encryptions_both_owners_per_epoch": 512
+    },
+    {
+      "case": "small-after",
+      "n": 32,
+      "m": 1,
+      "delta": 255,
+      "kind": "insertion",
+      "mean_update_seconds": 0.19980952266632812,
+      "seconds_by_epoch": [
+        0.1968899280000187,
+        0.2000506949989358,
+        0.20248794500002987
+      ],
+      "mean_update_MB_decimal": 0.409035,
+      "mean_receiver_output_materialization_seconds_outside_update": 2.1369332292427618e-05,
+      "cache_preparation_seconds_not_cloud_psi": 1.0116280390011525,
+      "cache_preparation_MB_decimal": 0.205675,
+      "peer_ciphertexts_per_owner": 256,
+      "refreshed_buckets_per_owner": 1,
+      "coefficient_encryptions_both_owners_per_epoch": 512
+    },
+    {
+      "case": "small-after",
+      "n": 32,
+      "m": 1,
+      "delta": 255,
+      "kind": "deletion",
+      "mean_update_seconds": 0.1572722689998045,
+      "seconds_by_epoch": [
+        0.16276217800077575,
+        0.16120685099849652,
+        0.14784777800014126
+      ],
+      "mean_update_MB_decimal": 0.29624433333333333,
+      "mean_receiver_output_materialization_seconds_outside_update": 1.6314667542853083e-05,
+      "cache_preparation_seconds_not_cloud_psi": 1.0116280390011525,
+      "cache_preparation_MB_decimal": 0.205675,
+      "peer_ciphertexts_per_owner": 256,
+      "refreshed_buckets_per_owner": 1,
+      "coefficient_encryptions_both_owners_per_epoch": 512
+    }
+  ],
+  "analysis_script_sha256": "4651e0c51dc519aab711a5bf7530c6a4fb4b03aea91790e7fc94438d0ff4fb1f"
+}
