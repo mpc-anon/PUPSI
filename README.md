@@ -22,6 +22,28 @@ functional checks remain distinct from an independent security audit.
 
 ### Cloud-first small batch screening
 
+For a tighter control of initial-size effects, use
+`scripts/compare_same_buckets.py`. Both groups have m=41, delta=100,
+Nmax=520, the same public hash and identical update values. Initial sets
+have 128 versus 264 elements per owner, but both initial intersections have
+64 elements. Each group really obtains O0 from the cloud, then performs
+three repetitions of insertion u=16/64/256 and deletion u=16/64. Every target
+round is followed by a real inverse update restoring the exact baseline;
+restoration costs are recorded separately. Cache randomness and OT counters
+continue normally. No state cloning or correlation reuse is used.
+
+Every target starts from the same baseline sets within its group. A group
+uses one independent key/session instance, so repetitions are within-session
+measurements, not independent-key trials. u=256 deletion is invalid for the
+128-element baseline and is omitted. Input histories are fixed before the
+shared public hash, and the analyzer verifies identical full affected-bucket
+ID sets across groups, not just their cardinality. Both groups retain every
+encrypted cache bucket and execute real matching and OT.
+
+Run the same Docker command below with `scripts/compare_same_buckets.py`
+and a fresh results directory. Analyze with
+`scripts/analyze_same_buckets.py --suite <directory> --output <analysis>`.
+
 `scripts/compare_batch_updates.py` runs real cloud-assisted O0 for both
 N0=32 and 1024, then four consecutive insertion rounds of 16, 64, 256 and
 1024 elements **per party**. It never substitutes a preset initial intersection.

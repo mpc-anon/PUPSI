@@ -1,0 +1,12 @@
+{
+  "all_states_verified": 62,
+  "measured_updates": 30,
+  "restoration_updates": 30,
+  "actual_cloud_O0": true,
+  "same_m_and_delta": true,
+  "same_updates_and_bucket_ID_sets": true,
+  "same_intersection_content_every_state": true,
+  "docker_reanalysis_identical": true,
+  "measured_source_bytes_match": true,
+  "within_session_repetitions": 3
+}
