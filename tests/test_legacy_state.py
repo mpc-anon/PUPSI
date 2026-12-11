@@ -21,6 +21,32 @@ class LegacyStateTests(unittest.TestCase):
         config['experimental_legacy_paillier'] = True
         check_parameters(config, [sk.pk, sk.pk])
 
+    def test_explicit_expansion_preserves_statistical_capacity_checks(self):
+        sk = SecretKey(1024, experimental_legacy=True)
+        config = dict(nmax=2384, days=4, delta=100, m=4*2384//100,
+                      security_bits=128, paillier_bits=1024,
+                      experimental_legacy_paillier=True)
+        with self.assertRaises(ValueError):
+            check_parameters(config, [sk.pk, sk.pk])
+        config.update(bucket_expansion=8, m=8*2384//100)
+        check_parameters(config, [sk.pk, sk.pk])
+        config['m'] -= 1
+        with self.assertRaises(ValueError):
+            check_parameters(config, [sk.pk, sk.pk])
+
+    def test_cloud_bucket_keeps_common_root_with_real_encryption(self):
+        from pupsi.crypto import Q, evaluate
+        from pupsi.role import cloud_bucket
+        sk = SecretKey(1024, experimental_legacy=True)
+        coefficients = [Q - 7, 1]
+        sender = [sk.encrypt(x) for x in coefficients]
+        receiver = [sk.encrypt(x) for x in coefficients]
+        result, convolution, masking = cloud_bucket((sender, receiver, 1, sk.pk.n, 0))
+        self.assertEqual(len(result), 3)
+        self.assertEqual(evaluate([sk.decrypt(c) % Q for c in result], 7), 0)
+        self.assertGreaterEqual(convolution, 0)
+        self.assertGreaterEqual(masking, 0)
+
     def test_incremental_intersection_merge_is_identical_to_set_expression(self):
         # Regression for overlapping deletion contributions and additions.
         for initial in (set(), {'a', 'b', 'c'}):

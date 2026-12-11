@@ -228,8 +228,11 @@ def check_parameters(config, keys):
     nmax, days, delta, m = (config[k] for k in ('nmax', 'days', 'delta', 'm'))
     if min(nmax, delta, m) <= 0 or days < 0:
         raise ValueError('invalid size bounds')
-    if m != max(1, 4 * nmax // delta):
-        raise ValueError('m must follow the manuscript bucket-count rule')
+    expansion = config.get('bucket_expansion', 4)
+    if type(expansion) is not int or expansion < 4:
+        raise ValueError('bucket expansion must be an integer at least four')
+    if m != max(1, expansion * nmax // delta):
+        raise ValueError('m must follow the declared bucket-expansion rule')
     lam = config['security_bits']
     if lam != 128:
         raise ValueError('this version supports the 128-bit statistical target only')

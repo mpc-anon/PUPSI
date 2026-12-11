@@ -24,7 +24,8 @@ PUBLIC_CONFIG_FIELDS = ('security_bits', 'paillier_bits', 'nmax', 'delta', 'm',
                         'days', 'hash_seed', 'peer_port', 'cloud_port', 'network', 'backend', 'workers', 'precompute_updates',
                         'pipeline_updates', 'randomizer_cache_buckets', 'randomizer_cache_masks',
                         'encrypt_chunk', 'evaluate_chunk', 'inline_decrypt_limit', 'resident_keys',
-                        'experimental_legacy_paillier', 'preset_initial_state', 'computational_security_profile')
+                        'experimental_legacy_paillier', 'preset_initial_state', 'computational_security_profile',
+                        'bucket_expansion', 'cloud_workers')
 
 
 def public_role_config(config):

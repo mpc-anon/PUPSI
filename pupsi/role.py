@@ -242,18 +242,24 @@ class Owner:
             self.polys = {j: polynomial(self.buckets[j], role, config) for j in self.buckets}
             own_cache = [[j, self.workers.encrypt(self.sk.pk, self.polys[j], sk=self.sk)] for j in self.buckets]
             self.component('initial_polynomials_and_cache_encryption_seconds', phase_start)
+            phase_start = time.perf_counter()
             if role == 'S':
                 self.peer.send(own_cache)
                 self.receive_refresh()
             else:
                 self.receive_refresh()
                 self.peer.send(own_cache)
+            self.component('initial_cache_exchange_seconds', phase_start)
             receiver_pk = keys[1]
             phase_start = time.perf_counter()
             upload = [self.workers.encrypt(receiver_pk, self.polys[j], sk=self.sk if role == 'R' else None) for j in self.buckets]
             self.component('cloud_upload_encryption_seconds', phase_start)
+            phase_start = time.perf_counter()
             cloud.send({'pk': receiver_pk.n, 'smax': self.smax, 'coefficients': upload})
+            self.component('cloud_upload_send_seconds', phase_start)
+            phase_start = time.perf_counter()
             response = cloud.recv()
+            self.component('cloud_response_wait_seconds', phase_start)
             output = None
             if role == 'R':
                 phase_start = time.perf_counter()
@@ -365,6 +371,24 @@ class Owner:
         return record
 
 
+def cloud_bucket(payload):
+    """Cloud-local job: encrypted coefficients and public parameters only."""
+    sender, receiver, delta, n, smax = payload
+    pk = PublicKey(n)
+    omega_s = [secrets.randbelow(Q) for _ in range(delta + 1)]
+    omega_r = [secrets.randbelow(Q) for _ in range(delta + 1)]
+    start = time.perf_counter()
+    terms_s = encrypted_convolution(sender, omega_s, pk)
+    terms_r = encrypted_convolution(receiver, omega_r, pk)
+    convolution = time.perf_counter() - start
+    start = time.perf_counter()
+    out = []
+    for k in range(2 * delta + 1):
+        c = pk.encrypt(Q * secrets.randbelow(smax + 1))
+        out.append(c * terms_s[k] * terms_r[k] % pk.n2)
+    return out, convolution, time.perf_counter() - start
+
+
 def cloud_run(config):
     server = listener(config['cloud_port'])
     parties = {}
@@ -381,29 +405,40 @@ def cloud_run(config):
         raise ValueError('cloud configuration mismatch')
     pk = PublicKey(data['R']['pk'])
     delta = config['delta']
+    compute_start = time.perf_counter()
+    payloads = ((data['S']['coefficients'][j], data['R']['coefficients'][j],
+                 delta, pk.n, data['R']['smax']) for j in range(config['m']))
+    pool = None
+    if config.get('cloud_workers', 1) > 1:
+        import multiprocessing
+        from concurrent.futures import ProcessPoolExecutor
+        pool = ProcessPoolExecutor(max_workers=config['cloud_workers'],
+                                   mp_context=multiprocessing.get_context('spawn'))
+        pending = pool.map(cloud_bucket, payloads, chunksize=1)
+    else:
+        pending = map(cloud_bucket, payloads)
     result = []
-    convolution_seconds = 0.0
-    mask_seconds = 0.0
-    for j in range(config['m']):
-        omega = {role: [secrets.randbelow(Q) for _ in range(delta + 1)] for role in ('S', 'R')}
-        phase_start = time.perf_counter()
-        terms = {role: encrypted_convolution(data[role]['coefficients'][j], omega[role], pk) for role in ('S', 'R')}
-        convolution_seconds += time.perf_counter() - phase_start
-        phase_start = time.perf_counter()
-        out = []
-        for k in range(2 * delta + 1):
-            c = pk.encrypt(Q * secrets.randbelow(data['R']['smax'] + 1))
-            c = c * terms['S'][k] * terms['R'][k] % pk.n2
-            out.append(c)
-        result.append(out)
-        mask_seconds += time.perf_counter() - phase_start
+    convolution_seconds = mask_seconds = 0.0
+    try:
+        for out, convolution, masks in pending:
+            result.append(out)
+            convolution_seconds += convolution
+            mask_seconds += masks
+            if len(result) % 16 == 0 or len(result) == config['m']:
+                print(f'CLOUD {len(result)}/{config["m"]} buckets', flush=True)
+    finally:
+        if pool is not None:
+            pool.shutdown(wait=True)
+    compute_seconds = time.perf_counter() - compute_start
     parties['R'].send(result)
     parties['S'].send('done')
     for ch in parties.values():
         ch.sock.close()
     return [{'role': 'CS', 'state': 0, 'seconds': time.perf_counter() - start,
              'sent_bytes': sum(c.sent for c in parties.values()), 'process_peak_rss_mb': memory_mb(),
-             'components': {'encrypted_convolution_seconds': convolution_seconds, 'cloud_masks_seconds': mask_seconds}}]
+             'cloud_workers': config.get('cloud_workers', 1),
+             'components': {'encrypted_convolution_seconds': convolution_seconds, 'cloud_masks_seconds': mask_seconds,
+                            'cloud_compute_elapsed_seconds': compute_seconds}}]
 
 
 def main():

@@ -1,0 +1,68 @@
+{
+  "nmax": 1392,
+  "m": 111,
+  "delta": 100,
+  "chernoff_union_bound_bits": 166.24170173545252,
+  "actual_bucket_loads": [
+    {
+      "role": "S",
+      "state": 0,
+      "size": 32,
+      "maximum_bucket_occupancy": 2
+    },
+    {
+      "role": "S",
+      "state": 1,
+      "size": 48,
+      "maximum_bucket_occupancy": 2
+    },
+    {
+      "role": "S",
+      "state": 2,
+      "size": 112,
+      "maximum_bucket_occupancy": 4
+    },
+    {
+      "role": "S",
+      "state": 3,
+      "size": 368,
+      "maximum_bucket_occupancy": 11
+    },
+    {
+      "role": "S",
+      "state": 4,
+      "size": 1392,
+      "maximum_bucket_occupancy": 22
+    },
+    {
+      "role": "R",
+      "state": 0,
+      "size": 32,
+      "maximum_bucket_occupancy": 2
+    },
+    {
+      "role": "R",
+      "state": 1,
+      "size": 48,
+      "maximum_bucket_occupancy": 2
+    },
+    {
+      "role": "R",
+      "state": 2,
+      "size": 112,
+      "maximum_bucket_occupancy": 5
+    },
+    {
+      "role": "R",
+      "state": 3,
+      "size": 368,
+      "maximum_bucket_occupancy": 8
+    },
+    {
+      "role": "R",
+      "state": 4,
+      "size": 1392,
+      "maximum_bucket_occupancy": 23
+    }
+  ]
+}

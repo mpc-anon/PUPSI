@@ -1,0 +1,151 @@
+{
+  "scope": "small only, N=32/party, 50% overlap, delta=100,m=1,nmax=32,legacy1024,4workers,unshaped local Docker loopback",
+  "correctness": {
+    "instances": 9,
+    "states": 108,
+    "all_passed": true,
+    "same_final_intersection_size": 16
+  },
+  "rows": [
+    {
+      "mode": "cloud",
+      "rep": 0,
+      "total_seconds": 3.3679604919998383,
+      "initial_seconds": 3.3679604919998383,
+      "updates_seconds": 0,
+      "communication_MB": 0.239501,
+      "updates_MB": 0,
+      "states": 1,
+      "receiver_cloud_wait_and_recovery_seconds": 2.2808539380002912,
+      "receiver_recovery_seconds": 0.024443639000310213,
+      "cloud_arithmetic_wall_seconds": 2.2463790890014934
+    },
+    {
+      "mode": "incremental",
+      "rep": 0,
+      "total_seconds": 3.5605806540079357,
+      "initial_seconds": 1.2139084320006077,
+      "updates_seconds": 2.346672222007328,
+      "communication_MB": 9.643559,
+      "updates_MB": 9.54855,
+      "states": 33
+    },
+    {
+      "mode": "incremental",
+      "rep": 1,
+      "total_seconds": 3.39192505799474,
+      "initial_seconds": 0.9660183739997592,
+      "updates_seconds": 2.425906683994981,
+      "communication_MB": 9.643547,
+      "updates_MB": 9.548538,
+      "states": 33
+    },
+    {
+      "mode": "cloud",
+      "rep": 1,
+      "total_seconds": 3.465826603000096,
+      "initial_seconds": 3.465826603000096,
+      "updates_seconds": 0,
+      "communication_MB": 0.239497,
+      "updates_MB": 0,
+      "states": 1,
+      "receiver_cloud_wait_and_recovery_seconds": 2.3285598200000095,
+      "receiver_recovery_seconds": 0.023847680999097065,
+      "cloud_arithmetic_wall_seconds": 2.2826210639996134
+    },
+    {
+      "mode": "cloud",
+      "rep": 2,
+      "total_seconds": 3.3840464139993855,
+      "initial_seconds": 3.3840464139993855,
+      "updates_seconds": 0,
+      "communication_MB": 0.239493,
+      "updates_MB": 0,
+      "states": 1,
+      "receiver_cloud_wait_and_recovery_seconds": 2.3409080259989423,
+      "receiver_recovery_seconds": 0.02701833299943246,
+      "cloud_arithmetic_wall_seconds": 2.3013597530007246
+    },
+    {
+      "mode": "incremental",
+      "rep": 2,
+      "total_seconds": 3.5998096319963224,
+      "initial_seconds": 1.1886081470001955,
+      "updates_seconds": 2.411201484996127,
+      "communication_MB": 9.643713,
+      "updates_MB": 9.548696,
+      "states": 33
+    },
+    {
+      "mode": "batch",
+      "rep": 0,
+      "total_seconds": 2.3170914809979877,
+      "initial_seconds": 1.0021710019991588,
+      "updates_seconds": 1.314920478998829,
+      "communication_MB": 7.098489,
+      "updates_MB": 7.003492,
+      "states": 2
+    },
+    {
+      "mode": "batch",
+      "rep": 1,
+      "total_seconds": 2.1973044279984606,
+      "initial_seconds": 0.900456289999056,
+      "updates_seconds": 1.2968481379994046,
+      "communication_MB": 7.0985000000000005,
+      "updates_MB": 7.003491,
+      "states": 2
+    },
+    {
+      "mode": "batch",
+      "rep": 2,
+      "total_seconds": 2.2928348559980805,
+      "initial_seconds": 0.9953949569990073,
+      "updates_seconds": 1.2974398989990732,
+      "communication_MB": 7.0984929999999995,
+      "updates_MB": 7.0035,
+      "states": 2
+    }
+  ],
+  "means": {
+    "cloud": {
+      "total_seconds": 3.4059445029997732,
+      "initial_seconds": 3.4059445029997732,
+      "updates_seconds": 0,
+      "communication_MB": 0.239497,
+      "updates_MB": 0,
+      "states": 1,
+      "receiver_cloud_wait_and_recovery_seconds": 2.3167739279997477,
+      "receiver_recovery_seconds": 0.025103217666279914,
+      "cloud_arithmetic_wall_seconds": 2.2767866353339437
+    },
+    "incremental": {
+      "total_seconds": 3.517438447999666,
+      "initial_seconds": 1.1228449843335209,
+      "updates_seconds": 2.3945934636661454,
+      "communication_MB": 9.643606333333333,
+      "updates_MB": 9.548594666666666,
+      "states": 33
+    },
+    "batch": {
+      "total_seconds": 2.2690769216648428,
+      "initial_seconds": 0.9660074163324074,
+      "updates_seconds": 1.3030695053324355,
+      "communication_MB": 7.098494,
+      "updates_MB": 7.003494333333333,
+      "states": 2
+    }
+  },
+  "source_sha256": {
+    "__init__.py": "e057a2b057900e7535b469eba041f4d1a7668a21852e47ac3d03418540589816",
+    "channel.py": "36b4465c17a3ccc56a88d6c31a4268c610f68171ecf43297dcd5ca7bf3205e27",
+    "crypto.py": "be1f189b717d52a6992f7bb32860a6320ba9d85e6c419eb5891aa6dcecb7ac94",
+    "experiment.py": "2039bfd0576e2654cf3df46137df1e5f2d38bd90ac916c98bb84802f0aa4060a",
+    "network.py": "30b8afcb827f5c38dc0f09c39f73ff40183bea1b2b215eaa41020fbb52581668",
+    "paperbench.py": "0b875c5fbc5c981054442ff68efa4196eedd10ff4cf42d4afc531a9ffadb15f0",
+    "parallel.py": "74a2feb52c635ebb7e99fa134d76d3a9ea09402d850869cfbb054c7097626f35",
+    "private.py": "8fbe2506abe861d68c185a84896a37da630fcd41d299d00ad8f5f7fcf138b4ea",
+    "randomizers.py": "991a1f495ed89ae7fec375a11b2d01cb5a739142076ff267e2ee593ee5a873f9",
+    "role.py": "c5a4c4e9556b12bd6e5711208fec0abfe8763399448b0281f8f1f835600e3acd"
+  }
+}

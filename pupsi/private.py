@@ -67,9 +67,25 @@ def base_recv(ch, choices, sid):
             for j, (pair, c) in enumerate(zip(ciphertexts, choices))]
 
 
+_TRANSPOSE_BYTE = tuple(sum(((v >> b) & 1) << (128 * b) for b in range(8))
+                        for v in range(256))
+_TRANSPOSE_MASK = (1 << 128) - 1
+
+
 def transpose(columns, rows):
-    # Public dimensions; reference implementation prioritizes readability.
-    return [sum(((c >> j) & 1) << k for k, c in enumerate(columns)) for j in range(rows)]
+    # Same bit permutation as IKNP's reference transpose. Pack eight rows
+    # into disjoint 128-bit lanes; no correlations or OT messages change.
+    # Like the existing Python backend, this is not constant-time code.
+    if len(columns) != 128 or rows < 8:
+        return [sum(((c >> j) & 1) << k for k, c in enumerate(columns)) for j in range(rows)]
+    result = []
+    for offset in range(0, rows, 8):
+        block = 0
+        for k, column in enumerate(columns):
+            block |= _TRANSPOSE_BYTE[(column >> offset) & 255] << k
+        result.extend((block >> (128 * j)) & _TRANSPOSE_MASK
+                      for j in range(min(8, rows - offset)))
+    return result
 
 
 class OT:

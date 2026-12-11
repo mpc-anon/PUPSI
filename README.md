@@ -20,6 +20,42 @@ functional checks remain distinct from an independent security audit.
 
 ## Fixed-delta scale test and explicit legacy modulus profile
 
+### Cloud-first small batch screening
+
+`scripts/compare_batch_updates.py` runs real cloud-assisted O0 for both
+N0=32 and 1024, then four consecutive insertion rounds of 16, 64, 256 and
+1024 elements **per party**. It never substitutes a preset initial intersection.
+Each sequence uses fixed delta=100, Nmax=N0+1360, and an explicitly declared
+`bucket_expansion=8`, giving m=111 and 190. This is a capacity-parameter
+variant; the manuscript default expansion remains 4. All integer-mask,
+encoding and bucket-overflow checks remain active. Input histories are
+committed before the public hash; overflow aborts without reseeding.
+
+Cloud bucket jobs can use `cloud_workers` processes (default 1, screening 4).
+Each job receives only public parameters and encrypted coefficients, never
+an owner's secret key. Cloud computation remains entirely at state 0.
+`cloud_compute_elapsed_seconds` is the parallel elapsed phase; convolution
+and mask component counters sum individual bucket-job elapsed times and
+must not be summed to estimate parallel completion time.
+
+IKNP's 128-column transpose now packs eight rows at a time, preserving the
+same bit permutation, correlations and wire messages. This speeds up a
+local operation, not a claimed fivefold protocol speedup. Equality still
+uses the original four-row garbling; Free-XOR/half-gates and a native OT
+backend have not been integrated. Python operations are not constant-time.
+
+```powershell
+docker build -t pupsi:batch .
+docker run --rm --cap-add NET_ADMIN -e PYTHONPATH=/src --mount "type=bind,source=$($PWD.Path),target=/src" -w /src --entrypoint python pupsi:batch scripts/compare_batch_updates.py --output results/batch-NEW
+python scripts/analyze_batch_updates.py --suite results/batch-NEW --output results/batch-NEW-analysis
+```
+
+Use a fresh results directory. This is one instance per N0, one observation
+per batch size, intended as small screening, not a stable mean or large-N
+performance claim. Initialization and complete output export are separated
+from update timing. Actual output contents at all states are independently
+verified. Network shaping is confined to the disposable container's loopback.
+
 The normal modulus remains 3072 bits. The explicit opt-in
 `--paillier-bits 1024 --experimental-legacy-paillier` enables a **legacy
 performance experiment**, not 128-bit computational security. The retained

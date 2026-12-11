@@ -23,7 +23,7 @@ collision = Fraction(distinct * (distinct - 1), 2 * (q // 3))
 initial = Fraction(nmax, q)
 overflow = (Fraction(0) if delta >= nmax else
             2 * m * (days + 1) * Fraction(math.comb(nmax, delta + 1), m**(delta + 1)))
-checks = {'bucket_count': m == max(1, 4 * nmax // delta),
+checks = {'bucket_count': m == max(1, c.get('bucket_expansion', 4) * nmax // delta),
           'dummy_domains_large_enough': q // 3 >= delta,
           'initial_integer_no_wrap_for_every_key_of_declared_bits': 2 * tmax + q * smax < n_min,
           'update_integer_no_wrap': n_min > 2 * tmax,
