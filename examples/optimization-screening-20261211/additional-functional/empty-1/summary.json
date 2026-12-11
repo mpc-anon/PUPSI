@@ -1,0 +1,125 @@
+{
+  "status": "passed",
+  "config": {
+    "security_bits": 128,
+    "paillier_bits": 3072,
+    "nmax": 8,
+    "delta": 8,
+    "m": 4,
+    "days": 3,
+    "network": "loopback",
+    "workers": 4,
+    "precompute_updates": true,
+    "backend": "python-paillier-yao-iknp-v4-crt-product-tree",
+    "network_evidence": {
+      "profile": "loopback",
+      "target_rtt_ms": null,
+      "target_mbps": null,
+      "observed_rtt_ms_median": 0.045748499360342976,
+      "observed_rtt_ms_samples": [
+        0.04895100028079469,
+        0.1482560001022648,
+        0.05167900053493213,
+        0.045957998736412264,
+        0.0588610000704648,
+        0.045508999392041005,
+        0.04553899998427369,
+        0.03289800042693969,
+        0.03280800046923105,
+        0.03257100070186425,
+        0.03236399970774073,
+        0.04870599877904169
+      ],
+      "payload_probe_bytes": 1048576,
+      "payload_probe_seconds": 0.0008985780004877597,
+      "effective_payload_mbps_including_startup_and_ack": 9335.425522822232,
+      "tc_qdisc": [
+        {
+          "kind": "noqueue",
+          "handle": "0:",
+          "root": true,
+          "refcnt": 2,
+          "options": {}
+        }
+      ],
+      "note": "Probe excluded from protocol timing. Effective throughput includes TCP startup and final RTT."
+    },
+    "hash_seed": "5e92b9f027148ea708a52d5301b7e86f818af0dca716557ca66f618902c68c1c",
+    "peer_port": 53883,
+    "cloud_port": 58253
+  },
+  "rows": [
+    {
+      "state": 0,
+      "seconds": 6.057443882000371,
+      "sent_bytes_all_roles": 244798,
+      "communication_MB_decimal": 0.244798,
+      "correct": true,
+      "intersection_size": 0
+    },
+    {
+      "state": 1,
+      "seconds": 0.18760673500037228,
+      "sent_bytes_all_roles": 246314,
+      "communication_MB_decimal": 0.246314,
+      "correct": true,
+      "intersection_size": 1,
+      "online_seconds": 0.07754272599959222,
+      "local_precompute_seconds_max_owner": 0.11933745799979079
+    },
+    {
+      "state": 2,
+      "seconds": 0.13082479699914984,
+      "sent_bytes_all_roles": 123468,
+      "communication_MB_decimal": 0.123468,
+      "correct": true,
+      "intersection_size": 0,
+      "online_seconds": 0.13077670100028627,
+      "local_precompute_seconds_max_owner": 0.09949291100019764
+    },
+    {
+      "state": 3,
+      "seconds": 0.13290013000005274,
+      "sent_bytes_all_roles": 123490,
+      "communication_MB_decimal": 0.12349,
+      "correct": true,
+      "intersection_size": 1,
+      "online_seconds": 0.1328787820002617,
+      "local_precompute_seconds_max_owner": 0.09837190200050827
+    }
+  ],
+  "environment": {
+    "python": "3.12.12 (main, Feb 24 2026, 20:29:11) [GCC 12.2.0]",
+    "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.36"
+  },
+  "exit_codes": {
+    "CS": 0,
+    "S": 0,
+    "R": 0
+  },
+  "notes": [
+    "Research reference backend; not security audited.",
+    "Real Paillier, DH base OT, IKNP extension, garbled singleton equality.",
+    "No cleartext equality shortcut or ideal OT in measured protocol.",
+    "d=0 includes keygen, OT setup, cache exchange and masked cloud response.",
+    "Full update seconds include local preparation; online_seconds starts after that owner is prepared.",
+    "Online time includes waiting for peer readiness; no extra preparation barrier.",
+    "Updates include refresh, matching, OT, communication and output recovery.",
+    "CS exits after d=0; no cloud messages or arithmetic at d>=1.",
+    "Worker RSS values are per-process cumulative peaks, not simultaneous total memory.",
+    "JSON/hex wire overhead and length frames included; MB=10^6 bytes.",
+    "Authenticated channels assumed; loopback TCP is not remote-deployment ready.",
+    "Inputs and plaintext verification oracle belong to the test harness only."
+  ],
+  "source_sha256": {
+    "__init__.py": "e057a2b057900e7535b469eba041f4d1a7668a21852e47ac3d03418540589816",
+    "channel.py": "36b4465c17a3ccc56a88d6c31a4268c610f68171ecf43297dcd5ca7bf3205e27",
+    "crypto.py": "5aca9988643a8be51e58202182c7655a51e1b1f2640ce110c6b8afb2c4eacb7d",
+    "experiment.py": "c421030efdcf0f0d16ba25580917b6a757402f3becb42dc63be06869ef7e76f7",
+    "network.py": "30b8afcb827f5c38dc0f09c39f73ff40183bea1b2b215eaa41020fbb52581668",
+    "paperbench.py": "0b875c5fbc5c981054442ff68efa4196eedd10ff4cf42d4afc531a9ffadb15f0",
+    "parallel.py": "cb64926ff6b95d8c38b060a1ab2cb8707c41fd315bb9ded163fa10f73fe72984",
+    "private.py": "996d5ee54b2fa44d2993e09a986beb490d5937ecfd3e07ec5f7902a03d3f0feb",
+    "role.py": "c9543dc3a3a47223de6cb4db98ffb7379f53fde170e9da40f240ae26aad7d6d0"
+  }
+}

@@ -3,6 +3,7 @@
 Loopback research transport only. Remote deployment requires authenticated
 confidential channels; do not expose these listeners to untrusted networks.
 """
+import base64
 import json
 import socket
 import struct
@@ -11,13 +12,30 @@ import time
 
 def binary(obj):
     if isinstance(obj, bytes):
-        return {'$bytes': obj.hex()}
+        return {'$b64': base64.b64encode(obj).decode('ascii')}
     raise TypeError(type(obj).__name__)
 
 
 def unbinary(obj):
+    if set(obj) == {'$b64'}:
+        return base64.b64decode(obj['$b64'], validate=True)
+    if set(obj) == {'$uint'}:
+        return int.from_bytes(base64.b64decode(obj['$uint'], validate=True), 'big')
     if set(obj) == {'$bytes'}:
         return bytes.fromhex(obj['$bytes'])
+    return obj
+
+
+def encode_wire(obj):
+    # Large public keys / ciphertexts avoid slow decimal conversion and its
+    # ~2.4x size overhead over raw bytes. Protocol objects decode identically.
+    if isinstance(obj, int) and obj.bit_length() > 256 and obj >= 0:
+        raw = obj.to_bytes((obj.bit_length() + 7) // 8, 'big')
+        return {'$uint': base64.b64encode(raw).decode('ascii')}
+    if isinstance(obj, (list, tuple)):
+        return [encode_wire(v) for v in obj]
+    if isinstance(obj, dict):
+        return {key: encode_wire(value) for key, value in obj.items()}
     return obj
 
 
@@ -30,7 +48,7 @@ class Channel:
         self.received = 0
 
     def send(self, obj):
-        data = json.dumps(obj, default=binary, separators=(',', ':')).encode()
+        data = json.dumps(encode_wire(obj), default=binary, separators=(',', ':')).encode()
         frame = struct.pack('!Q', len(data)) + data
         self.sock.sendall(frame)
         self.sent += len(frame)

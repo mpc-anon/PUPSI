@@ -18,6 +18,99 @@ The revised paper-local suite records source hashes, actual network probes,
 stage timings and independent per-instance repetitions. Full multi-party
 functional checks remain distinct from an independent security audit.
 
+## Optimized screening revision (2026-12-11)
+
+The current CLI backend adds own-key CRT Paillier encryption, CRT decryption,
+exact GMP product-tree polynomial construction, windowed ciphertext
+multi-exponentiation, and reversible compact wire encoding (base64 instead of
+decimal big integers / hexadecimal bytes). Fresh randomness, public-key-only
+operations on peer keys, protocol message order and security parameters are
+preserved. The ciphertext objects and arithmetic results are unchanged after
+decoding; v3 and v4 wire formats must not be mixed between roles.
+
+Small screening evidence is under
+[`examples/optimization-screening-20261211/`](examples/optimization-screening-20261211/).
+At fixed delta=63,m=3, full update samples (including preparation) changed
+from 1.1513 to 0.5549 s for insertion, 1.0196 to 0.6593 s for deletion, and
+2.1919 to 0.8850 s for mixed delete+insert. Online samples are reported
+separately in the [screening report](examples/optimization-screening-20261211/report.md).
+The separate valid delta=48,m=4 insertion trial averaged 0.4058 s full and
+0.0965 s online. That includes a parameter change, not only algorithm changes.
+Each configuration has **one independent instance and three update epochs**;
+these are descriptive samples, without inferential confidence intervals or a
+claim of globally optimal performance. The original paused 8/12 v3 batch is
+not relabeled as complete. The optional delta=48,m=4 trial is reported
+separately from the same-parameter delta=63,m=3 algorithm comparison.
+
+Reproduce the screening from the repository root (Docker + Python on host):
+
+```powershell
+docker build -t pupsi:baseline-v3 examples/optimization-screening-20261211/baseline-v3
+docker build -t pupsi:optimized .
+python scripts/run_optimization_samples.py --output-name screening-NEW
+```
+
+If your registry mirror fails, add the pinned direct-registry `PYTHON_IMAGE`
+override used in `scripts/parallel-experiments.ps1`. The archived baseline
+contains the exact previous parallel source and tests. The runner pins local
+image IDs at launch, runs one instance at a time, and refuses to overwrite
+existing output directories.
+
+For descriptive analysis, install `requirements-analysis.txt`, then run:
+
+```powershell
+python scripts/analyze_optimization_samples.py --suite results/screening-NEW --microbench examples/optimization-screening-20261211/microbench.json --output results/screening-NEW-analysis
+```
+
+The microbench JSON above is the recorded primitive screening, not new
+measurements. To rerun it, mount `scripts/optimization_microbench.py` into the
+optimized image and execute it with `--output` pointing to a results mount.
+
+## Parallel updates (d >= 1)
+
+The current experiment CLI defaults to `--workers 4 --precompute-updates`.
+Each owner has its own pool of four arithmetic processes, started with
+`spawn`; workers do not own sockets or receive the other owner's input history.
+Cloud CS **exits after d=0** and performs no update work.
+
+Before publishing the current batch, each owner prepares fresh padded bucket
+polynomials, coefficient ciphertexts, candidate permutations and encrypted
+matching masks locally. R can prepare its future insertion polynomial on a
+snapshot excluding its deletions, while retaining the surviving receiver state
+until the protocol's matching and intersection merge finish. No future-round
+input is used for preparation. Ciphertext exponentiations within an evaluation
+are distributed across workers; fresh randomizers are retained for every
+Paillier encryption. Publication and OT message order stay sequential where
+required by dependencies. No additional preparation barrier is inserted.
+
+`seconds` includes **local preparation and online execution**. The new
+`online_seconds` begins at that owner's local readiness, and includes any wait
+for peer data. Role records also expose `local_precompute_seconds`. S/R maxima
+are taken separately; do not add max(preparation) and max(online) and expect
+exact equality to max(full). Worker cumulative RSS peaks are reported by PID,
+separately from parent RSS, rather than hidden from memory accounting.
+
+Use `--workers 1 --no-precompute-updates` for a contemporary serial control.
+Run the d>=1 comparison, with three independent runs per configuration:
+
+```powershell
+./scripts/parallel-experiments.ps1
+```
+
+This runs 9 parallel insertion/deletion/mixed instances and 3 fresh serial
+insertion controls, 8 updates each, against identical recorded inputs and
+public hash seeds. Correctness-only mixed/reinsertion/empty checks are excluded
+from timing groups. Historical serial reports remain under
+`examples/paper-local-20261210/`; they were published at commit `74d3a88` and
+are never overwritten or relabeled as parallel measurements. Check out that
+commit in a separate clone to reproduce the original serial code.
+
+To analyze a completed comparison, install `requirements-analysis.txt` and run:
+
+```powershell
+python scripts/analyze_parallel_updates.py --suite results/YOUR_RUN --reference examples/paper-local-20261210/raw --output results/YOUR_RUN_ANALYSIS
+```
+
 ## What runs
 
 Three independent processes execute sender `S`, designated receiver `R`, and

@@ -1,0 +1,10 @@
+{
+  "fixed_parameters": {
+    "security_bits": 128,
+    "nmax": 48,
+    "days": 3,
+    "delta": 48,
+    "m": 4,
+    "paillier_bits": 3072
+  }
+}

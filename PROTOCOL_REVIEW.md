@@ -55,3 +55,48 @@ public singleton index implicitly rather than comparing a serialized index.
   version distinction. The analyzer rejects mixed source hashes and harness
   metadata found in role configuration.
 - Small prototype results do not establish the original large-scale claims.
+
+## Local parallel scheduling revision
+
+The v3 owner pool distributes independent Paillier encryptions, decryption
+batches and encrypted-evaluation terms. Spawned workers belong to the same
+trust boundary as their owner (including access to that owner's decryption
+key when needed). They receive no sockets, cloud role, remote plaintext input
+or harness generation seeds. Process separation is not a local OS sandbox.
+Fresh randomizers are generated independently with secrets in each worker.
+
+Prepared receiver insertion buckets are snapshots, not early state updates:
+R deletes first, S publishes its combined refresh, matching/merge use R's
+surviving state, and only then R installs and publishes insertion buckets.
+Preparation is charged to full update time and separately exposed; online
+measurements retain ordinary peer-readiness waits. CS remains initial-only.
+This changes the scheduling and resource budget, not the algebra, public
+padding capacity, cryptographic security parameters or disclosed bucket sets.
+
+Regression tests exercise real spawned-worker encryption/decryption and
+masked-evaluation algebra, and the separation of prepared insertion state
+from the active surviving receiver state. End-to-end scenarios include
+mixed updates, shared buckets, reinsertion, empty sets and no-op updates.
+These checks do not substitute for an independent security audit.
+
+## v4 exact arithmetic and encoding revision
+
+Own-key encryption computes the same r^n mod n² through CRT modulo p²/q²,
+with exponent reduction valid because each freshly sampled r belongs to
+Z_n*. Peer-key encryption continues to use the public algorithm. Only the
+owner's own local workers receive its factorization. CRT decryption uses
+L_p(c^(p-1)) and L_q(c^(q-1)), followed by plaintext CRT recovery; reference
+lambda decryption is retained for cross-checking.
+
+Polynomial construction uses a balanced product tree and exact integer
+packing. A packed digit has 2*bit_length(q)+bit_length(min_operand_length)
+bits, exceeding every unreduced convolution coefficient bound, preventing
+inter-digit carries. Reductions modulo q occur after each multiplication.
+Windowed multi-exponentiation is checked against the exact product of
+independent ciphertext powers, not only against decrypted plaintexts.
+
+Wire encoding is a reversible transport change: large nonnegative integers
+and byte strings use tagged base64 JSON. Frame lengths and actual sent bytes
+are still counted. This does not hide the refreshed bucket indices. Old and
+new roles must not be mixed. Neither CRT nor windowed arithmetic is claimed
+constant-time or fault resistant by this reference implementation.

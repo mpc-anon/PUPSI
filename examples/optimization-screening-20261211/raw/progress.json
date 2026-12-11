@@ -1,0 +1,51 @@
+[
+  {
+    "version": "optimized-v4",
+    "kind": "mixed",
+    "delta": 63,
+    "label": "optimized-v4-mixed-d63",
+    "wall_seconds": 37.296999999904074
+  },
+  {
+    "version": "control-v3",
+    "kind": "mixed",
+    "delta": 63,
+    "label": "control-v3-mixed-d63",
+    "wall_seconds": 49.73400000005495
+  },
+  {
+    "version": "optimized-v4",
+    "kind": "deletion",
+    "delta": 63,
+    "label": "optimized-v4-deletion-d63",
+    "wall_seconds": 47.0
+  },
+  {
+    "version": "control-v3",
+    "kind": "insertion",
+    "delta": 63,
+    "label": "control-v3-insertion-d63",
+    "wall_seconds": 45.85999999998603
+  },
+  {
+    "version": "control-v3",
+    "kind": "deletion",
+    "delta": 63,
+    "label": "control-v3-deletion-d63",
+    "wall_seconds": 42.56200000003446
+  },
+  {
+    "version": "optimized-v4",
+    "kind": "insertion",
+    "delta": 63,
+    "label": "optimized-v4-insertion-d63",
+    "wall_seconds": 38.06299999996554
+  },
+  {
+    "version": "optimized-v4",
+    "kind": "insertion",
+    "delta": 48,
+    "label": "optimized-v4-insertion-d48",
+    "wall_seconds": 39.95299999997951
+  }
+]

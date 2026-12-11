@@ -1,0 +1,5 @@
+PASS results/optimization-samples-20261211/control-v3-mixed-d63: every state verified; sender/receiver/cloud exit 0
+  state=0 time=41.8064s comm=2.160661MB intersection=16
+  state=1 time=2.4618s comm=0.901938MB intersection=16
+  state=2 time=2.0642s comm=0.783547MB intersection=15
+  state=3 time=2.0496s comm=0.783537MB intersection=15

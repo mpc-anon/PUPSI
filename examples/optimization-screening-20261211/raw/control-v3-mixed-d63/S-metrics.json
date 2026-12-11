@@ -1,0 +1,93 @@
+[
+  {
+    "role": "S",
+    "state": 0,
+    "seconds": 41.80641685599949,
+    "sent_bytes": 730815,
+    "process_peak_rss_mb": 28.0546875,
+    "components": {
+      "key_generation_seconds": 4.967379665999033,
+      "base_ot_setup_wall_seconds": 0.43958302899955015,
+      "initial_polynomials_and_cache_encryption_seconds": 3.616950730998724,
+      "cloud_upload_encryption_seconds": 3.038148146999447
+    },
+    "local_worker_peak_rss_mb_by_pid": {
+      "27": 28.72265625,
+      "30": 28.73046875,
+      "31": 28.6875,
+      "32": 28.65234375
+    }
+  },
+  {
+    "role": "S",
+    "state": 1,
+    "seconds": 2.461839872999917,
+    "sent_bytes": 632247,
+    "process_peak_rss_mb": 28.1796875,
+    "components": {
+      "refresh_preparation_seconds": 2.090708102001372,
+      "refresh_local_seconds": 0.0001060739996319171,
+      "refreshed_buckets": 2,
+      "encrypted_evaluation_and_mask_seconds": 0.13379045200053952,
+      "private_match_wall_seconds": 0.12286329299786303,
+      "match_decryption_seconds": 0.031152019999353797
+    },
+    "local_worker_peak_rss_mb_by_pid": {
+      "27": 28.72265625,
+      "30": 28.73046875,
+      "31": 28.6875,
+      "32": 28.65234375
+    },
+    "online_seconds": 0.37112534399966535,
+    "local_precompute_seconds": 2.090708102001372,
+    "precompute_sync_seconds": 0.0
+  },
+  {
+    "role": "S",
+    "state": 2,
+    "seconds": 2.0641585730008956,
+    "sent_bytes": 513845,
+    "process_peak_rss_mb": 28.1796875,
+    "components": {
+      "refresh_preparation_seconds": 1.0657957759995043,
+      "refresh_local_seconds": 7.576200005132705e-05,
+      "refreshed_buckets": 1,
+      "encrypted_evaluation_and_mask_seconds": 0.12303253000027325,
+      "private_match_wall_seconds": 0.12060557399854588,
+      "match_decryption_seconds": 0.032113655001012376
+    },
+    "local_worker_peak_rss_mb_by_pid": {
+      "27": 28.72265625,
+      "30": 28.73046875,
+      "31": 28.6875,
+      "32": 28.65234375
+    },
+    "online_seconds": 0.9983075740001368,
+    "local_precompute_seconds": 1.0657957759995043,
+    "precompute_sync_seconds": 0.0
+  },
+  {
+    "role": "S",
+    "state": 3,
+    "seconds": 2.0495297590005066,
+    "sent_bytes": 513849,
+    "process_peak_rss_mb": 28.1796875,
+    "components": {
+      "refresh_preparation_seconds": 1.0751839709992055,
+      "refresh_local_seconds": 7.49850005377084e-05,
+      "refreshed_buckets": 1,
+      "encrypted_evaluation_and_mask_seconds": 0.12456403000032878,
+      "private_match_wall_seconds": 0.11043281900128932,
+      "match_decryption_seconds": 0.0298435309996421
+    },
+    "local_worker_peak_rss_mb_by_pid": {
+      "27": 28.72265625,
+      "30": 28.73046875,
+      "31": 28.6875,
+      "32": 28.65234375
+    },
+    "online_seconds": 0.9743157510001765,
+    "local_precompute_seconds": 1.0751839709992055,
+    "precompute_sync_seconds": 0.0
+  }
+]

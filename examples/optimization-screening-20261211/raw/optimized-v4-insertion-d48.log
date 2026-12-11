@@ -1,0 +1,5 @@
+PASS results/optimization-samples-20261211/optimized-v4-insertion-d48: every state verified; sender/receiver/cloud exit 0
+  state=0 time=36.9242s comm=1.240318MB intersection=16
+  state=1 time=0.4069s comm=0.329272MB intersection=17
+  state=2 time=0.4035s comm=0.329270MB intersection=17
+  state=3 time=0.4071s comm=0.329263MB intersection=18

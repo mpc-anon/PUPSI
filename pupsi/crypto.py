@@ -3,6 +3,7 @@ import hashlib
 import math
 import secrets
 from dataclasses import dataclass
+from functools import cached_property
 
 import gmpy2
 from Crypto.Util.number import getPrime
@@ -16,17 +17,20 @@ def modpow(a, b, n):
 class PublicKey:
     n: int
 
-    @property
+    @cached_property
     def n2(self):
         return self.n * self.n
+
+    def random_unit(self):
+        while True:
+            r = secrets.randbelow(self.n - 1) + 1
+            if math.gcd(r, self.n) == 1:
+                return r
 
     def encrypt(self, value):
         if not 0 <= value < self.n:
             raise ValueError('plaintext outside Paillier domain')
-        while True:
-            r = secrets.randbelow(self.n - 1) + 1
-            if math.gcd(r, self.n) == 1:
-                return ((1 + self.n * value) * modpow(r, self.n, self.n2)) % self.n2
+        return ((1 + self.n * value) * modpow(self.random_unit(), self.n, self.n2)) % self.n2
 
 
 class SecretKey:
@@ -42,11 +46,39 @@ class SecretKey:
         self.pk = PublicKey(n)
         self.lam = lam
         self.mu = pow(lam, -1, n)
+        self._set_crt(p, q)
+
+    def _set_crt(self, p, q):
+        self.p, self.q = p, q
+        self.p2, self.q2 = p * p, q * q
+        self.p_inverse_q = pow(p, -1, q)
+        self.p2_inverse_q2 = pow(self.p2, -1, self.q2)
+        self.hp, self.hq = pow(-q, -1, p), pow(-p, -1, q)
+        self.exp_p = self.pk.n % (p * (p - 1))
+        self.exp_q = self.pk.n % (q * (q - 1))
+
+    def _randomizer_power(self, r):
+        # r is sampled uniformly in Z_n^*. Euler reduction is therefore valid.
+        a = modpow(r, self.exp_p, self.p2)
+        b = modpow(r, self.exp_q, self.q2)
+        return a + self.p2 * ((b - a) * self.p2_inverse_q2 % self.q2)
+
+    def encrypt(self, value):
+        if not 0 <= value < self.pk.n:
+            raise ValueError('plaintext outside Paillier domain')
+        return (1 + self.pk.n * value) * self._randomizer_power(self.pk.random_unit()) % self.pk.n2
+
+    def decrypt_reference(self, c):
+        if not 0 < c < self.pk.n2 or math.gcd(c, self.pk.n) != 1:
+            raise ValueError('invalid Paillier ciphertext')
+        return ((modpow(c, self.lam, self.pk.n2) - 1) // self.pk.n * self.mu) % self.pk.n
 
     def decrypt(self, c):
         if not 0 < c < self.pk.n2 or math.gcd(c, self.pk.n) != 1:
             raise ValueError('invalid Paillier ciphertext')
-        return ((modpow(c, self.lam, self.pk.n2) - 1) // self.pk.n * self.mu) % self.pk.n
+        a = ((modpow(c, self.p - 1, self.p2) - 1) // self.p * self.hp) % self.p
+        b = ((modpow(c, self.q - 1, self.q2) - 1) // self.q * self.hq) % self.q
+        return a + self.p * ((b - a) * self.p_inverse_q % self.q)
 
 
 Q = 2**255 - 19
@@ -81,14 +113,31 @@ def polynomial(elements, owner, config):
     dummy = set()
     while len(dummy) < delta - len(roots):
         dummy.add(offset + secrets.randbelow(Q // 3))
-    p = [1]
-    for root in roots + list(dummy):
-        out = [0] * (len(p) + 1)
-        for i, coefficient in enumerate(p):
-            out[i] = (out[i] - root * coefficient) % Q
-            out[i + 1] = (out[i + 1] + coefficient) % Q
-        p = out
-    return p
+    return polynomial_from_roots(roots + list(dummy))
+
+
+def multiply_mod_q(a, b):
+    """Exact Kronecker convolution, with enough bits to prevent all carries."""
+    if min(len(a), len(b)) <= 2:
+        out = [0] * (len(a) + len(b) - 1)
+        for i, x in enumerate(a):
+            for j, y in enumerate(b):
+                out[i + j] = (out[i + j] + x * y) % Q
+        return out
+    bits = 2 * Q.bit_length() + min(len(a), len(b)).bit_length()
+    packed = gmpy2.pack(a, bits) * gmpy2.pack(b, bits)
+    out = [int(c % Q) for c in gmpy2.unpack(packed, bits)]
+    return out + [0] * (len(a) + len(b) - 1 - len(out))
+
+
+def polynomial_from_roots(roots):
+    level = [[(-r) % Q, 1] for r in roots]
+    if not level:
+        return [1]
+    while len(level) > 1:
+        level = [multiply_mod_q(level[i], level[i + 1]) if i + 1 < len(level)
+                 else level[i] for i in range(0, len(level), 2)]
+    return level[0]
 
 
 def evaluate(p, x):
@@ -104,6 +153,34 @@ def eval_encrypted(coefficients, alpha, pk):
         result = result * modpow(c, power, pk.n2) % pk.n2
         power = power * alpha % Q
     return result
+
+
+def multi_exponentiate(bases, exponents, modulus):
+    """Exact windowed bucket multi-exponentiation in the ciphertext group."""
+    if len(bases) != len(exponents) or any(e < 0 for e in exponents):
+        raise ValueError('invalid multi-exponentiation inputs')
+    bits = max((e.bit_length() for e in exponents), default=0)
+    if bits == 0:
+        return 1
+    width = min(range(1, 7), key=lambda w: ((bits + w - 1) // w) *
+                (len(bases) + 2 * ((1 << w) - 1) + w))
+    mask = (1 << width) - 1
+    mod = gmpy2.mpz(modulus)
+    bases = [gmpy2.mpz(b) for b in bases]
+    result = gmpy2.mpz(1)
+    for shift in reversed(range(0, bits, width)):
+        for _ in range(width):
+            result = result * result % mod
+        buckets = [gmpy2.mpz(1) for _ in range(1 << width)]
+        for b, e in zip(bases, exponents):
+            digit = (e >> shift) & mask
+            if digit:
+                buckets[digit] = buckets[digit] * b % mod
+        running = gmpy2.mpz(1)
+        for digit in range(mask, 0, -1):
+            running = running * buckets[digit] % mod
+            result = result * running % mod
+    return int(result)
 
 
 def encrypted_convolution(ciphertexts, scalars, pk, threshold=4):

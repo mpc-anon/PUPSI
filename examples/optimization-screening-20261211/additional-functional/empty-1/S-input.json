@@ -1,0 +1,23 @@
+{
+  "initial": [],
+  "updates": [
+    {
+      "minus": [],
+      "plus": [
+        "z"
+      ]
+    },
+    {
+      "minus": [
+        "z"
+      ],
+      "plus": []
+    },
+    {
+      "minus": [],
+      "plus": [
+        "z"
+      ]
+    }
+  ]
+}

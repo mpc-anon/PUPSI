@@ -1,0 +1,14 @@
+{
+  "regression_tests": 15,
+  "regression_status": "passed",
+  "command": "docker run --rm --entrypoint python pupsi:optimized -m unittest discover -s tests -v",
+  "optimized_image_local_id": "sha256:e54192bddf11ca89b1f721cbbfbb7fb151a64b97493332b8f24adccc9961e6c7",
+  "sampled_instances": 7,
+  "sampled_update_epochs": 21,
+  "sampled_verified_states": 28,
+  "additional_functional_scenarios": [
+    "mixed updates / reinsertion / no-op",
+    "empty sets / asymmetric updates"
+  ],
+  "security_audit_claim": false
+}

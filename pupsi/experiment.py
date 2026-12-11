@@ -21,7 +21,7 @@ from .network import PROFILES, probe
 
 
 PUBLIC_CONFIG_FIELDS = ('security_bits', 'paillier_bits', 'nmax', 'delta', 'm',
-                        'days', 'hash_seed', 'peer_port', 'cloud_port', 'network', 'backend')
+                        'days', 'hash_seed', 'peer_port', 'cloud_port', 'network', 'backend', 'workers', 'precompute_updates')
 
 
 def public_role_config(config):
@@ -165,6 +165,10 @@ def execute(directory, s, r, config, timeout=600):
                      'sent_bytes_all_roles': sum(v['sent_bytes'] for v in records),
                      'communication_MB_decimal': sum(v['sent_bytes'] for v in records) / 1e6,
                      'correct': True, 'intersection_size': len(expected[day])})
+        if day > 0:
+            owner_records = [v for v in records if v['role'] in ('S', 'R')]
+            rows[-1]['online_seconds'] = max(v['online_seconds'] for v in owner_records)
+            rows[-1]['local_precompute_seconds_max_owner'] = max(v['local_precompute_seconds'] for v in owner_records)
     result = {'status': 'passed', 'config': config, 'rows': rows,
               'environment': {'python': sys.version, 'platform': platform.platform()},
               'exit_codes': {role: p.returncode for role, p in processes.items()},
@@ -172,7 +176,11 @@ def execute(directory, s, r, config, timeout=600):
                         'Real Paillier, DH base OT, IKNP extension, garbled singleton equality.',
                         'No cleartext equality shortcut or ideal OT in measured protocol.',
                         'd=0 includes keygen, OT setup, cache exchange and masked cloud response.',
+                        'Full update seconds include local preparation; online_seconds starts after that owner is prepared.',
+                        'Online time includes waiting for peer readiness; no extra preparation barrier.',
                         'Updates include refresh, matching, OT, communication and output recovery.',
+                        'CS exits after d=0; no cloud messages or arithmetic at d>=1.',
+                        'Worker RSS values are per-process cumulative peaks, not simultaneous total memory.',
                         'JSON/hex wire overhead and length frames included; MB=10^6 bytes.',
                         'Authenticated channels assumed; loopback TCP is not remote-deployment ready.',
                         'Inputs and plaintext verification oracle belong to the test harness only.']}
@@ -190,6 +198,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', default='results')
     parser.add_argument('--scenario', choices=['mixed', 'empty', 'all'], default='mixed')
+    parser.add_argument('--workers', type=int, choices=range(1, 17), default=4)
+    parser.add_argument('--precompute-updates', action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument('--repeat', type=int, default=1)
     parser.add_argument('--network', choices=['loopback', *PROFILES], default='loopback')
     parser.add_argument('--s-input', help='Custom sender JSON; requires --r-input')
@@ -243,7 +253,9 @@ def main():
                 config = {'security_bits': 128, 'paillier_bits': args.paillier_bits,
                           'nmax': nmax, 'delta': delta,
                           'm': max(1, 4 * nmax // delta), 'days': len(s['updates']),
-                          'network': args.network, 'backend': 'python-paillier-yao-iknp-v2-karatsuba'}
+                          'network': args.network, 'workers': args.workers,
+                          'precompute_updates': args.precompute_updates,
+                          'backend': 'python-paillier-yao-iknp-v4-crt-product-tree'}
                 if args.synthetic_size is not None:
                     config['workload'] = {'initial_size_per_party': args.synthetic_size,
                                           'update_size_per_party': args.update_size,

@@ -8,8 +8,9 @@ from pathlib import Path
 
 from .channel import Channel, connect, listener
 from .crypto import (Q, PublicKey, SecretKey, bucket, check_parameters, encode,
-                     encrypted_convolution, eval_encrypted, evaluate, polynomial)
+                     encrypted_convolution, evaluate, polynomial)
 from .private import OT, evaluate_equality, garble_equality
+from .parallel import LocalWorkers
 
 
 def memory_mb():
@@ -46,12 +47,33 @@ class Owner:
         if any(len(self.buckets[j]) > self.config['delta'] for j in (self.buckets if indices is None else indices)):
             raise ValueError('bucket overflow')
 
-    def refresh(self, minus, plus, send=True):
+    def prepare_refresh(self, minus, plus, base_minus=()):
+        # Pure local preparation: does not install future state or send anything.
+        minus, plus, base_minus = set(minus), set(plus), set(base_minus)
+        indices = sorted({bucket(x, self.config) for x in minus | plus})
+        contents = {j: (self.buckets[j] - minus - base_minus) |
+                       {x for x in plus if bucket(x, self.config) == j} for j in indices}
+        polys = {j: polynomial(contents[j], self.role, self.config) for j in indices}
+        ciphertexts = {j: self.workers.encrypt_async(self.sk.pk, polys[j], sk=self.sk) for j in indices}
+        return {'minus': minus, 'plus': plus, 'contents': contents, 'polys': polys,
+                'pending': ciphertexts, 'entries': None}
+
+    @staticmethod
+    def finish_preparation(prepared):
+        if prepared['entries'] is None:
+            prepared['entries'] = [[j, pending.result()] for j, pending in prepared['pending'].items()]
+        return prepared
+
+    def refresh(self, minus, plus, send=True, prepared=None):
         start = time.perf_counter()
         minus, plus = set(minus), set(plus)
         if not minus <= self.elements or plus & self.elements:
             raise ValueError('invalid update history')
-        indices = sorted({bucket(x, self.config) for x in minus | plus})
+        if prepared is None:
+            prepared = self.prepare_refresh(minus, plus)
+        if prepared['minus'] != minus or prepared['plus'] != plus:
+            raise ValueError('prepared refresh batch mismatch')
+        indices = sorted(prepared['polys'])
         self.elements.difference_update(minus)
         self.elements.update(plus)
         for x in minus:
@@ -64,17 +86,17 @@ class Owner:
         for j in indices:
             self.buckets[j] -= minus
             self.buckets[j] |= {x for x in plus if bucket(x, self.config) == j}
+            if self.buckets[j] != prepared['contents'][j]:
+                raise ValueError('stale prepared bucket snapshot')
         self.check_state(indices)
-        entries = []
-        for j in indices:
-            self.polys[j] = polynomial(self.buckets[j], self.role, self.config)
-            entries.append([j, [self.sk.pk.encrypt(c) for c in self.polys[j]]])
+        self.finish_preparation(prepared)
+        self.polys.update(prepared['polys'])
         self.component('refresh_local_seconds', start)
         self.components['refreshed_buckets'] = self.components.get('refreshed_buckets', 0) + len(indices)
         if send:
-            # Only indices and fixed-size ciphertext vectors, no bucket load.
-            self.peer.send(entries)
-        return entries
+            # Publication order and fixed-length ciphertext vectors unchanged.
+            self.peer.send(prepared['entries'])
+        return prepared['entries']
 
     def receive_refresh(self):
         entries = self.peer.recv()
@@ -85,27 +107,34 @@ class Owner:
             self.cache[j] = ciphertexts
             previous = j
 
+    def prepare_match_material(self, candidates):
+        candidates = sorted(candidates)
+        secrets.SystemRandom().shuffle(candidates)
+        alpha = [encode(x, self.config) for x in candidates]
+        masks = [secrets.randbelow(self.other_pk.n - self.tmax) for _ in alpha]
+        return candidates, alpha, masks, self.workers.encrypt_async(self.other_pk, masks)
+
     def match(self, owner, candidates, tag):
         """The peer holding the candidates does encrypted evaluation locally."""
         sid = self.session + tag.encode()
         start = time.perf_counter()
         if self.role != owner:
-            candidates = sorted(candidates)
-            secrets.SystemRandom().shuffle(candidates)
-            alpha = [encode(x, self.config) for x in candidates]
-            masks = [secrets.randbelow(self.other_pk.n - self.tmax) for _ in alpha]
-            encrypted = []
-            for a, mask in zip(alpha, masks):
-                j = bucket(candidates[len(encrypted)], self.config)
-                c = eval_encrypted(self.cache[j], a, self.other_pk)
-                encrypted.append(c * self.other_pk.encrypt(mask) % self.other_pk.n2)
+            material = self.prepared_match_material.pop(tag, None)
+            if material is None:
+                candidates, alpha, masks, encrypted_masks = self.prepare_match_material(candidates)
+                encrypted_masks = encrypted_masks.result()
+            else:
+                candidates, alpha, masks, encrypted_masks = material
+            encrypted = self.workers.evaluate_and_mask(
+                self.other_pk, [self.cache[bucket(x, self.config)] for x in candidates],
+                alpha, masks, Q, encrypted_masks=encrypted_masks)
             self.component('encrypted_evaluation_and_mask_seconds', start)
             self.peer.send(encrypted)
             residues = [s % Q for s in masks]
         else:
             encrypted = self.peer.recv()
             start = time.perf_counter()
-            residues = [self.sk.decrypt(c) % Q for c in encrypted]
+            residues = [v % Q for v in self.workers.decrypt(self.sk, encrypted)]
             self.component('match_decryption_seconds', start)
             alpha = None
         count = len(residues)
@@ -159,6 +188,7 @@ class Owner:
         cloud.send({'role': role})
         self.peer.barrier(role)
         start, sent0 = time.perf_counter(), self.peer.sent + cloud.sent
+        self.workers = LocalWorkers(config.get('workers', 1))
         self.initial_buckets()
         phase_start = time.perf_counter()
         self.sk = SecretKey(config['paillier_bits'])
@@ -179,7 +209,7 @@ class Owner:
         # Build even empty buckets, with fresh owner-specific dummy roots.
         phase_start = time.perf_counter()
         self.polys = {j: polynomial(self.buckets[j], role, config) for j in self.buckets}
-        own_cache = [[j, [self.sk.pk.encrypt(c) for c in self.polys[j]]] for j in self.buckets]
+        own_cache = [[j, self.workers.encrypt(self.sk.pk, self.polys[j], sk=self.sk)] for j in self.buckets]
         self.component('initial_polynomials_and_cache_encryption_seconds', phase_start)
         if role == 'S':
             self.peer.send(own_cache)
@@ -189,14 +219,14 @@ class Owner:
             self.peer.send(own_cache)
         receiver_pk = keys[1]
         phase_start = time.perf_counter()
-        upload = [[receiver_pk.encrypt(c) for c in self.polys[j]] for j in self.buckets]
+        upload = [self.workers.encrypt(receiver_pk, self.polys[j], sk=self.sk if role == 'R' else None) for j in self.buckets]
         self.component('cloud_upload_encryption_seconds', phase_start)
         cloud.send({'pk': receiver_pk.n, 'smax': self.smax, 'coefficients': upload})
         response = cloud.recv()
         output = None
         if role == 'R':
             phase_start = time.perf_counter()
-            recovered = [[self.sk.decrypt(c) % Q for c in p] for p in response]
+            recovered = [[v % Q for v in self.workers.decrypt(self.sk, p)] for p in response]
             output = {x for x in self.elements if evaluate(recovered[bucket(x, config)], encode(x, config)) == 0}
             self.component('cloud_response_recovery_seconds', phase_start)
         elif response != 'done':
@@ -213,29 +243,63 @@ class Owner:
             self.peer.barrier(role)
             start, sent0 = time.perf_counter(), self.peer.sent
             self.components = {}
-            # Receiver deletes first; sender performs its combined refresh.
+            prepared_first = prepared_last = None
+            self.prepared_match_material = {}
+            preparation_seconds = preparation_sync_seconds = 0.0
+            if config.get('precompute_updates', False):
+                # Both owners prepare concurrently, after this batch is available.
+                # R's future insertion snapshot excludes R deletions, but is not
+                # installed until matching and intersection merge have finished.
+                phase_start = time.perf_counter()
+                prepared_first = self.prepare_refresh(minus, set() if role == 'R' else plus)
+                if role == 'R':
+                    prepared_last = self.prepare_refresh(set(), plus, base_minus=minus)
+                # Candidate order, mask coins and mask ciphertexts are local;
+                # polynomial evaluation must wait for the peer's refreshed cache.
+                batches = [('S-del', minus), ('S-add', plus)] if role == 'S' else [('R-add', plus)]
+                for label, candidates in batches:
+                    self.prepared_match_material[f'{day}/{label}'] = self.prepare_match_material(candidates)
+                self.finish_preparation(prepared_first)
+                if prepared_last is not None:
+                    self.finish_preparation(prepared_last)
+                for tag, material in self.prepared_match_material.items():
+                    candidates, alpha, masks, pending = material
+                    self.prepared_match_material[tag] = candidates, alpha, masks, pending.result()
+                preparation_seconds = time.perf_counter() - phase_start
+                self.components['refresh_preparation_seconds'] = preparation_seconds
+                # No new network barrier: proceed as soon as this owner's
+                # preparation is ready; ordinary protocol receives await data.
+            online_start = time.perf_counter()
+            # Publish R deletion, S combined, then R insertion in paper order.
             if role == 'R':
-                self.refresh(minus, set())
+                self.refresh(minus, set(), prepared=prepared_first)
                 self.receive_refresh()
             else:
                 self.receive_refresh()
-                self.refresh(minus, plus)
+                self.refresh(minus, plus, prepared=prepared_first)
             deleted = self.match('R', minus if role == 'S' else None, f'{day}/S-del')
             added_s = self.match('R', plus if role == 'S' else None, f'{day}/S-add')
             added_r = self.match('S', plus if role == 'R' else None, f'{day}/R-add')
             if role == 'R':
                 output = (output - minus - deleted) | added_s | added_r
-                self.refresh(set(), plus)
+                self.refresh(set(), plus, prepared=prepared_last)
             else:
                 self.receive_refresh()
             self.peer.barrier(role)
-            records.append(self.record(day, time.perf_counter() - start, self.peer.sent - sent0, output))
+            end = time.perf_counter()
+            record = self.record(day, end - start, self.peer.sent - sent0, output)
+            record.update(online_seconds=end - online_start,
+                          local_precompute_seconds=preparation_seconds,
+                          precompute_sync_seconds=preparation_sync_seconds)
+            records.append(record)
         self.peer.sock.close()
+        self.workers.close()
         return records
 
     def record(self, day, seconds, sent, output):
         record = {'role': self.role, 'state': day, 'seconds': seconds, 'sent_bytes': sent,
-                  'process_peak_rss_mb': memory_mb(), 'components': dict(self.components)}
+                  'process_peak_rss_mb': memory_mb(), 'components': dict(self.components),
+                  'local_worker_peak_rss_mb_by_pid': dict(self.workers.peak_rss)}
         if self.role == 'R':
             record['intersection'] = sorted(output)
         return record
