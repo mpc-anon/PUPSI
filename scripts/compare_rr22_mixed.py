@@ -14,17 +14,17 @@ from pupsi.network import PROFILES, probe
 from compare_same_buckets import identifier
 
 
-def workload(n):
+def workload(n,base_size=128):
     histories=[]
     for role in ('S','R'):
-        initial=[identifier(f'base-shared-{j}') for j in range(64)]
-        initial += [identifier(f'base-{role}-{j}') for j in range(64)]
-        if n==264:initial += [identifier(f'extra-{role}-{j}') for j in range(136)]
+        initial=[identifier(f'base-shared-{j}') for j in range(base_size//2)]
+        initial += [identifier(f'base-{role}-{j}') for j in range(base_size//2)]
+        if n>base_size:initial += [identifier(f'extra-{role}-{j}') for j in range(n-base_size)]
         updates=[];labels=[]
         for rep in range(3):
             for u in (16,64,256):
                 half=u//2
-                minus=sorted(initial[:128])[:half]
+                minus=sorted(initial[:base_size])[:half]
                 plus=[identifier(f'mixed-{u}-shared-{j}') for j in range(half//2)]
                 plus += [identifier(f'mixed-{u}-{role}-{j}') for j in range(half//2)]
                 updates += [{'minus':minus,'plus':plus},{'minus':plus,'plus':minus}]
@@ -37,15 +37,16 @@ def workload(n):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--offline-initialization',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--offline-initialization',action='store_true');p.add_argument('--sizes',type=int,nargs=2,default=[128,264]);a=p.parse_args()
     root=Path(a.output);root.mkdir(parents=True,exist_ok=False)
+    assert 128<=a.sizes[0]<a.sizes[1] and a.sizes[0]%2==0
     workloads={};commitments={}
-    for n in (128,264):
-        histories,labels=workload(n);workloads[n]=histories
+    for n in a.sizes:
+        histories,labels=workload(n,a.sizes[0]);workloads[n]=histories
         for role,h in zip(('S','R'),histories):
             path=root/f'committed-N{n}-{role}.json';path.write_text(json.dumps(h,indent=2))
             commitments[path.name]=hashlib.sha256(path.read_bytes()).hexdigest()
-    assert all(workloads[128][i]['updates']==workloads[264][i]['updates'] for i in (0,1))
+    assert all(workloads[a.sizes[0]][i]['updates']==workloads[a.sizes[1]][i]['updates'] for i in (0,1))
     seed=secrets.token_hex(32)
     binary=Path('/opt/rr22-visa-build/pupsi_rr22')
     c=dict(security_bits=128,paillier_bits=1024,experimental_legacy_paillier=True,
@@ -56,8 +57,9 @@ def main():
            pipeline_updates=True,randomizer_cache_buckets=0,hash_seed=seed,
            network='LAN',backend='real-RR22-full-cache-controlled-mixed')
     if a.offline_initialization:c.update(initial_cache_offline=True,parallel_initial_buckets=True,workers=16)
+    c.update(nmax=max(520,max(a.sizes)));c['m']=8*c['nmax']//100
     plan={'scope':'Real RR22 O0, all encrypted buckets exchanged, no cloud in main runs.',
-          'sizes':[128,264],'cases':[['mixed',u] for u in (16,64,256)],
+          'sizes':a.sizes,'cases':[['mixed',u] for u in (16,64,256)],
           'repetitions':3,'round_labels':labels,'config':c,'input_sha256':commitments,
           'restoration':'Each measured one-round replacement is followed by inverse update restoring exact baseline sets and O0; restore cost retained separately.',
           'mixed_budget':'PER PARTY total u = deletions + insertions, equal halves.',
@@ -65,7 +67,7 @@ def main():
           'rr22_profile':'Author Visa-Research source + mechanical libOTe API compatibility patch; standard semi-honest Baxos PSI; library default LPN encoder; statistical parameter 40. Not a 128-bit statistical claim.',
           'source_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(Path(pupsi.__file__).parent.glob('*.py'))}}
     (root/'plan.json').write_text(json.dumps(plan,indent=2))
-    mean=520/41;bits=-(math.log(2*41*19)-mean+101*(1+math.log(mean/101)))/math.log(2)
+    mean=c['nmax']/c['m'];bits=-(math.log(2*c['m']*19)-mean+101*(1+math.log(mean/101)))/math.log(2)
     assert bits>=128
     capacities={}
     for n,hs in workloads.items():
@@ -79,13 +81,13 @@ def main():
                     current.difference_update(change['minus']);current.update(change['plus'])
                     if day%2==0:assert current==baseline
                 assert len(current)==n
-                counts=[0]*41
+                counts=[0]*c['m']
                 for x in current:counts[bucket(x,c)]+=1
                 assert max(counts)<=100
                 loads.append({'role':role,'state':day,'size':len(current),'maximum_bucket_occupancy':max(counts)})
         capacities[str(n)]=loads
     capacity={'chernoff_union_bound_bits':bits,'actual_bucket_loads':capacities,
-              'update_bucket_sets':{role:[sorted({bucket(x,c) for x in change['minus']+change['plus']}) for change in workloads[128][i]['updates']] for i,role in enumerate(('S','R'))}}
+              'update_bucket_sets':{role:[sorted({bucket(x,c) for x in change['minus']+change['plus']}) for change in workloads[a.sizes[0]][i]['updates']] for i,role in enumerate(('S','R'))}}
     (root/'capacity.json').write_text(json.dumps(capacity,indent=2))
     delay,rate,_,_=PROFILES['LAN']
     subprocess.run(['tc','qdisc','add','dev','lo','root','netem','delay',delay,'rate',rate,'limit','100000'],check=True)

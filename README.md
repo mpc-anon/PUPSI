@@ -38,6 +38,14 @@ initial sizes use the same deletion and insertion bucket ID sets, not just
 equal bucket counts. These are single-round target measurements with real
 inverse updates restoring the logical baseline between repetitions.
 
+Add `--sizes 4096 65536` for the larger controlled pair. Both sizes reserve
+the same m from Nmax=max(520,larger size), delta=100 and expansion 8; the
+larger set adds owner-disjoint elements so both groups have the same O0.
+Update element lists and complete per-phase bucket ID sets are identical.
+Each group builds its initial cache once and continues using current cache
+versions throughout the session. Cross-process-restart state persistence
+is not implemented; experiment logs never export private keys or OT tapes.
+
 `parallel_initial_buckets=True` moves each initial bucket's polynomial
 construction and its fresh Paillier encryption into an owner-local worker
 job. It is opt-in; the previous initialization path remains the default.
