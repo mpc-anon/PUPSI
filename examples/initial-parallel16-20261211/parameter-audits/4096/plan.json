@@ -1,0 +1,31 @@
+{
+  "fixed_parameters": {
+    "security_bits": 128,
+    "paillier_bits": 1024,
+    "nmax": 4096,
+    "delta": 100,
+    "m": 327,
+    "days": 0,
+    "hash_seed": "bde828e5c7ae22a9200e9a5f20ce0fb03033dda951ae2915d2c901e585b557b6",
+    "peer_port": 38081,
+    "cloud_port": 58425,
+    "network": "LAN",
+    "backend": "RR22-owner-local-parallel-polynomial-encryption-16",
+    "workers": 16,
+    "randomizer_cache_buckets": 0,
+    "encrypt_chunk": 16,
+    "evaluate_chunk": 16,
+    "inline_decrypt_limit": 1,
+    "resident_keys": true,
+    "experimental_legacy_paillier": true,
+    "preset_initial_state": false,
+    "computational_security_profile": "experimental-legacy-not-128-bit-computational-security",
+    "bucket_expansion": 8,
+    "initial_psi": "rr22",
+    "rr22_binary": "/opt/rr22-visa-build/pupsi_rr22",
+    "rr22_port": 43439,
+    "rr22_ssp": 40,
+    "rr22_threads": 4,
+    "parallel_initial_buckets": true
+  }
+}

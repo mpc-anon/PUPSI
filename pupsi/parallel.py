@@ -6,9 +6,10 @@ Each ciphertext still uses an independent secrets-generated randomizer.
 import multiprocessing
 import os
 import resource
+import time
 from concurrent.futures import ProcessPoolExecutor
 
-from .crypto import PublicKey, modpow, multi_exponentiate
+from .crypto import PublicKey, modpow, multi_exponentiate, polynomial
 from .randomizers import RandomizerBatch, RandomizerPool
 
 
@@ -43,7 +44,19 @@ def _arithmetic(operation, arguments):
                 if use_secret and (_OWN_KEY is None or _OWN_KEY.pk.n != n):
                     raise ValueError('resident encryption key mismatch')
                 arguments = n, values, _OWN_KEY if use_secret else None
-    if operation == 'encrypt':
+    if operation == 'initial_bucket':
+        sk, elements, role, config = arguments
+        sk = sk if sk is not None else _OWN_KEY
+        if sk is None:
+            raise ValueError('owner key required for initial bucket')
+        start = time.perf_counter()
+        coefficients = polynomial(elements, role, config)
+        constructed = time.perf_counter()
+        encrypted = [sk.encrypt(v) for v in coefficients]
+        result = {'coefficients': coefficients, 'encrypted': encrypted,
+                  'polynomial_worker_seconds': constructed-start,
+                  'encryption_worker_seconds': time.perf_counter()-constructed}
+    elif operation == 'encrypt':
         n, values, sk = arguments
         encryptor = sk if sk is not None else (_PUBLIC_KEYS.get(n) or PublicKey(n))
         if sk is not None and sk.pk.n != n:
@@ -146,6 +159,10 @@ class LocalWorkers:
             return PrefixPending(prefix, pending)
         return Pending(self, [self.submit_keyed('encrypt', pk, values[i:i + self.encrypt_chunk], sk)
                              for i in range(0, len(values), self.encrypt_chunk)])
+
+    def initial_bucket_async(self, elements, role, config):
+        key = None if self.pool and self.resident_keys else self.own_key
+        return Pending(self, [self.submit('initial_bucket', (key, elements, role, config))], flatten=False)
 
     def encrypt(self, pk, values, sk=None):
         return self.encrypt_async(pk, values, sk=sk).result()

@@ -22,6 +22,21 @@ functional checks remain distinct from an independent security audit.
 
 ### Native RR22 initialization and mixed updates
 
+`parallel_initial_buckets=True` moves each initial bucket's polynomial
+construction and its fresh Paillier encryption into an owner-local worker
+job. It is opt-in; the previous initialization path remains the default.
+`scripts/initial_parallel_scale.py` measures full real RR22/cache readiness
+at N=4096 and 65536 with 16 workers per owner (32 sharing this host).
+Batch size is twice the worker count, so all configured workers can receive
+bucket jobs while memory and network frames remain bounded. All initial
+buckets are still created/exchanged; this is not sparse-cache sampling.
+Analyze using `scripts/analyze_initial_parallel.py`.
+
+These are T(N,16) measurements, not single-process calibrations. The ideal
+T(2^20,16) approximately T(2^16,1) requires sixteen effective exclusive
+cores and ignores communication/coordination overhead; it cannot use a
+T(2^16,16) value on the right-hand side.
+
 `Dockerfile.rr22` builds the author's standard semi-honest RR22/Baxos PSI
 using pinned vendored source archives and the recorded libOTe compatibility
 patch. See `native/rr22/README.md` for exact sources, parameters and commands.

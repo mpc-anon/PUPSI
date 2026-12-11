@@ -1,0 +1,37 @@
+test_dataset_seed_and_workload_metadata_are_not_role_inputs (test_crypto.PolynomialTests.test_dataset_seed_and_workload_metadata_are_not_role_inputs) ... ok
+test_encrypted_karatsuba_matches_exact_ciphertext_convolution (test_crypto.PolynomialTests.test_encrypted_karatsuba_matches_exact_ciphertext_convolution) ... ok
+test_expected_multiround_semantics (test_crypto.PolynomialTests.test_expected_multiround_semantics) ... ok
+test_membership_and_disjoint_dummy_domains (test_crypto.PolynomialTests.test_membership_and_disjoint_dummy_domains) ... ok
+test_overflow_is_explicit_failure (test_crypto.PolynomialTests.test_overflow_is_explicit_failure) ... ok
+test_synthetic_workloads_have_distinct_sets_and_valid_updates (test_crypto.PolynomialTests.test_synthetic_workloads_have_distinct_sets_and_valid_updates) ... ok
+test_worker_constructs_and_freshly_encrypts_owner_bucket (test_initial_bucket.InitialBucketTests.test_worker_constructs_and_freshly_encrypts_owner_bucket) ... ok
+test_1024_requires_explicit_experimental_opt_in_and_keeps_exact_arithmetic (test_legacy_state.LegacyStateTests.test_1024_requires_explicit_experimental_opt_in_and_keeps_exact_arithmetic) ... ok
+test_cloud_bucket_keeps_common_root_with_real_encryption (test_legacy_state.LegacyStateTests.test_cloud_bucket_keeps_common_root_with_real_encryption) ... ok
+test_explicit_expansion_preserves_statistical_capacity_checks (test_legacy_state.LegacyStateTests.test_explicit_expansion_preserves_statistical_capacity_checks) ... ok
+test_incremental_intersection_merge_is_identical_to_set_expression (test_legacy_state.LegacyStateTests.test_incremental_intersection_merge_is_identical_to_set_expression) ... ok
+test_compact_wire_preserves_protocol_objects (test_optimized.OptimizedAlgebraTests.test_compact_wire_preserves_protocol_objects) ... ok
+test_crt_matches_exact_randomizer_and_reference_decryption (test_optimized.OptimizedAlgebraTests.test_crt_matches_exact_randomizer_and_reference_decryption) ... ok
+test_packed_convolution_at_maximum_coefficients_and_zero (test_optimized.OptimizedAlgebraTests.test_packed_convolution_at_maximum_coefficients_and_zero) ... ok
+test_product_tree_equals_incremental_roots (test_optimized.OptimizedAlgebraTests.test_product_tree_equals_incremental_roots) ... ok
+test_spawned_own_key_encryption_uses_correct_crt_key (test_optimized.OptimizedAlgebraTests.test_spawned_own_key_encryption_uses_correct_crt_key) ... ok
+test_windowed_multiexp_is_exact_ciphertext_product (test_optimized.OptimizedAlgebraTests.test_windowed_multiexp_is_exact_ciphertext_product) ... ok
+test_prepared_receiver_insertion_does_not_change_surviving_state (test_parallel.ParallelTests.test_prepared_receiver_insertion_does_not_change_surviving_state) ... ok
+test_spawn_encryption_decryption_and_masked_evaluation (test_parallel.ParallelTests.test_spawn_encryption_decryption_and_masked_evaluation) ... ok
+test_ot_reuse_and_equalities (test_private.PrivateTests.test_ot_reuse_and_equalities) ... ok
+test_one_use_key_binding_exhaustion_and_no_serialization (test_randomizers.RandomizerTests.test_one_use_key_binding_exhaustion_and_no_serialization) ... ok
+test_refill_reuses_only_unused_inventory_and_counts_fresh_fallback (test_randomizers.RandomizerTests.test_refill_reuses_only_unused_inventory_and_counts_fresh_fallback) ... ok
+test_native_initialization_then_real_updates_and_no_cloud (test_rr22_adapter.RR22Tests.test_native_initialization_then_real_updates_and_no_cloud) ... ok
+PASS /tmp/tmp3lq8hdy5/run: every state verified; all launched roles exit 0
+  state=0 time=0.8229s comm=0.471489MB intersection=16
+  state=1 time=0.2235s comm=0.801108MB intersection=15
+  state=2 time=0.2318s comm=0.837160MB intersection=14
+test_real_backend_rejects_oracle_preset (test_rr22_adapter.RR22Tests.test_real_backend_rejects_oracle_preset) ... ok
+test_unknown_initialization_cannot_be_silently_labeled_real (test_rr22_adapter.RR22Tests.test_unknown_initialization_cannot_be_silently_labeled_real) ... ok
+test_bit_permutation_and_partial_blocks (test_transpose.TransposeTests.test_bit_permutation_and_partial_blocks) ... ok
+test_resident_keys_chunks_inline_and_randomizer_fallback (test_worker_tuning.WorkerTuningTests.test_resident_keys_chunks_inline_and_randomizer_fallback) ... ok
+test_worker_requests_reference_key_ids_not_private_key_objects (test_worker_tuning.WorkerTuningTests.test_worker_requests_reference_key_ids_not_private_key_objects) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 13.357s
+
+OK

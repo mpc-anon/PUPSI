@@ -1,0 +1,47 @@
+{
+  "scope": "Arithmetic/capacity checks only; not a cryptographic security audit.",
+  "checks": {
+    "bucket_count": true,
+    "dummy_domains_large_enough": true,
+    "initial_integer_no_wrap_for_every_key_of_declared_bits": true,
+    "update_integer_no_wrap": true,
+    "cloud_mask_budget": true,
+    "update_mask_budget": true,
+    "combined_mask_budget": true,
+    "encoding_collision_budget": true,
+    "initial_root_error_budget": true,
+    "overflow_union_subset_budget": true
+  },
+  "q_hex": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffed",
+  "Tmax_hex": "0x193ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff81c0000000000000000000000000000000000000000000000000000000000009dd0",
+  "smax_hex": "0xca96b5ffffffffffffffffffffffffffffffffffffffffffffffffffffffffdec3462400000000000000000000000000000000",
+  "Paillier_modulus_minimum_used_for_conservative_checks_hex": "0x8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "explanation": "Using 2^1023 gives conservative arithmetic bounds without exporting keys; modulus bit length is not computational security strength.",
+  "statistical_bounds": {
+    "cloud_masks": {
+      "exact_numerator": "768677331579409239237110063298269042066659504493974292614764291032898733455972606738",
+      "exact_denominator": "523134683576624826907463822669752139522428156652036247455135971077333428084600075764213829943293534286878528196392628781057",
+      "negative_log2_upper_bound": 129.0
+    },
+    "updates_all_rounds": {
+      "exact_numerator": "0",
+      "exact_denominator": "1",
+      "negative_log2_upper_bound": null
+    },
+    "encoding_collision": {
+      "exact_numerator": "8387584",
+      "exact_denominator": "4824670384888174809315457708695329493886249361068356834977399333663047068329",
+      "negative_log2_upper_bound": 228.4152136202631
+    },
+    "initial_root_false_positive": {
+      "exact_numerator": "4096",
+      "exact_denominator": "57896044618658097711785492504343953926634992332820282019728792003956564819949",
+      "negative_log2_upper_bound": 243.0
+    },
+    "bucket_overflow_union_subsets": {
+      "exact_numerator": "1466863107114070518039535234537825202926342293317916921726101132262285687288974983590441528834674111207176869715574251010351529172076730239336140269452571739718032557926982591471195869947316016643727360",
+      "exact_denominator": "96824442246597975938426557033130212219290630110397942057522743714732754027867593810947122739435596982924406996431342850581545570680784095422941465465220763098158336442971011836902953203034886359141773799386933622973873426253907839627564682973867807",
+      "negative_log2_upper_bound": 155.53132941065064
+    }
+  }
+}

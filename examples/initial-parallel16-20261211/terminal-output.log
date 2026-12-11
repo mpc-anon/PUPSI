@@ -1,0 +1,6 @@
+START N=4096 workers=16/party m=327
+PASS results/initial-parallel16-20261211/N4096: every state verified; all launched roles exit 0
+  state=0 time=9.3588s comm=24.054599MB intersection=2048
+START N=65536 workers=16/party m=5242
+PASS results/initial-parallel16-20261211/N65536: every state verified; all launched roles exit 0
+  state=0 time=175.9033s comm=380.447887MB intersection=32768

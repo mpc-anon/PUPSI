@@ -224,20 +224,31 @@ class Owner:
             # Valid-state benchmark, NOT execution of the cloud PSI at d=0.
             # Every peer cache bucket is genuinely encrypted and exchanged.
             phase_start = time.perf_counter()
-            for first in range(0, config['m'], 8):
-                indices = list(range(first, min(first + 8, config['m'])))
-                for j in indices:
-                    self.polys[j] = polynomial(self.buckets[j], role, config)
-                pending = {j: self.workers.encrypt_async(self.sk.pk, self.polys[j], sk=self.sk) for j in indices}
-                entries = [[j, pending[j].result()] for j in indices]
+            batch = 2*config.get('workers',1) if config.get('parallel_initial_buckets',False) else 8
+            for first in range(0, config['m'], batch):
+                indices = list(range(first, min(first + batch, config['m'])))
+                if config.get('parallel_initial_buckets',False):
+                    pending = {j:self.workers.initial_bucket_async(self.buckets[j],role,config) for j in indices}
+                    entries=[]
+                    for j in indices:
+                        value=pending[j].result()[0]
+                        self.polys[j]=value['coefficients']
+                        entries.append([j,value['encrypted']])
+                        for name in ('polynomial_worker_seconds','encryption_worker_seconds'):
+                            self.components[name]=self.components.get(name,0)+value[name]
+                else:
+                    for j in indices:
+                        self.polys[j] = polynomial(self.buckets[j], role, config)
+                    pending = {j: self.workers.encrypt_async(self.sk.pk, self.polys[j], sk=self.sk) for j in indices}
+                    entries = [[j, pending[j].result()] for j in indices]
                 if role == 'S':
                     self.peer.send(entries)
                     self.receive_refresh()
                 else:
                     self.receive_refresh()
                     self.peer.send(entries)
-                if (first // 8) % 32 == 0 or first + 8 >= config['m']:
-                    print(f'CACHE {role}: {min(first+8, config["m"])}/{config["m"]} buckets', flush=True)
+                if (first // batch) % 8 == 0 or first + batch >= config['m']:
+                    print(f'CACHE {role}: {min(first+batch, config["m"])}/{config["m"]} buckets', flush=True)
             if len(self.cache) != config['m']:
                 raise ValueError('incomplete peer coefficient cache')
             self.component('preset_cache_preparation_seconds' if preset else 'rr22_cache_preparation_seconds', phase_start)

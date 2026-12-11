@@ -1,0 +1,32 @@
+[
+  {
+    "exponent": 12,
+    "n": 4096,
+    "delta": 100,
+    "bucket_expansion": 8,
+    "m": 327,
+    "ciphertexts_per_party": 33027,
+    "both_parties_ciphertexts": 66054,
+    "raw_ciphertext_MB_both_parties": 16.909824
+  },
+  {
+    "exponent": 16,
+    "n": 65536,
+    "delta": 100,
+    "bucket_expansion": 8,
+    "m": 5242,
+    "ciphertexts_per_party": 529442,
+    "both_parties_ciphertexts": 1058884,
+    "raw_ciphertext_MB_both_parties": 271.074304
+  },
+  {
+    "exponent": 18,
+    "n": 262144,
+    "delta": 100,
+    "bucket_expansion": 8,
+    "m": 20971,
+    "ciphertexts_per_party": 2118071,
+    "both_parties_ciphertexts": 4236142,
+    "raw_ciphertext_MB_both_parties": 1084.452352
+  }
+]
