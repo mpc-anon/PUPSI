@@ -1,0 +1,10 @@
+{
+  "correct_states": 26,
+  "target_updates": 12,
+  "baseline_restores": 12,
+  "unit_tests": 30,
+  "docker_reanalysis_identical": true,
+  "measured_module_hashes_match": true,
+  "phase_bucket_sets_match": true,
+  "separate_run_from_previous_sizes": true
+}

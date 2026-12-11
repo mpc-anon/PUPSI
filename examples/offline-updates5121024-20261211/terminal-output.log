@@ -1,0 +1,30 @@
+START RR22 N=4096; O0 + full cache, then mixed updates
+PASS results/offline-updates5121024-20261211/N4096: every state verified; all launched roles exit 0
+  state=0 time=6.6928s comm=378.513360MB intersection=2048
+  state=1 time=34.5418s comm=118.568183MB intersection=2045
+  state=2 time=35.7099s comm=118.568126MB intersection=2048
+  state=3 time=80.5130s comm=235.241710MB intersection=2035
+  state=4 time=80.2721s comm=235.241762MB intersection=2048
+  state=5 time=38.6984s comm=118.568305MB intersection=2045
+  state=6 time=36.4060s comm=118.568234MB intersection=2048
+  state=7 time=81.5817s comm=235.241946MB intersection=2035
+  state=8 time=80.5050s comm=235.241706MB intersection=2048
+  state=9 time=36.3537s comm=118.568179MB intersection=2045
+  state=10 time=36.6629s comm=118.568296MB intersection=2048
+  state=11 time=80.7679s comm=235.241886MB intersection=2035
+  state=12 time=83.1705s comm=235.241686MB intersection=2048
+START RR22 N=65536; O0 + full cache, then mixed updates
+PASS results/offline-updates5121024-20261211/N65536: every state verified; all launched roles exit 0
+  state=0 time=6.7209s comm=380.415940MB intersection=2048
+  state=1 time=38.7584s comm=118.568652MB intersection=2045
+  state=2 time=36.4091s comm=118.568345MB intersection=2048
+  state=3 time=84.3364s comm=235.241874MB intersection=2035
+  state=4 time=81.9272s comm=235.242530MB intersection=2048
+  state=5 time=35.5660s comm=118.568491MB intersection=2045
+  state=6 time=37.0714s comm=118.568462MB intersection=2048
+  state=7 time=86.3916s comm=235.242282MB intersection=2035
+  state=8 time=87.7479s comm=235.242310MB intersection=2048
+  state=9 time=38.3509s comm=118.568436MB intersection=2045
+  state=10 time=39.7246s comm=118.568464MB intersection=2048
+  state=11 time=85.9115s comm=235.242498MB intersection=2035
+  state=12 time=84.6822s comm=235.242222MB intersection=2048

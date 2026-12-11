@@ -1,0 +1,168 @@
+{
+  "scope": "Real RR22 O0, all encrypted buckets exchanged, no cloud in main runs.",
+  "sizes": [
+    4096,
+    65536
+  ],
+  "cases": [
+    [
+      "mixed",
+      512
+    ],
+    [
+      "mixed",
+      1024
+    ]
+  ],
+  "repetitions": 3,
+  "round_labels": [
+    {
+      "rep": 0,
+      "kind": "mixed",
+      "u": 512,
+      "minus_per_party": 256,
+      "plus_per_party": 256,
+      "purpose": "measured"
+    },
+    {
+      "rep": 0,
+      "kind": "mixed",
+      "u": 512,
+      "minus_per_party": 256,
+      "plus_per_party": 256,
+      "purpose": "restore-baseline"
+    },
+    {
+      "rep": 0,
+      "kind": "mixed",
+      "u": 1024,
+      "minus_per_party": 512,
+      "plus_per_party": 512,
+      "purpose": "measured"
+    },
+    {
+      "rep": 0,
+      "kind": "mixed",
+      "u": 1024,
+      "minus_per_party": 512,
+      "plus_per_party": 512,
+      "purpose": "restore-baseline"
+    },
+    {
+      "rep": 1,
+      "kind": "mixed",
+      "u": 512,
+      "minus_per_party": 256,
+      "plus_per_party": 256,
+      "purpose": "measured"
+    },
+    {
+      "rep": 1,
+      "kind": "mixed",
+      "u": 512,
+      "minus_per_party": 256,
+      "plus_per_party": 256,
+      "purpose": "restore-baseline"
+    },
+    {
+      "rep": 1,
+      "kind": "mixed",
+      "u": 1024,
+      "minus_per_party": 512,
+      "plus_per_party": 512,
+      "purpose": "measured"
+    },
+    {
+      "rep": 1,
+      "kind": "mixed",
+      "u": 1024,
+      "minus_per_party": 512,
+      "plus_per_party": 512,
+      "purpose": "restore-baseline"
+    },
+    {
+      "rep": 2,
+      "kind": "mixed",
+      "u": 512,
+      "minus_per_party": 256,
+      "plus_per_party": 256,
+      "purpose": "measured"
+    },
+    {
+      "rep": 2,
+      "kind": "mixed",
+      "u": 512,
+      "minus_per_party": 256,
+      "plus_per_party": 256,
+      "purpose": "restore-baseline"
+    },
+    {
+      "rep": 2,
+      "kind": "mixed",
+      "u": 1024,
+      "minus_per_party": 512,
+      "plus_per_party": 512,
+      "purpose": "measured"
+    },
+    {
+      "rep": 2,
+      "kind": "mixed",
+      "u": 1024,
+      "minus_per_party": 512,
+      "plus_per_party": 512,
+      "purpose": "restore-baseline"
+    }
+  ],
+  "config": {
+    "security_bits": 128,
+    "paillier_bits": 1024,
+    "experimental_legacy_paillier": true,
+    "preset_initial_state": false,
+    "initial_psi": "rr22",
+    "rr22_binary": "/opt/rr22-visa-build/pupsi_rr22",
+    "rr22_ssp": 40,
+    "rr22_threads": 4,
+    "nmax": 65536,
+    "delta": 100,
+    "m": 5242,
+    "bucket_expansion": 8,
+    "days": 12,
+    "workers": 16,
+    "cloud_workers": 4,
+    "encrypt_chunk": 16,
+    "evaluate_chunk": 16,
+    "inline_decrypt_limit": 1,
+    "resident_keys": true,
+    "precompute_updates": true,
+    "pipeline_updates": true,
+    "randomizer_cache_buckets": 0,
+    "hash_seed": "91310ef0a561f46cd594ae476da57c1e1f13b08bc9bbc314c325eed73c6f5de4",
+    "network": "LAN",
+    "backend": "real-RR22-full-cache-controlled-mixed",
+    "initial_cache_offline": true,
+    "parallel_initial_buckets": true
+  },
+  "input_sha256": {
+    "committed-N4096-S.json": "c7727035805de5efd60d170465361375d60f27bb562f2f5ddd474f4fcc373ee2",
+    "committed-N4096-R.json": "c7d28f875e1d980c00aed88160ed764aabc1a7780eb441e9c6525f671c3fdc00",
+    "committed-N65536-S.json": "602eaa729396f7cbd27e5a718877682ff70b51dd9a8522284cbc503800945dce",
+    "committed-N65536-R.json": "3c40b7f865f7bd19571d85567658869bba421820af4b068e9468424af3d112ae"
+  },
+  "restoration": "Each measured one-round replacement is followed by inverse update restoring exact baseline sets and O0; restore cost retained separately.",
+  "mixed_budget": "PER PARTY total u = deletions + insertions, equal halves.",
+  "native_binary_sha256": "e2d1f264281c18d60cf792ed18a2c5054a3bfee6c34e0f71cd19ef55e98f6142",
+  "rr22_profile": "Author Visa-Research source + mechanical libOTe API compatibility patch; standard semi-honest Baxos PSI; library default LPN encoder; statistical parameter 40. Not a 128-bit statistical claim.",
+  "source_sha256": {
+    "__init__.py": "e057a2b057900e7535b469eba041f4d1a7668a21852e47ac3d03418540589816",
+    "channel.py": "36b4465c17a3ccc56a88d6c31a4268c610f68171ecf43297dcd5ca7bf3205e27",
+    "crypto.py": "30ebfa67c21d4776d998919ecef5c6f17c5cbda019d6a6da64b11db679672be9",
+    "experiment.py": "3ff0d708428c9daaf9bb326d18bda012464620a25197ee8edb1db6f7ab690d11",
+    "network.py": "30b8afcb827f5c38dc0f09c39f73ff40183bea1b2b215eaa41020fbb52581668",
+    "paperbench.py": "0b875c5fbc5c981054442ff68efa4196eedd10ff4cf42d4afc531a9ffadb15f0",
+    "parallel.py": "99662971fb1703896e367c0752925ae1e3cfbbf057f148d2a0c2beeb30a2b3be",
+    "private.py": "8fbe2506abe861d68c185a84896a37da630fcd41d299d00ad8f5f7fcf138b4ea",
+    "randomizers.py": "991a1f495ed89ae7fec375a11b2d01cb5a739142076ff267e2ee593ee5a873f9",
+    "role.py": "8d5b4dc593bcd82923a46e06241ffdcca104d34508a0e2c8020e7d9c87b5c4b8",
+    "rr22.py": "1401ad16402f4ade91e1b8ecc6f7061410a69f6bc3c3d1ca77d170b6eab9b3fc"
+  }
+}

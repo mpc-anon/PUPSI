@@ -1,0 +1,31 @@
+{
+  "fixed_parameters": {
+    "security_bits": 128,
+    "paillier_bits": 1024,
+    "experimental_legacy_paillier": true,
+    "preset_initial_state": false,
+    "initial_psi": "rr22",
+    "rr22_binary": "/opt/rr22-visa-build/pupsi_rr22",
+    "rr22_ssp": 40,
+    "rr22_threads": 4,
+    "nmax": 65536,
+    "delta": 100,
+    "m": 5242,
+    "bucket_expansion": 8,
+    "days": 12,
+    "workers": 16,
+    "cloud_workers": 4,
+    "encrypt_chunk": 16,
+    "evaluate_chunk": 16,
+    "inline_decrypt_limit": 1,
+    "resident_keys": true,
+    "precompute_updates": true,
+    "pipeline_updates": true,
+    "randomizer_cache_buckets": 0,
+    "hash_seed": "91310ef0a561f46cd594ae476da57c1e1f13b08bc9bbc314c325eed73c6f5de4",
+    "network": "LAN",
+    "backend": "real-RR22-full-cache-controlled-mixed",
+    "initial_cache_offline": true,
+    "parallel_initial_buckets": true
+  }
+}
