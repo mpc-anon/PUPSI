@@ -25,7 +25,8 @@ PUBLIC_CONFIG_FIELDS = ('security_bits', 'paillier_bits', 'nmax', 'delta', 'm',
                         'pipeline_updates', 'randomizer_cache_buckets', 'randomizer_cache_masks',
                         'encrypt_chunk', 'evaluate_chunk', 'inline_decrypt_limit', 'resident_keys',
                         'experimental_legacy_paillier', 'preset_initial_state', 'computational_security_profile',
-                        'bucket_expansion', 'cloud_workers')
+                        'bucket_expansion', 'cloud_workers', 'initial_psi',
+                        'rr22_binary', 'rr22_port', 'rr22_ssp', 'rr22_threads')
 
 
 def public_role_config(config):
@@ -108,7 +109,12 @@ def execute(directory, s, r, config, timeout=600):
         if config['paillier_bits'] < 3072 else 'reference-3072-or-larger-modulus')
     if config.get('preset_initial_state', False):
         r = {**r, 'preset_initial_intersection': expected[0]}
-    roles = ('S', 'R') if config.get('preset_initial_state', False) else ('CS', 'S', 'R')
+    initial_psi = config.get('initial_psi', 'cloud')
+    if initial_psi not in ('cloud', 'rr22'):
+        raise ValueError('unknown initial PSI backend')
+    if initial_psi == 'rr22' and config.get('preset_initial_state', False):
+        raise ValueError('real RR22 initialization cannot use a preset intersection')
+    roles = ('S', 'R') if config.get('preset_initial_state', False) or initial_psi == 'rr22' else ('CS', 'S', 'R')
     directory.mkdir(parents=True, exist_ok=False)
     (directory / 'S-input.json').write_text(json.dumps(s, indent=2))
     (directory / 'R-input.json').write_text(json.dumps(r, indent=2))
@@ -118,6 +124,10 @@ def execute(directory, s, r, config, timeout=600):
     config['peer_port'], config['cloud_port'] = free_port(), free_port()
     while config['cloud_port'] == config['peer_port']:
         config['cloud_port'] = free_port()
+    if initial_psi == 'rr22':
+        config['rr22_port'] = free_port()
+        while config['rr22_port'] in (config['peer_port'], config['cloud_port']):
+            config['rr22_port'] = free_port()
     (directory / 'config.json').write_text(json.dumps(public_role_config(config), indent=2))
     (directory / 'experiment-metadata.json').write_text(json.dumps(config, indent=2))
     # Opaque invocation paths also keep case labels (N/u/workload) out of

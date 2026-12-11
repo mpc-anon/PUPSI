@@ -1,0 +1,33 @@
+ARG FASTUPSI_IMAGE=ghcr.io/qqqqyyy/fastupsi@sha256:47610af00af65d354f8523305ab8bb61649d53bece2fcc7b989ce9c2f94da586
+ARG PYTHON_IMAGE=registry-1.docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+
+FROM ${PYTHON_IMAGE} AS python_dependencies
+COPY requirements.txt /requirements.txt
+RUN pip install --no-cache-dir --target /opt/pupsi-python -r /requirements.txt
+
+FROM ${FASTUPSI_IMAGE} AS native
+COPY native/vendor /vendor
+COPY native/rr22 /bridge
+RUN python3 /bridge/prepare.py
+RUN cmake -S /home/fastupsi/libOTe -B /home/fastupsi/libOTe/out/build/linux -DENABLE_CIRCUITS=ON
+RUN cmake --build /home/fastupsi/libOTe/out/build/linux --target libOTe -j 4
+RUN cmake -S /opt/rr22-visa -B /opt/rr22-visa-build \
+    -DCMAKE_BUILD_TYPE=Release -DFETCH_AUTO=OFF \
+    -DlibOTe_DIR=/home/fastupsi/libOTe/out/build/linux \
+    -Dcoproto_DIR=/home/fastupsi/libOTe/out/build/linux/coproto/coproto \
+    -Dmacoro_DIR=/home/fastupsi/libOTe/out/build/linux/macoro/macoro \
+    '-DCMAKE_PREFIX_PATH=/home/fastupsi/libOTe/out/build/linux;/home/fastupsi/libOTe/out/install/linux' \
+    -DSPARSEHASH_INCLUDE_DIRS=/opt/sparsehash \
+    -DVOLE_PSI_ENABLE_BOOST=ON -DVOLE_PSI_ENABLE_GMW=OFF \
+    -DVOLE_PSI_ENABLE_CPSI=OFF -DVOLE_PSI_ENABLE_OPPRF=OFF \
+    -DVOLE_PSI_ENABLE_BITPOLYMUL=OFF
+RUN cmake --build /opt/rr22-visa-build --target pupsi_rr22 -j 4
+
+FROM native
+COPY --from=python_dependencies /opt/pupsi-python /opt/pupsi-python
+ENV PYTHONPATH=/app:/opt/pupsi-python PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY pupsi ./pupsi
+COPY tests ./tests
+COPY scripts ./scripts
+ENTRYPOINT ["python3"]

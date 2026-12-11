@@ -185,7 +185,10 @@ class Owner:
         else:
             self.peer = connect(config['peer_port'])
         preset = config.get('preset_initial_state', False)
-        cloud = None if preset else connect(config['cloud_port'])
+        rr22 = config.get('initial_psi', 'cloud') == 'rr22'
+        if preset and rr22:
+            raise ValueError('RR22 and preset state are mutually exclusive')
+        cloud = None if preset or rr22 else connect(config['cloud_port'])
         if cloud is not None:
             cloud.send({'role': role})
         self.peer.barrier(role)
@@ -212,7 +215,12 @@ class Owner:
         phase_start = time.perf_counter()
         self.ot = OT(self.peer, role, self.session)
         self.component('base_ot_setup_wall_seconds', phase_start)
-        if preset:
+        if rr22:
+            from .rr22 import initial_intersection
+            phase_start = time.perf_counter()
+            output, self.rr22_stats = initial_intersection(self.elements, role, config)
+            self.component('rr22_total_wall_seconds', phase_start)
+        if preset or rr22:
             # Valid-state benchmark, NOT execution of the cloud PSI at d=0.
             # Every peer cache bucket is genuinely encrypted and exchanged.
             phase_start = time.perf_counter()
@@ -232,8 +240,9 @@ class Owner:
                     print(f'CACHE {role}: {min(first+8, config["m"])}/{config["m"]} buckets', flush=True)
             if len(self.cache) != config['m']:
                 raise ValueError('incomplete peer coefficient cache')
-            self.component('preset_cache_preparation_seconds', phase_start)
-            output = set(self.inputs['preset_initial_intersection']) if role == 'R' else None
+            self.component('preset_cache_preparation_seconds' if preset else 'rr22_cache_preparation_seconds', phase_start)
+            if preset:
+                output = set(self.inputs['preset_initial_intersection']) if role == 'R' else None
             if role == 'R' and not output <= self.elements:
                 raise ValueError('invalid preset receiver intersection')
         else:
@@ -269,7 +278,8 @@ class Owner:
             elif response != 'done':
                 raise ValueError('cloud status mismatch')
         self.peer.barrier(role)
-        records = [self.record(0, time.perf_counter() - start, self.peer.sent + (cloud.sent if cloud is not None else 0) - sent0, output)]
+        records = [self.record(0, time.perf_counter() - start, self.peer.sent + (cloud.sent if cloud is not None else 0) - sent0
+                               + (self.rr22_stats['sent_bytes'] if rr22 else 0), output)]
         if cloud is not None:
             cloud.sock.close()
         for day, change in enumerate(self.inputs['updates'], 1):
@@ -368,6 +378,8 @@ class Owner:
         if self.role == 'R':
             record['intersection'] = sorted(output)
         record['output_materialization_seconds_outside_update'] = time.perf_counter() - recording_start
+        if day == 0 and hasattr(self, 'rr22_stats'):
+            record['rr22'] = dict(self.rr22_stats)
         return record
 
 

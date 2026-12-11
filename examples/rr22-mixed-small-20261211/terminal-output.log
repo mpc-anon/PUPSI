@@ -1,0 +1,48 @@
+START RR22 N=128; O0 + full cache, then mixed updates
+PASS results/rr22-mixed-small-20261211/N128: every state verified; all launched roles exit 0
+  state=0 time=1.9568s comm=3.287283MB intersection=64
+  state=1 time=0.8770s comm=3.721910MB intersection=64
+  state=2 time=0.8756s comm=3.721959MB intersection=64
+  state=3 time=2.7213s comm=13.139916MB intersection=64
+  state=4 time=2.7577s comm=13.139927MB intersection=64
+  state=5 time=10.0878s comm=45.908109MB intersection=64
+  state=6 time=10.0675s comm=45.908128MB intersection=64
+  state=7 time=0.9313s comm=3.721928MB intersection=64
+  state=8 time=0.9359s comm=3.721906MB intersection=64
+  state=9 time=3.0244s comm=13.139928MB intersection=64
+  state=10 time=3.1488s comm=13.139902MB intersection=64
+  state=11 time=10.7851s comm=45.908142MB intersection=64
+  state=12 time=10.6518s comm=45.908102MB intersection=64
+  state=13 time=0.9564s comm=3.721926MB intersection=64
+  state=14 time=1.0040s comm=3.721844MB intersection=64
+  state=15 time=3.4180s comm=13.139912MB intersection=64
+  state=16 time=3.3336s comm=13.139892MB intersection=64
+  state=17 time=10.8197s comm=45.908056MB intersection=64
+  state=18 time=10.8524s comm=45.908238MB intersection=64
+START RR22 N=264; O0 + full cache, then mixed updates
+PASS results/rr22-mixed-small-20261211/N264: every state verified; all launched roles exit 0
+  state=0 time=2.3646s comm=3.296987MB intersection=64
+  state=1 time=1.1082s comm=3.721994MB intersection=64
+  state=2 time=1.0439s comm=3.721973MB intersection=64
+  state=3 time=3.2889s comm=13.140096MB intersection=64
+  state=4 time=3.2203s comm=13.140163MB intersection=64
+  state=5 time=10.7603s comm=45.908268MB intersection=64
+  state=6 time=10.5264s comm=45.908321MB intersection=64
+  state=7 time=0.9543s comm=3.722011MB intersection=64
+  state=8 time=1.0545s comm=3.721986MB intersection=64
+  state=9 time=3.2915s comm=13.140075MB intersection=64
+  state=10 time=3.2083s comm=13.140069MB intersection=64
+  state=11 time=10.8306s comm=45.908292MB intersection=64
+  state=12 time=10.9674s comm=45.908306MB intersection=64
+  state=13 time=0.9312s comm=3.722017MB intersection=64
+  state=14 time=1.1010s comm=3.721992MB intersection=64
+  state=15 time=3.3092s comm=13.140079MB intersection=64
+  state=16 time=3.2276s comm=13.140058MB intersection=64
+  state=17 time=10.8179s comm=45.908317MB intersection=64
+  state=18 time=10.4372s comm=45.908325MB intersection=64
+START cloud baseline N=128
+PASS results/rr22-mixed-small-20261211/cloud-N128: every state verified; all launched roles exit 0
+  state=0 time=43.5367s comm=8.879171MB intersection=64
+START cloud baseline N=264
+PASS results/rr22-mixed-small-20261211/cloud-N264: every state verified; all launched roles exit 0
+  state=0 time=44.0388s comm=8.878879MB intersection=64

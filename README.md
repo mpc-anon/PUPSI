@@ -20,6 +20,30 @@ functional checks remain distinct from an independent security audit.
 
 ## Fixed-delta scale test and explicit legacy modulus profile
 
+### Native RR22 initialization and mixed updates
+
+`Dockerfile.rr22` builds the author's standard semi-honest RR22/Baxos PSI
+using pinned vendored source archives and the recorded libOTe compatibility
+patch. See `native/rr22/README.md` for exact sources, parameters and commands.
+The native receiver computes O0 from its own input; no oracle intersection
+is supplied. Both owners then build and exchange every encrypted bucket
+and execute the existing PUPSI updates. The RR22 backend launches no cloud.
+
+Run `scripts/compare_rr22_mixed.py` for small N=128/264, delta=100, m=41.
+Each party's total mixed budget 16/64/256 means delete/add 8/32/128 each.
+The two sizes have identical deletion, insertion and union bucket ID sets,
+and identical intersection histories. Three within-session repetitions
+restore the original sets through actual inverse updates after each target
+round. Restoration costs are retained separately. Full cloud d=0 baselines
+are measured in the same runtime/network for initialization comparison.
+
+RR22 uses statistical parameter 40; PUPSI's internal masking budget remains
+128, with an explicit legacy Paillier-1024 performance profile. The combined
+system is not a 128-bit statistical/computational security claim. This is
+an executable modular prototype, not a composition security proof. Core
+native PSI, wrapper overhead, complete cache readiness and update timing
+are reported separately. RR22 and cache preparation currently run sequentially.
+
 ### Cloud-first small batch screening
 
 For a tighter control of initial-size effects, use
