@@ -1,5 +1,7 @@
 # What each block does
 
+For a map before reading source, open the [visual guide](VISUAL_GUIDE.md).
+
 Start with `scripts/single_partition_demo.py`, which is the readable caller,
 then follow `pupsi/experiment.py` into the independent protocol roles in
 `pupsi/role.py`. Protocol calculations and the test oracle are separate.

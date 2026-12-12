@@ -5,10 +5,35 @@ insert/delete elements. Only the designated receiver R obtains the intersection.
 The current implementation uses native RR22 for the initial O0, exchanges
 complete encrypted bucket caches, then updates only affected representations.
 
+## Visual overview
+
+```mermaid
+mindmap
+  root((PUPSI))
+    Understand
+      Input and output example
+      Code and data guides
+    Reproduce
+      Docker and WSL setup
+      One real partition
+    Protocol
+      Precomputation
+      Initial PSI and cache
+      Later update rounds
+    Evidence
+      Exact correctness checks
+      LAN and WAN measurements
+      Measured versus projected
+```
+
+Follow the [visual reading and reproduction guide](docs/VISUAL_GUIDE.md) for
+linked steps, protocol dependencies and the measured/projected distinction.
+
 ## Start here
 
 | I want to... | Read |
 |---|---|
+| See the relationships as diagrams | [Visual guide](docs/VISUAL_GUIDE.md) |
 | Install/configure and run my first example | [Setup walkthrough](docs/SETUP.md) |
 | See actual inputs, operations, outputs and screenshots | [Readable single-partition example](examples/single-partition-demo/README.md) |
 | Understand what every code block does | [Code walkthrough](docs/CODE_GUIDE.md) |
