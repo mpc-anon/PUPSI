@@ -113,6 +113,12 @@ shared-link contention and global load balance are not measured. Copying
 cache bytes does not validate sixteen different datasets. Functional tests
 and these diagrams do not establish privacy/composition proofs.
 
+The [cross-size measurement table](../examples/local18-network-20261212/cross-size-comparison.md)
+collects real local N=2^14, 2^16 and 2^18 costs. In this diagram's ideal
+sixteen-partition model, they correspond to assumed global N=2^18, 2^20
+and 2^22 respectively. Follow the report links to the original measured
+records and build provenance.
+
 These diagrams use GitHub's [Mermaid support](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)
 and [Mermaid mind-map syntax](https://mermaid.js.org/syntax/mindmap.html).
 The tables preserve normal navigation links when a viewer does not render

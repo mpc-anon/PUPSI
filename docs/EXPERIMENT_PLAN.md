@@ -53,7 +53,11 @@ must be stated separately.
 |---|---:|---:|
 | 2^18 | 2^14 | 1 |
 | 2^20 | 2^16 | 1 |
-| 2^22 | 2^18, not yet measured | 1 |
+| 2^22 | 2^18 | 1 |
+
+The [additional local 2^18 LAN/WAN report](../examples/local18-network-20261212/report.md)
+completes the third row. The corresponding 2^22 values are still ideal
+sixteen-partition projections, not a measured global execution.
 
 For prescribed balanced global workloads, measure local one-element
 insertion/deletion and mixed changes of two/four elements. Global u=16

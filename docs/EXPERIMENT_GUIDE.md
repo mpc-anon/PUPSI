@@ -70,7 +70,32 @@ separate measured and idealized projection arrays. Repetitions are within a
 session; cryptographic state is never rolled back. Cross-restart cache-state
 persistence is not implemented.
 
-## 4. Understand what was measured
+## 4. Additional local 2^18 sample
+
+The [additional large-partition report](../examples/local18-network-20261212/report.md)
+measures local N=262,144 per party. This supplies the local reference for an
+**ideal** global N=2^22, rather than executing a global 2^22 dataset.
+The following complete block keeps this separate from earlier suites: each
+profile in a merged report must use the same size list. Initial encryption
+is substantially slower and complete-cache exchange transfers about four
+times as much data as local N=65,536. Do not substitute a projection for
+this actual local run.
+
+```powershell
+$PupsiLargeStamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+foreach ($PupsiProfile in @('LAN','WAN200')) {
+    $PupsiSuite = 'local18-' + $PupsiProfile + '-' + $PupsiLargeStamp
+    docker run --rm --cap-add NET_ADMIN --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/single_partition_model.py --network $PupsiProfile --initial-cache-batch 256 --sizes 262144 --output "/results/$PupsiSuite"
+    if ($LASTEXITCODE -ne 0) { throw "Protocol failed: $PupsiSuite" }
+    docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/analyze_single_partition.py --suite "/results/$PupsiSuite" --output "/results/$PupsiSuite/analysis"
+    if ($LASTEXITCODE -ne 0) { throw "Analysis failed: $PupsiSuite" }
+}
+docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/analyze_network_profiles.py --suites "/results/local18-LAN-$PupsiLargeStamp" "/results/local18-WAN200-$PupsiLargeStamp" --output "/results/local18-report-$PupsiLargeStamp"
+if ($LASTEXITCODE -ne 0) { throw 'Merged analysis failed' }
+Get-Content "results/local18-report-$PupsiLargeStamp/report.md"
+```
+
+## 5. Understand what was measured
 
 Precomputation ends at the post-preparation synchronization. Online d=0
 contains RR22 and full-cache exchange. d>=1 includes its current-batch
@@ -79,13 +104,13 @@ communication, synchronization and incremental O maintenance. These stages
 stay separate; `precompute_updates=true` does not make current-batch work free.
 
 Only one partition is actually executed in each local run. The assumed
-global N=2^18/2^20 maps to local N=2^14/2^16. Global update totals 4–64 are
+global N=2^18/2^20/2^22 maps to local N=2^14/2^16/2^18. Global update totals 4–64 are
 constructed from prescribed allocations of local cases; they are not new
 large rounds. The elapsed reference is the maximum local mean; traffic is
 summed. Shared-link transfer time and random-update imbalance are not modeled.
 No global 2^22 measurement or real sixteen-instance execution is claimed.
 
-## 5. Separate cached-update versus full-RR22 comparison
+## 6. Separate cached-update versus full-RR22 comparison
 
 This is an optional **different configuration**, retained for comparison:
 fixed m=5,242 at N=4,096/65,536, sixteen arithmetic workers per owner, native

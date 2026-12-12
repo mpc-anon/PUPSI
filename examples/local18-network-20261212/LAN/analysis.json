@@ -1,0 +1,202 @@
+{
+  "measured_partitions": 1,
+  "arithmetic_workers_per_party": 1,
+  "network": {
+    "profile": "LAN",
+    "target_rtt_ms": 0.2,
+    "target_mbps": 1000,
+    "observed_rtt_ms_median": 0.2605104964459315,
+    "observed_rtt_ms_samples": [
+      0.26957900263369083,
+      0.2740679992712103,
+      0.29150000045774505,
+      0.2899230021284893,
+      0.26030199660453945,
+      0.2516690001357347,
+      0.25439399905735627,
+      0.2548019983805716,
+      0.25544900563545525,
+      0.2541290014050901,
+      0.26071899628732353,
+      0.26232399977743626
+    ],
+    "payload_probe_bytes": 1048576,
+    "payload_probe_seconds": 0.011306100997899193,
+    "effective_payload_mbps_including_startup_and_ack": 741.9541008486216,
+    "tc_qdisc": [
+      {
+        "kind": "netem",
+        "handle": "802d:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 100000,
+          "delay": {
+            "delay": 9.9e-05,
+            "jitter": 0,
+            "correlation": 0
+          },
+          "rate": {
+            "rate": 125000000,
+            "packetoverhead": 0,
+            "cellsize": 0,
+            "celloverhead": 0
+          },
+          "ecn": false,
+          "gap": 0
+        }
+      }
+    ],
+    "note": "Probe excluded from protocol timing. Effective throughput includes TCP startup and final RTT."
+  },
+  "measured": [
+    {
+      "partition_N_per_party": 262144,
+      "m_per_partition": 20971,
+      "local_measurements": {
+        "idle": {
+          "seconds": 0.0014237480014950659,
+          "MB": 9.4e-05,
+          "samples_seconds": [
+            0.0014707540030940436,
+            0.0016112570010591298,
+            0.001189233000332024
+          ]
+        },
+        "add1": {
+          "seconds": 0.12200275033683283,
+          "MB": 0.2984016666666667,
+          "samples_seconds": [
+            0.12090623100084485,
+            0.11847962400497636,
+            0.12662239600467728
+          ]
+        },
+        "delete1": {
+          "seconds": 0.08743311266880482,
+          "MB": 0.18559133333333333,
+          "samples_seconds": [
+            0.08973123299801955,
+            0.08974366300390102,
+            0.0828244420044939
+          ]
+        },
+        "mixed2": {
+          "seconds": 0.20073238466769303,
+          "MB": 0.483931,
+          "samples_seconds": [
+            0.20592337499692803,
+            0.2037485880064196,
+            0.19252519099973142
+          ]
+        },
+        "mixed4": {
+          "seconds": 0.3739887889993649,
+          "MB": 0.9453593333333333,
+          "samples_seconds": [
+            0.39533182099694386,
+            0.3587837450031657,
+            0.36785080099798506
+          ]
+        }
+      },
+      "network_profile": "LAN",
+      "precomputation_seconds": 1387.4575178290033,
+      "precomputation_MB": 0.022873,
+      "d0_seconds": 27.8082177460019,
+      "d0_MB": 1521.180074,
+      "RR22_core_seconds": 0.252406845
+    }
+  ],
+  "initial_projected": [
+    {
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 4194304,
+      "ideal_precomputation_reference_seconds": 1387.4575178290033,
+      "estimated_global_precomputation_MB": 0.365968,
+      "ideal_online_d0_reference_seconds": 27.8082177460019,
+      "estimated_global_d0_MB": 24338.881184,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 97.355524736
+    }
+  ],
+  "projected": [
+    {
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 4194304,
+      "global_total_changes_per_party": 4,
+      "partition_allocation": {
+        "add1": 2,
+        "delete1": 2,
+        "idle": 12
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.12200275033683283,
+      "estimated_global_MB": 0.969114,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.003876456,
+      "aggregate_bucket_count": 335536
+    },
+    {
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 4194304,
+      "global_total_changes_per_party": 8,
+      "partition_allocation": {
+        "add1": 4,
+        "delete1": 4,
+        "idle": 8
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.12200275033683283,
+      "estimated_global_MB": 1.9367240000000001,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.0077468960000000005,
+      "aggregate_bucket_count": 335536
+    },
+    {
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 4194304,
+      "global_total_changes_per_party": 16,
+      "partition_allocation": {
+        "add1": 8,
+        "delete1": 8
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.12200275033683283,
+      "estimated_global_MB": 3.871944,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.015487776,
+      "aggregate_bucket_count": 335536
+    },
+    {
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 4194304,
+      "global_total_changes_per_party": 32,
+      "partition_allocation": {
+        "mixed2": 16
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.20073238466769303,
+      "estimated_global_MB": 7.742896,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.030971584,
+      "aggregate_bucket_count": 335536
+    },
+    {
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 4194304,
+      "global_total_changes_per_party": 64,
+      "partition_allocation": {
+        "mixed4": 16
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.3739887889993649,
+      "estimated_global_MB": 15.125749333333333,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.060502997333333336,
+      "aggregate_bucket_count": 335536
+    }
+  ],
+  "source_sha256": {
+    "parallel.py": "f0f77ca1ef863fdc0ddb9fdb6d8a052ba395609b6c5a26da308395e431ac4e7d",
+    "__init__.py": "e057a2b057900e7535b469eba041f4d1a7668a21852e47ac3d03418540589816",
+    "channel.py": "36b4465c17a3ccc56a88d6c31a4268c610f68171ecf43297dcd5ca7bf3205e27",
+    "role.py": "8497369f885c1c85d25f1f6e876e3255b16d2c7e6dcc09c05df039e0ebc54688",
+    "crypto.py": "6df2a61c04c5af24e1a95acd3aa32009ba3e70cd1b8d9802e428cf1dda3d44ef",
+    "paperbench.py": "0b875c5fbc5c981054442ff68efa4196eedd10ff4cf42d4afc531a9ffadb15f0",
+    "randomizers.py": "991a1f495ed89ae7fec375a11b2d01cb5a739142076ff267e2ee593ee5a873f9",
+    "rr22.py": "1401ad16402f4ade91e1b8ecc6f7061410a69f6bc3c3d1ca77d170b6eab9b3fc",
+    "private.py": "8fbe2506abe861d68c185a84896a37da630fcd41d299d00ad8f5f7fcf138b4ea",
+    "experiment.py": "5e2b7e3630aa2081399adf005568d0d82b49faff204cbca1da95a722495b0626",
+    "network.py": "30b8afcb827f5c38dc0f09c39f73ff40183bea1b2b215eaa41020fbb52581668"
+  }
+}

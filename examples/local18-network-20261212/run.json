@@ -1,0 +1,12 @@
+{
+  "image": "pupsi:docs-checked",
+  "source_commit": "137d73a173004e83fcfd7277827ff63a0f5816fd",
+  "stamp": "20261212-190906",
+  "profiles": [
+    "LAN",
+    "WAN200"
+  ],
+  "sizes": [
+    262144
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "scope": "Only ONE partition is measured. Any sixteen-partition numbers are idealized projections, not global experimental results.",
+  "sizes": [
+    262144
+  ],
+  "config": {
+    "security_bits": 128,
+    "paillier_bits": 1024,
+    "experimental_legacy_paillier": true,
+    "initial_psi": "rr22",
+    "rr22_binary": "/opt/rr22-visa-build/pupsi_rr22",
+    "rr22_ssp": 44,
+    "rr22_threads": 1,
+    "preset_initial_state": false,
+    "initial_cache_offline": true,
+    "parallel_initial_buckets": true,
+    "initial_cache_batch": 256,
+    "days": 30,
+    "delta": 100,
+    "bucket_expansion": 8,
+    "workers": 1,
+    "resident_keys": true,
+    "encrypt_chunk": 16,
+    "evaluate_chunk": 16,
+    "inline_decrypt_limit": 1,
+    "precompute_updates": true,
+    "pipeline_updates": true,
+    "randomizer_cache_buckets": 0,
+    "hash_seed": "1830538a7de41b6f89584a7f3c1b770cfc4c8eb72878d36b4cc4d4cc4ed021dd",
+    "network": "LAN",
+    "backend": "single-partition-single-arithmetic-process"
+  },
+  "labels": [
+    {
+      "case": "idle",
+      "delete": 0,
+      "insert": 0,
+      "rep": 0,
+      "measured": true
+    },
+    {
+      "case": "idle",
+      "delete": 0,
+      "insert": 0,
+      "rep": 0,
+      "measured": false
+    },
+    {
+      "case": "add1",
+      "delete": 0,
+      "insert": 1,
+      "rep": 0,
+      "measured": true
+    },
+    {
+      "case": "add1",
+      "delete": 1,
+      "insert": 0,
+      "rep": 0,
+      "measured": false
+    },
+    {
+      "case": "delete1",
+      "delete": 1,
+      "insert": 0,
+      "rep": 0,
+      "measured": true
+    },
+    {
+      "case": "delete1",
+      "delete": 0,
+      "insert": 1,
+      "rep": 0,
+      "measured": false
+    },
+    {
+      "case": "mixed2",
+      "delete": 1,
+      "insert": 1,
+      "rep": 0,
+      "measured": true
+    },
+    {
+      "case": "mixed2",
+      "delete": 1,
+      "insert": 1,
+      "rep": 0,
+      "measured": false
+    },
+    {
+      "case": "mixed4",
+      "delete": 2,
+      "insert": 2,
+      "rep": 0,
+      "measured": true
+    },
+    {
+      "case": "mixed4",
+      "delete": 2,
+      "insert": 2,
+      "rep": 0,
+      "measured": false
+    },
+    {
+      "case": "idle",
+      "delete": 0,
+      "insert": 0,
+      "rep": 1,
+      "measured": true
+    },
+    {
+      "case": "idle",
+      "delete": 0,
+      "insert": 0,
+      "rep": 1,
+      "measured": false
+    },
+    {
+      "case": "add1",
+      "delete": 0,
+      "insert": 1,
+      "rep": 1,
+      "measured": true
+    },
+    {
+      "case": "add1",
+      "delete": 1,
+      "insert": 0,
+      "rep": 1,
+      "measured": false
+    },
+    {
+      "case": "delete1",
+      "delete": 1,
+      "insert": 0,
+      "rep": 1,
+      "measured": true
+    },
+    {
+      "case": "delete1",
+      "delete": 0,
+      "insert": 1,
+      "rep": 1,
+      "measured": false
+    },
+    {
+      "case": "mixed2",
+      "delete": 1,
+      "insert": 1,
+      "rep": 1,
+      "measured": true
+    },
+    {
+      "case": "mixed2",
+      "delete": 1,
+      "insert": 1,
+      "rep": 1,
+      "measured": false
+    },
+    {
+      "case": "mixed4",
+      "delete": 2,
+      "insert": 2,
+      "rep": 1,
+      "measured": true
+    },
+    {
+      "case": "mixed4",
+      "delete": 2,
+      "insert": 2,
+      "rep": 1,
+      "measured": false
+    },
+    {
+      "case": "idle",
+      "delete": 0,
+      "insert": 0,
+      "rep": 2,
+      "measured": true
+    },
+    {
+      "case": "idle",
+      "delete": 0,
+      "insert": 0,
+      "rep": 2,
+      "measured": false
+    },
+    {
+      "case": "add1",
+      "delete": 0,
+      "insert": 1,
+      "rep": 2,
+      "measured": true
+    },
+    {
+      "case": "add1",
+      "delete": 1,
+      "insert": 0,
+      "rep": 2,
+      "measured": false
+    },
+    {
+      "case": "delete1",
+      "delete": 1,
+      "insert": 0,
+      "rep": 2,
+      "measured": true
+    },
+    {
+      "case": "delete1",
+      "delete": 0,
+      "insert": 1,
+      "rep": 2,
+      "measured": false
+    },
+    {
+      "case": "mixed2",
+      "delete": 1,
+      "insert": 1,
+      "rep": 2,
+      "measured": true
+    },
+    {
+      "case": "mixed2",
+      "delete": 1,
+      "insert": 1,
+      "rep": 2,
+      "measured": false
+    },
+    {
+      "case": "mixed4",
+      "delete": 2,
+      "insert": 2,
+      "rep": 2,
+      "measured": true
+    },
+    {
+      "case": "mixed4",
+      "delete": 2,
+      "insert": 2,
+      "rep": 2,
+      "measured": false
+    }
+  ],
+  "input_sha256": {
+    "N262144-S.json": "082ffd35527183fbd03d2002783989219fb30bf611ad16c0c2745b2fe794ea54",
+    "N262144-R.json": "1f5f3fa907bbbebdf29d4b70cc3ed9341283ae7330d56c6cbe3dfce54e5cc21b"
+  },
+  "projection_assumptions": [
+    "16 disjoint consistently routed input partitions",
+    "independent keys/randomness/protocol states",
+    "perfectly balanced prescribed update allocation",
+    "sixteen effective exclusive cores per owner",
+    "network aggregation/coordination excluded from ideal compute time"
+  ],
+  "statistical_note": "Local RR22 SSP44 reserves four union-bound bits for sixteen instances targeting SSP40. This does not establish a composition proof or 128-bit security.",
+  "source_sha256": {
+    "parallel.py": "f0f77ca1ef863fdc0ddb9fdb6d8a052ba395609b6c5a26da308395e431ac4e7d",
+    "__init__.py": "e057a2b057900e7535b469eba041f4d1a7668a21852e47ac3d03418540589816",
+    "channel.py": "36b4465c17a3ccc56a88d6c31a4268c610f68171ecf43297dcd5ca7bf3205e27",
+    "role.py": "8497369f885c1c85d25f1f6e876e3255b16d2c7e6dcc09c05df039e0ebc54688",
+    "crypto.py": "6df2a61c04c5af24e1a95acd3aa32009ba3e70cd1b8d9802e428cf1dda3d44ef",
+    "paperbench.py": "0b875c5fbc5c981054442ff68efa4196eedd10ff4cf42d4afc531a9ffadb15f0",
+    "randomizers.py": "991a1f495ed89ae7fec375a11b2d01cb5a739142076ff267e2ee593ee5a873f9",
+    "rr22.py": "1401ad16402f4ade91e1b8ecc6f7061410a69f6bc3c3d1ca77d170b6eab9b3fc",
+    "private.py": "8fbe2506abe861d68c185a84896a37da630fcd41d299d00ad8f5f7fcf138b4ea",
+    "experiment.py": "5e2b7e3630aa2081399adf005568d0d82b49faff204cbca1da95a722495b0626",
+    "network.py": "30b8afcb827f5c38dc0f09c39f73ff40183bea1b2b215eaa41020fbb52581668"
+  }
+}

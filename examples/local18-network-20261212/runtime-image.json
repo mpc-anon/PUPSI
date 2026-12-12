@@ -1,0 +1,8 @@
+{
+  "id": "sha256:3982ce462dc1b2a38f5ce8013cd5034e6848a9985d55cabe8928155dc65ff02b",
+  "tags": [
+    "pupsi:docs-checked"
+  ],
+  "repository_commit_at_launch": "137d73a173004e83fcfd7277827ff63a0f5816fd",
+  "note": "Repository commit is launch context, not an assertion of the image build commit; measured module and native binary hashes are recorded separately."
+}

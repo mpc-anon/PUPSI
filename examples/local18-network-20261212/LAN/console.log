@@ -1,0 +1,33 @@
+START SINGLE PARTITION N=262144, arithmetic workers=1/party, RR22 threads=1
+PASS /results/local18-20261212-190906/LAN/N262144: every state verified; all launched roles exit 0
+  state=0 time=27.8082s comm=1521.180074MB intersection=131072
+  state=1 time=0.0015s comm=0.000094MB intersection=131072
+  state=2 time=0.0016s comm=0.000094MB intersection=131072
+  state=3 time=0.1209s comm=0.298401MB intersection=131073
+  state=4 time=0.0883s comm=0.185584MB intersection=131072
+  state=5 time=0.0897s comm=0.185597MB intersection=131071
+  state=6 time=0.1141s comm=0.298410MB intersection=131072
+  state=7 time=0.2059s comm=0.483942MB intersection=131072
+  state=8 time=0.1983s comm=0.483895MB intersection=131072
+  state=9 time=0.3953s comm=0.945361MB intersection=131071
+  state=10 time=0.3937s comm=0.945376MB intersection=131072
+  state=11 time=0.0016s comm=0.000094MB intersection=131072
+  state=12 time=0.0016s comm=0.000094MB intersection=131072
+  state=13 time=0.1185s comm=0.298404MB intersection=131073
+  state=14 time=0.0967s comm=0.185591MB intersection=131072
+  state=15 time=0.0897s comm=0.185614MB intersection=131071
+  state=16 time=0.1140s comm=0.298371MB intersection=131072
+  state=17 time=0.2037s comm=0.483937MB intersection=131072
+  state=18 time=0.1998s comm=0.483915MB intersection=131072
+  state=19 time=0.3588s comm=0.945351MB intersection=131071
+  state=20 time=0.3637s comm=0.945352MB intersection=131072
+  state=21 time=0.0012s comm=0.000094MB intersection=131072
+  state=22 time=0.0012s comm=0.000094MB intersection=131072
+  state=23 time=0.1266s comm=0.298400MB intersection=131073
+  state=24 time=0.0828s comm=0.185589MB intersection=131072
+  state=25 time=0.0828s comm=0.185563MB intersection=131071
+  state=26 time=0.1073s comm=0.298411MB intersection=131072
+  state=27 time=0.1925s comm=0.483914MB intersection=131072
+  state=28 time=0.1854s comm=0.483892MB intersection=131072
+  state=29 time=0.3679s comm=0.945366MB intersection=131071
+  state=30 time=0.4003s comm=0.945386MB intersection=131072

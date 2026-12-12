@@ -19,6 +19,14 @@
       "scope": "LAN/WAN200 actual local N=16384/65536; ideal global projections in separate arrays."
     },
     {
+      "id": "local18-network-20261212",
+      "status": "primary_performance_supplement",
+      "report": "examples/local18-network-20261212/report.md",
+      "data": "examples/local18-network-20261212/network-comparison.json",
+      "canonical_json_sha256": "9f3c7ad8a6da94fc30b2384cb555dced7bf35c02b5dd950bdf68daa537798e4f",
+      "scope": "LAN/WAN200 actual local N=262144, 62 exact states; ideal global 2^22 projections kept separate."
+    },
+    {
       "id": "single-eval-optimization-20261212",
       "status": "historical_comparison",
       "report": "examples/single-eval-optimization-20261212/report.md",

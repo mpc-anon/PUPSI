@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "states_verified": 62,
+  "measured_target_rounds": 30,
+  "actual_inverse_rounds": 30,
+  "host_and_docker_analysis_identical": true,
+  "measured_profiles": [
+    "LAN",
+    "WAN200"
+  ],
+  "actual_local_initial_sizes_per_party": [
+    262144
+  ],
+  "arithmetic_processes_per_party": 1,
+  "initial_cache_batch": 256,
+  "global_partition_count_assumed": 16,
+  "global_execution_measured": false,
+  "application_bytes_not_TCP_packet_bytes": true,
+  "same_protocol_source_after_role_py_newline_normalization": true,
+  "source_difference": "Only role.py has LF in the clean image versus CRLF in the earlier mounted-source measurement; original fingerprints retained.",
+  "same_native_RR22_binary_as_smaller_suite": false,
+  "native_build_note": "Clean rebuilt RR22 binary from the same pinned sources; its byte hash differs from the earlier image and is recorded separately.",
+  "full_raw_inputs_and_intersections_in_local_export_not_repository": true
+}

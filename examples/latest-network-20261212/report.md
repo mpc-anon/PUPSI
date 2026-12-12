@@ -1,5 +1,9 @@
 # Latest optimized PUPSI: LAN and WAN
 
+The [additional local 2^18 report](../local18-network-20261212/report.md)
+completes the larger partition sample; the [cross-size table](../local18-network-20261212/cross-size-comparison.md)
+collects all three sizes. The original measurements below are retained.
+
 Both parties run concurrently. Each measured partition has one arithmetic process per owner and one native RR22 thread. All initial buckets are really constructed and encrypted, native RR22 computes O0, complete caches are exchanged, and updates reuse that actual state. No preset intersection or cloud is used.
 
 ## Measured network environment

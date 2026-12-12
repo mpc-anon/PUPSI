@@ -1,0 +1,12 @@
+{
+  "image_measurement_and_original_analyzer_sha256": {
+    "single_partition_model.py": "9e1c3cefedb4615e34a7c6e9dc20f71c12ad4873d2dd932c668a39316000713f",
+    "analyze_single_partition.py": "245ef20ac23f6051b2edc7a90dfb768b18e7b1fea0de32f1b4fe536e99c5679b",
+    "analyze_network_profiles.py": "8391b58575166d29428cab3e69d82335e104a4a4c1d67f28fbcaf6f55f045d4a"
+  },
+  "published_analyzer_sha256": {
+    "analyze_single_partition.py": "48b1349ed34734e8ce5d2adb3a8e6c2aaf754bd47b876f99c712a1eb565be3ed",
+    "analyze_network_profiles.py": "6c362c91910138f7b02bcd445497db6dcebf166a6889d0a844ef7da7d437370c"
+  },
+  "note": "Published analyzers generalize scale labels and reproduction commands; host reanalysis exactly matches original Docker analysis JSON."
+}

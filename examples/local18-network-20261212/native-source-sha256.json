@@ -1,0 +1,7 @@
+{
+  "manifest.json": "f580c03944bdf4325ca925eea9c8d5eb3e8e3bea86a8253f9970bd578883d430",
+  "bridge.cpp": "b149a274d13aad3fc21f11ebb5cd5d3a884aa0f05f22316c72dbd696b4652016",
+  "prepare.py": "e18bf0f51ed934807df6dcfc3fad8a0b6484e863e424fd5b1a63b3c6a842ea26",
+  "README.md": "801318aad6f5500be262d3285ab5d4fd5a061900fba0e55b8cd039dea0fa68a5",
+  "compat.py": "a800c8d37a976d7a018268756580d57d59338ca34eed85d7e5db30f951af6e1a"
+}

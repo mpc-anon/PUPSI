@@ -1,0 +1,13 @@
+CACHE R: 256/20971 buckets
+CACHE R: 2304/20971 buckets
+CACHE R: 4352/20971 buckets
+CACHE R: 6400/20971 buckets
+CACHE R: 8448/20971 buckets
+CACHE R: 10496/20971 buckets
+CACHE R: 12544/20971 buckets
+CACHE R: 14592/20971 buckets
+CACHE R: 16640/20971 buckets
+CACHE R: 18688/20971 buckets
+CACHE R: 20736/20971 buckets
+CACHE R: 20971/20971 buckets
+{"role": "R", "completed": true, "states": 31}

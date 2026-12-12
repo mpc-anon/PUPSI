@@ -79,19 +79,21 @@ def check_demo(root):
     return len(rm)
 
 
-def check_network(root):
-    folder = root / 'examples/latest-network-20261212'
+def check_network(root, relative_folder='examples/latest-network-20261212'):
+    folder = root / relative_folder
     data = read(folder / 'network-comparison.json')
     cells = {(x['network_profile'], x['partition_N_per_party'], x['case']): x for x in data['measured_updates']}
     stages = {(x['network_profile'], x['partition_N_per_party']): x for x in data['measured_stages']}
-    require(len(cells) == len(data['measured_updates']) and len(stages) == 4, 'network unique rows')
+    require(len(cells) == len(data['measured_updates']) and len(stages) == len(data['measured_stages']), 'network unique rows')
     states = 0
+    expected_stages = set()
     for profile in ('LAN', 'WAN200'):
         plan = read(folder / profile / 'plan.json')
         require(read(folder / profile / 'complete.json')['passed'], 'network completed suite')
         require(plan['source_sha256'] == data['source_sha256'], 'network source fingerprints')
         require(read(folder / profile / 'network.json') in data['network_evidence'], 'network probe evidence')
         for n in plan['sizes']:
+            expected_stages.add((profile, n))
             summary = read(folder / profile / f'N{n}-summary.json')
             config = read(folder / profile / f'N{n}-config.json')
             require(summary['source_sha256'] == plan['source_sha256'], 'network summary source')
@@ -112,7 +114,10 @@ def check_network(root):
                 require(cell['samples_seconds'] == [x['seconds'] for x in records], 'network samples')
                 close(cell['seconds'], statistics.mean(x['seconds'] for x in records), 'network update mean')
                 close(cell['MB'], statistics.mean(x['communication_MB_decimal'] for x in records), 'network update bytes')
-    require(states == data['correct_states'] == read(folder / 'validation.json')['states_verified'] == 124, 'network recorded state total')
+    require(set(stages) == expected_stages, 'network stage coverage')
+    require(set(cells) == {(profile, n, case) for profile, n in expected_stages
+                          for case in ('idle', 'add1', 'delete1', 'mixed2', 'mixed4')}, 'network case coverage')
+    require(states == data['correct_states'] == read(folder / 'validation.json')['states_verified'], 'network recorded state total')
     counts = {'idle': (0, 0), 'add1': (0, 1), 'delete1': (1, 0), 'mixed2': (1, 1), 'mixed4': (2, 2)}
     for row in data['ideal_update_projections']:
         profile, n = row['network_profile'], row['global_N_per_party'] // 16
@@ -153,9 +158,12 @@ def check(root):
         require(within_root(root, item['report']).is_file(), f'catalog report: {item["id"]}')
     demo = check_demo(root)
     network = check_network(root)
+    additional_network = check_network(root, 'examples/local18-network-20261212')
     return {'passed': True, 'catalog_datasets': len(catalog['datasets']),
             'demo_elementwise_states_rechecked': demo,
             'latest_network_compact_summary_states_checked': network,
+            'local18_network_compact_summary_states_checked': additional_network,
+            'total_network_compact_summary_states_checked': network + additional_network,
             'large_run_raw_intersections_rechecked': False,
             'local_document_links_checked': check_links(root),
             'scope': 'Demo raw element checks; network compact-summary/projection consistency; catalog fingerprints and local file links. Not a new protocol/performance run or privacy proof.'}

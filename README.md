@@ -100,6 +100,8 @@ it is not a measured sixteen-instance execution. Times include communication.
 
 - [Latest LAN/WAN report](examples/latest-network-20261212/report.md): actual
   local N=16,384/65,536; measured and ideal projected sections are separate.
+- [Additional local 2^18 LAN/WAN report](examples/local18-network-20261212/report.md):
+  actual local N=262,144; completes the local reference for ideal global 2^22.
 - [Example index](examples/README.md): the current demo, latest network data
   and two useful historical comparisons, with original configurations intact.
 - `pupsi/`: protocol and independent harness; `native/`: pinned RR22 bridge/source;

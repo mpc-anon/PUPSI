@@ -12,10 +12,11 @@ creating another copy of every timing table.
 |---|---|---|---|
 | Single-partition demo | Primary correctness example | [Inputs/outputs and screenshots](../examples/single-partition-demo/README.md) | [result.json](../examples/single-partition-demo/result.json) |
 | Latest LAN/WAN partitions | Primary performance evidence | [Full stage and update report](../examples/latest-network-20261212/report.md) | [network-comparison.json](../examples/latest-network-20261212/network-comparison.json) |
+| Additional local 2^18 LAN/WAN partitions | Primary performance supplement | [Large-partition report](../examples/local18-network-20261212/report.md) | [network-comparison.json](../examples/local18-network-20261212/network-comparison.json) |
 | Single-process algorithm comparison | Historical before/after comparison | [Original report](../examples/single-eval-optimization-20261212/report.md) | [comparison.json](../examples/single-eval-optimization-20261212/comparison.json) |
 | Full native RR22 reruns | Historical direct comparison | [Original comparison](../examples/small-updates-vs-rr22-20261211/rr22-comparison.md) | [rr22-comparison.json](../examples/small-updates-vs-rr22-20261211/rr22-comparison.json) |
 
-The two primary datasets answer different questions: the tiny demo shows
+The primary datasets answer different questions: the tiny demo shows
 exact behavior; the LAN/WAN suites measure costs. The historical comparisons
 retain their original configurations and source hashes. A code change does
 not retroactively improve their numbers. The [history index](HISTORY.md)
@@ -61,7 +62,8 @@ per-role intersection arrays are in ignored local `results` folders / export
 packages, not all committed here. **Do not pass these compact example folders
 as full raw suites to `analyze_single_partition.py`.** First create a new full
 suite using the [reproduction guide](EXPERIMENT_GUIDE.md), then analyze that
-output. The recorded 124 exact raw-output checks are a run-time claim with
+output. The original suite records 124 exact raw-output checks, and the
+additional local 2^18 suite records 62. These are run-time claims with
 saved validation/logs; the repository checker does not recreate omitted data.
 
 ## Units and timing boundaries
@@ -100,7 +102,7 @@ from the runtime image. No host Python installation is needed. The checker:
 1. Checks catalog fingerprints and local documentation file links.
 2. Reconstructs all five demo intersections from readable histories, checks
    the actual raw R IDs/outputs, source/input provenance, caches and screenshots.
-3. Checks all 124 compact network summary states, case means, profile/source
+3. Checks all 186 compact network summary states, case means, profile/source
    consistency and the arithmetic of the ideal projection tables.
 
 Its output deliberately reports `large_run_raw_intersections_rechecked=false`.
@@ -127,5 +129,5 @@ replacing its main entry; do not mix different configurations in one table.
 Keep failed/partial runs separately and label them. Do not hide failures,
 reselect a convenient hash seed or fill unmeasured rows with projected values.
 Full large raw exports can remain outside the main tree; disclose their absence.
-The current four-dataset index keeps current evidence and useful comparisons
+The current five-dataset index keeps current evidence and useful comparisons
 without committing temporary scripts, duplicate source trees or container files.
