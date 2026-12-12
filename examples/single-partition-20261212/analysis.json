@@ -1,0 +1,279 @@
+{
+  "measured_partitions": 1,
+  "arithmetic_workers_per_party": 1,
+  "measured": [
+    {
+      "partition_N_per_party": 16384,
+      "m_per_partition": 1310,
+      "local_measurements": {
+        "idle": {
+          "seconds": 0.0014294383327069227,
+          "MB": 9.4e-05,
+          "samples_seconds": [
+            0.0007727180018264335,
+            0.0007115809967217501,
+            0.0028040159995725844
+          ]
+        },
+        "add1": {
+          "seconds": 0.12850424300025529,
+          "MB": 0.2983963333333333,
+          "samples_seconds": [
+            0.1303215789994283,
+            0.12687266699867905,
+            0.12831848300265847
+          ]
+        },
+        "delete1": {
+          "seconds": 0.11997134866760462,
+          "MB": 0.18559900000000001,
+          "samples_seconds": [
+            0.11719853000249714,
+            0.09732449399962206,
+            0.14539102200069465
+          ]
+        },
+        "mixed2": {
+          "seconds": 0.22786846300126248,
+          "MB": 0.4839156666666667,
+          "samples_seconds": [
+            0.22795349700027145,
+            0.22646267900199746,
+            0.2291892130015185
+          ]
+        },
+        "mixed4": {
+          "seconds": 0.45323041399994207,
+          "MB": 0.9453676666666667,
+          "samples_seconds": [
+            0.43807689199820743,
+            0.44031478699980653,
+            0.4812995630018122
+          ]
+        }
+      },
+      "precomputation_seconds": 87.86330301500129,
+      "d0_seconds": 1.9628939530011849,
+      "d0_MB": 95.312502,
+      "RR22_core_seconds": 0.024638467
+    },
+    {
+      "partition_N_per_party": 65536,
+      "m_per_partition": 5242,
+      "local_measurements": {
+        "idle": {
+          "seconds": 0.0009599133348577501,
+          "MB": 9.4e-05,
+          "samples_seconds": [
+            0.0008618120009487029,
+            0.0007429390025208704,
+            0.0012749890011036769
+          ]
+        },
+        "add1": {
+          "seconds": 0.13204397466688533,
+          "MB": 0.298394,
+          "samples_seconds": [
+            0.13024378800037084,
+            0.13123891600116622,
+            0.13464921999911894
+          ]
+        },
+        "delete1": {
+          "seconds": 0.0996589659989695,
+          "MB": 0.18559266666666666,
+          "samples_seconds": [
+            0.09638813000128721,
+            0.09613610799715389,
+            0.10645265999846742
+          ]
+        },
+        "mixed2": {
+          "seconds": 0.24052134200004124,
+          "MB": 0.48389366666666667,
+          "samples_seconds": [
+            0.27067229299791506,
+            0.22173130400187802,
+            0.22916042900033062
+          ]
+        },
+        "mixed4": {
+          "seconds": 0.4758533376661944,
+          "MB": 0.9453509999999999,
+          "samples_seconds": [
+            0.4461731970004621,
+            0.44717173999742954,
+            0.5342150760006916
+          ]
+        }
+      },
+      "precomputation_seconds": 369.4594202519984,
+      "d0_seconds": 8.263148687001376,
+      "d0_MB": 380.527286,
+      "RR22_core_seconds": 0.091104482
+    }
+  ],
+  "initial_projected": [
+    {
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 262144,
+      "ideal_precomputation_reference_seconds": 87.86330301500129,
+      "ideal_online_d0_reference_seconds": 1.9628939530011849,
+      "estimated_global_d0_MB": 1525.000032,
+      "full_duplex_1Gbps_aggregate_payload_lower_bound_seconds": 6.100000128
+    },
+    {
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 1048576,
+      "ideal_precomputation_reference_seconds": 369.4594202519984,
+      "ideal_online_d0_reference_seconds": 8.263148687001376,
+      "estimated_global_d0_MB": 6088.436576,
+      "full_duplex_1Gbps_aggregate_payload_lower_bound_seconds": 24.353746304
+    }
+  ],
+  "projected": [
+    {
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 262144,
+      "global_total_changes_per_party": 4,
+      "partition_allocation": {
+        "add1": 2,
+        "delete1": 2,
+        "idle": 12
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.12850424300025529,
+      "estimated_global_MB": 0.9691186666666667,
+      "full_duplex_1Gbps_aggregate_payload_lower_bound_seconds": 0.0038764746666666667,
+      "aggregate_bucket_count": 20960
+    },
+    {
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 262144,
+      "global_total_changes_per_party": 8,
+      "partition_allocation": {
+        "add1": 4,
+        "delete1": 4,
+        "idle": 8
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.12850424300025529,
+      "estimated_global_MB": 1.9367333333333334,
+      "full_duplex_1Gbps_aggregate_payload_lower_bound_seconds": 0.007746933333333333,
+      "aggregate_bucket_count": 20960
+    },
+    {
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 262144,
+      "global_total_changes_per_party": 16,
+      "partition_allocation": {
+        "add1": 8,
+        "delete1": 8
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.12850424300025529,
+      "estimated_global_MB": 3.8719626666666667,
+      "full_duplex_1Gbps_aggregate_payload_lower_bound_seconds": 0.015487850666666667,
+      "aggregate_bucket_count": 20960
+    },
+    {
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 262144,
+      "global_total_changes_per_party": 32,
+      "partition_allocation": {
+        "mixed2": 16
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.22786846300126248,
+      "estimated_global_MB": 7.742650666666667,
+      "full_duplex_1Gbps_aggregate_payload_lower_bound_seconds": 0.03097060266666667,
+      "aggregate_bucket_count": 20960
+    },
+    {
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 262144,
+      "global_total_changes_per_party": 64,
+      "partition_allocation": {
+        "mixed4": 16
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.45323041399994207,
+      "estimated_global_MB": 15.125882666666667,
+      "full_duplex_1Gbps_aggregate_payload_lower_bound_seconds": 0.06050353066666667,
+      "aggregate_bucket_count": 20960
+    },
+    {
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 1048576,
+      "global_total_changes_per_party": 4,
+      "partition_allocation": {
+        "add1": 2,
+        "delete1": 2,
+        "idle": 12
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.13204397466688533,
+      "estimated_global_MB": 0.9691013333333333,
+      "full_duplex_1Gbps_aggregate_payload_lower_bound_seconds": 0.003876405333333333,
+      "aggregate_bucket_count": 83872
+    },
+    {
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 1048576,
+      "global_total_changes_per_party": 8,
+      "partition_allocation": {
+        "add1": 4,
+        "delete1": 4,
+        "idle": 8
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.13204397466688533,
+      "estimated_global_MB": 1.9366986666666666,
+      "full_duplex_1Gbps_aggregate_payload_lower_bound_seconds": 0.007746794666666666,
+      "aggregate_bucket_count": 83872
+    },
+    {
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 1048576,
+      "global_total_changes_per_party": 16,
+      "partition_allocation": {
+        "add1": 8,
+        "delete1": 8
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.13204397466688533,
+      "estimated_global_MB": 3.8718933333333334,
+      "full_duplex_1Gbps_aggregate_payload_lower_bound_seconds": 0.015487573333333334,
+      "aggregate_bucket_count": 83872
+    },
+    {
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 1048576,
+      "global_total_changes_per_party": 32,
+      "partition_allocation": {
+        "mixed2": 16
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.24052134200004124,
+      "estimated_global_MB": 7.742298666666667,
+      "full_duplex_1Gbps_aggregate_payload_lower_bound_seconds": 0.03096919466666667,
+      "aggregate_bucket_count": 83872
+    },
+    {
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 1048576,
+      "global_total_changes_per_party": 64,
+      "partition_allocation": {
+        "mixed4": 16
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.4758533376661944,
+      "estimated_global_MB": 15.125615999999999,
+      "full_duplex_1Gbps_aggregate_payload_lower_bound_seconds": 0.060502464,
+      "aggregate_bucket_count": 83872
+    }
+  ],
+  "source_sha256": {
+    "channel.py": "36b4465c17a3ccc56a88d6c31a4268c610f68171ecf43297dcd5ca7bf3205e27",
+    "crypto.py": "30ebfa67c21d4776d998919ecef5c6f17c5cbda019d6a6da64b11db679672be9",
+    "experiment.py": "3ff0d708428c9daaf9bb326d18bda012464620a25197ee8edb1db6f7ab690d11",
+    "network.py": "30b8afcb827f5c38dc0f09c39f73ff40183bea1b2b215eaa41020fbb52581668",
+    "paperbench.py": "0b875c5fbc5c981054442ff68efa4196eedd10ff4cf42d4afc531a9ffadb15f0",
+    "parallel.py": "99662971fb1703896e367c0752925ae1e3cfbbf057f148d2a0c2beeb30a2b3be",
+    "private.py": "8fbe2506abe861d68c185a84896a37da630fcd41d299d00ad8f5f7fcf138b4ea",
+    "randomizers.py": "991a1f495ed89ae7fec375a11b2d01cb5a739142076ff267e2ee593ee5a873f9",
+    "role.py": "8d5b4dc593bcd82923a46e06241ffdcca104d34508a0e2c8020e7d9c87b5c4b8",
+    "rr22.py": "1401ad16402f4ade91e1b8ecc6f7061410a69f6bc3c3d1ca77d170b6eab9b3fc",
+    "__init__.py": "e057a2b057900e7535b469eba041f4d1a7668a21852e47ac3d03418540589816"
+  }
+}

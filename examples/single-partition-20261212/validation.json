@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "states_checked": 62,
+  "target_update_samples": 30,
+  "inverse_rounds": 30,
+  "new_workload_tests_passed": 2,
+  "host_and_docker_analysis_identical": true,
+  "actual_global_sixteen_partition_run": false
+}
