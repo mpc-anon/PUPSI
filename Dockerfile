@@ -7,4 +7,5 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY pupsi ./pupsi
 COPY tests ./tests
+COPY scripts ./scripts
 ENTRYPOINT ["python", "-m", "pupsi.experiment"]

@@ -1,5 +1,0 @@
-PASS results/worker-samples-20261211/insertion-selected-v6: every state verified; sender/receiver/cloud exit 0
-  state=0 time=39.9563s comm=1.240318MB intersection=16
-  state=1 time=0.4752s comm=0.329284MB intersection=17
-  state=2 time=0.4365s comm=0.329281MB intersection=17
-  state=3 time=0.4417s comm=0.329260MB intersection=18

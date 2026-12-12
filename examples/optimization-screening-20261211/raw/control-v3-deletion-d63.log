@@ -1,5 +1,0 @@
-PASS results/optimization-samples-20261211/control-v3-deletion-d63: every state verified; sender/receiver/cloud exit 0
-  state=0 time=37.3790s comm=2.160544MB intersection=16
-  state=1 time=0.9960s comm=0.379875MB intersection=15
-  state=2 time=1.0693s comm=0.379868MB intersection=15
-  state=3 time=0.9937s comm=0.379898MB intersection=14

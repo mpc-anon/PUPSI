@@ -1,4 +1,0 @@
-{
-  "status": "abandoned before target analysis",
-  "reason": "Tighten variable control: keep initial intersection size 64 in both groups. No results from this attempt are used; restart with newly committed input histories."
-}

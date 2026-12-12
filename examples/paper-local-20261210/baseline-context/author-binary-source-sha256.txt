@@ -1,3 +1,0 @@
-441803d7a1264ee0bb19bfcdc88e4a40654c37971d82c15cd560b559b18102af  /home/fastupsi/build/frontend/main
-cd740dfa46ac7c77d8287f15d70e2c023371bb497130c0f1de49c524411b32a8  /home/fastupsi/upsi/party.h
-4fdb8c4c2b91ebc5bf7d58713ee2f04024cd37df160ffd48fac16022aceb051a  /home/fastupsi/frontend/main.cpp

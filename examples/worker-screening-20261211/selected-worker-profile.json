@@ -1,7 +1,0 @@
-{
-  "workers": 6,
-  "encrypt_chunk": 16,
-  "evaluate_chunk": 16,
-  "resident_keys": true,
-  "inline_decrypt_limit": 1
-}

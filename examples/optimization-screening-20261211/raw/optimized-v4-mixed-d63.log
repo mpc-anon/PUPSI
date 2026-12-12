@@ -1,5 +1,0 @@
-PASS results/optimization-samples-20261211/optimized-v4-mixed-d63: every state verified; sender/receiver/cloud exit 0
-  state=0 time=33.0722s comm=1.216449MB intersection=16
-  state=1 time=1.0036s comm=0.607192MB intersection=16
-  state=2 time=0.8386s comm=0.540815MB intersection=15
-  state=3 time=0.8127s comm=0.540829MB intersection=15

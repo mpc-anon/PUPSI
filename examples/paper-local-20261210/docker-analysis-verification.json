@@ -1,9 +1,0 @@
-{
-  "docker_recalculation_equal": true,
-  "checked": [
-    "case_statistics",
-    "counts",
-    "analysis_script_sha256"
-  ],
-  "image": "pupsi:analysis"
-}

@@ -1,0 +1,33 @@
+# Earlier experiments and removed development material
+
+The main tree is curated around the current RR22 initialization, cached updates and single-partition model. Earlier measured results are historical evidence, not relabeled as invalid or overwritten by new numbers. Development smoke runs retain their original limitations.
+
+The complete pre-cleanup tree is preserved at commit [81045ab](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478). This includes the original long README, older Docker analysis recipe, raw datasets, figures, source snapshots and runners. Cleanup does not rewrite Git history.
+
+| Removed from the current tree | Files | Historical access |
+|---|---:|---|
+| Dockerfile.analysis | 1 | [Browse](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478/Dockerfile.analysis) |
+| examples/batch-updates-cloud-20261211 | 12 | [Browse](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478/examples/batch-updates-cloud-20261211) |
+| examples/fixed-delta-scale-20261211 | 10 | [Browse](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478/examples/fixed-delta-scale-20261211) |
+| examples/measurements.json | 1 | [Browse](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478/examples/measurements.json) |
+| examples/o0-small-20261211 | 2 | [Browse](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478/examples/o0-small-20261211) |
+| examples/offline-4096-65536-20261211 | 5 | [Browse](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478/examples/offline-4096-65536-20261211) |
+| examples/offline-d0-updates-20261211 | 6 | [Browse](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478/examples/offline-d0-updates-20261211) |
+| examples/offline-updates5121024-20261211 | 9 | [Browse](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478/examples/offline-updates5121024-20261211) |
+| examples/optimization-screening-20261211 | 145 | [Browse](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478/examples/optimization-screening-20261211) |
+| examples/paper-local-20261210 | 556 | [Browse](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478/examples/paper-local-20261210) |
+| examples/pipeline-screening-20261211 | 140 | [Browse](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478/examples/pipeline-screening-20261211) |
+| examples/reports | 6 | [Browse](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478/examples/reports) |
+| examples/rr22-mixed-small-20261211 | 11 | [Browse](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478/examples/rr22-mixed-small-20261211) |
+| examples/same-buckets-controlled-20261211 | 10 | [Browse](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478/examples/same-buckets-controlled-20261211) |
+| examples/worker-screening-20261211 | 132 | [Browse](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478/examples/worker-screening-20261211) |
+| requirements-analysis.txt | 1 | [Browse](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478/requirements-analysis.txt) |
+| scripts (superseded experiment runners) | 24 | [Browse](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478/scripts) |
+
+## Reproduce an earlier result
+
+Use a separate clone at commit `81045ab288450d8ef2780b5f1745fa7b25ca3478` or the source commit recorded by the experiment. Keep the archived input/configuration/source hashes together. Do not run old analyzers on new output and assume identical semantics.
+
+The local cleanup also created an external ZIP of the entire tracked pre-cleanup tree and a per-file SHA256 removal manifest. These backup files are outside the main repository; historical access does not depend on checking them into the curated tree.
+
+Current selected reports and logs remain under examples. All pupsi protocol modules, tests, the native RR22 bridge, pinned upstream archives and dependency licenses were retained. No private keys, OT tapes or credentials are part of the archive.

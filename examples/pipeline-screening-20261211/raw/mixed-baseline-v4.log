@@ -1,5 +1,0 @@
-PASS results/pipeline-samples-20261211/mixed-baseline-v4: every state verified; sender/receiver/cloud exit 0
-  state=0 time=34.0867s comm=1.240318MB intersection=16
-  state=1 time=0.7220s comm=0.544969MB intersection=16
-  state=2 time=0.7570s comm=0.544989MB intersection=15
-  state=3 time=0.7390s comm=0.544987MB intersection=15

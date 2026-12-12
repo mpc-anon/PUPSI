@@ -1,5 +1,0 @@
-PASS results/optimization-samples-20261211/control-v3-insertion-d63: every state verified; sender/receiver/cloud exit 0
-  state=0 time=40.0976s comm=2.160142MB intersection=16
-  state=1 time=1.1585s comm=0.522144MB intersection=17
-  state=2 time=1.1182s comm=0.522132MB intersection=17
-  state=3 time=1.1771s comm=0.522135MB intersection=18

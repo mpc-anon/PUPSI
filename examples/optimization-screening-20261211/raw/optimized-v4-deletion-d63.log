@@ -1,5 +1,0 @@
-PASS results/optimization-samples-20261211/optimized-v4-deletion-d63: every state verified; sender/receiver/cloud exit 0
-  state=0 time=42.7598s comm=1.216449MB intersection=16
-  state=1 time=0.6737s comm=0.246890MB intersection=15
-  state=2 time=0.6506s comm=0.246898MB intersection=15
-  state=3 time=0.6535s comm=0.246899MB intersection=14

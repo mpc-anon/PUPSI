@@ -1,5 +1,0 @@
-PASS results/pipeline-samples-20261211/insertion-pipeline-only: every state verified; sender/receiver/cloud exit 0
-  state=0 time=33.8407s comm=1.240318MB intersection=16
-  state=1 time=0.3839s comm=0.329266MB intersection=17
-  state=2 time=0.3840s comm=0.329274MB intersection=17
-  state=3 time=0.3825s comm=0.329251MB intersection=18

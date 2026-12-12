@@ -1,9 +1,0 @@
-R 0 RR22 completed; receiver=1; n=8
-
-S 0 RR22 completed; receiver=0; n=8
-
-PASS native RR22 output exact
-{"core_seconds":0.009027808,"connect_seconds":0.008184073,"sent_bytes":275749,"received_bytes":27645,"ssp":40,"threads":4,"default_mult_type":11,"set_size":8,"peer_size":8,"intersection_size":4}
-
-{"core_seconds":0.008960343,"connect_seconds":0.016998753,"sent_bytes":27645,"received_bytes":275749,"ssp":40,"threads":4,"default_mult_type":11,"set_size":8,"peer_size":8}
-
