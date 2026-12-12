@@ -1,0 +1,33 @@
+START SINGLE PARTITION N=4096, arithmetic workers=1/party, RR22 threads=1
+PASS /results/single-eval-before-20261212/N4096: every state verified; all launched roles exit 0
+  state=0 time=0.5178s comm=24.038478MB intersection=2048
+  state=1 time=0.0008s comm=0.000094MB intersection=2048
+  state=2 time=0.0008s comm=0.000094MB intersection=2048
+  state=3 time=0.1291s comm=0.298390MB intersection=2049
+  state=4 time=0.0957s comm=0.185584MB intersection=2048
+  state=5 time=0.0987s comm=0.185588MB intersection=2047
+  state=6 time=0.1322s comm=0.298386MB intersection=2048
+  state=7 time=0.2260s comm=0.483894MB intersection=2048
+  state=8 time=0.2246s comm=0.483885MB intersection=2048
+  state=9 time=0.4564s comm=0.945378MB intersection=2047
+  state=10 time=0.4514s comm=0.945331MB intersection=2048
+  state=11 time=0.0013s comm=0.000094MB intersection=2048
+  state=12 time=0.0007s comm=0.000094MB intersection=2048
+  state=13 time=0.1265s comm=0.298380MB intersection=2049
+  state=14 time=0.0953s comm=0.185590MB intersection=2048
+  state=15 time=0.0971s comm=0.185598MB intersection=2047
+  state=16 time=0.1294s comm=0.298411MB intersection=2048
+  state=17 time=0.2333s comm=0.483886MB intersection=2048
+  state=18 time=0.2208s comm=0.483882MB intersection=2048
+  state=19 time=0.4440s comm=0.945342MB intersection=2047
+  state=20 time=0.4407s comm=0.945364MB intersection=2048
+  state=21 time=0.0010s comm=0.000094MB intersection=2048
+  state=22 time=0.0007s comm=0.000094MB intersection=2048
+  state=23 time=0.1289s comm=0.298398MB intersection=2049
+  state=24 time=0.0960s comm=0.185577MB intersection=2048
+  state=25 time=0.0991s comm=0.185606MB intersection=2047
+  state=26 time=0.1288s comm=0.298406MB intersection=2048
+  state=27 time=0.2217s comm=0.483893MB intersection=2048
+  state=28 time=0.2204s comm=0.483900MB intersection=2048
+  state=29 time=0.4386s comm=0.945364MB intersection=2047
+  state=30 time=0.4408s comm=0.945382MB intersection=2048

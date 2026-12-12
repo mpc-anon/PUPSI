@@ -50,9 +50,12 @@ class Owner:
     def prepare_refresh(self, minus, plus, base_minus=()):
         # Pure local preparation: does not install future state or send anything.
         minus, plus, base_minus = set(minus), set(plus), set(base_minus)
-        indices = sorted({bucket(x, self.config) for x in minus | plus})
+        plus_by_bucket = {}
+        for x in plus:
+            plus_by_bucket.setdefault(bucket(x, self.config), set()).add(x)
+        indices = sorted({bucket(x, self.config) for x in minus} | plus_by_bucket.keys())
         contents = {j: (self.buckets[j] - minus - base_minus) |
-                       {x for x in plus if bucket(x, self.config) == j} for j in indices}
+                       plus_by_bucket.get(j, set()) for j in indices}
         polys = {j: polynomial(contents[j], self.role, self.config) for j in indices}
         ciphertexts = {j: self.workers.encrypt_async(self.sk.pk, polys[j], sk=self.sk) for j in indices}
         return {'minus': minus, 'plus': plus, 'contents': contents, 'polys': polys,
@@ -83,9 +86,12 @@ class Owner:
             if a in self.encoding_to_element:
                 raise ValueError('encoding collision detected')
             self.encoding_to_element[a] = x
+        plus_by_bucket = {}
+        for x in plus:
+            plus_by_bucket.setdefault(bucket(x, self.config), set()).add(x)
         for j in indices:
             self.buckets[j] -= minus
-            self.buckets[j] |= {x for x in plus if bucket(x, self.config) == j}
+            self.buckets[j] |= plus_by_bucket.get(j, set())
             if self.buckets[j] != prepared['contents'][j]:
                 raise ValueError('stale prepared bucket snapshot')
         self.check_state(indices)

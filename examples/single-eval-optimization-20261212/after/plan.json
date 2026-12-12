@@ -1,0 +1,269 @@
+{
+  "scope": "Only ONE partition is measured. Any sixteen-partition numbers are idealized projections, not global experimental results.",
+  "sizes": [
+    4096
+  ],
+  "config": {
+    "security_bits": 128,
+    "paillier_bits": 1024,
+    "experimental_legacy_paillier": true,
+    "initial_psi": "rr22",
+    "rr22_binary": "/opt/rr22-visa-build/pupsi_rr22",
+    "rr22_ssp": 44,
+    "rr22_threads": 1,
+    "preset_initial_state": false,
+    "initial_cache_offline": true,
+    "parallel_initial_buckets": true,
+    "days": 30,
+    "delta": 100,
+    "bucket_expansion": 8,
+    "workers": 1,
+    "resident_keys": true,
+    "encrypt_chunk": 16,
+    "evaluate_chunk": 16,
+    "inline_decrypt_limit": 1,
+    "precompute_updates": true,
+    "pipeline_updates": true,
+    "randomizer_cache_buckets": 0,
+    "hash_seed": "7fdcb931f999a4a5f286ab0866be8c6e98ff62f7cf149a141187bfb97d325631",
+    "network": "LAN",
+    "backend": "single-partition-single-arithmetic-process"
+  },
+  "labels": [
+    {
+      "case": "idle",
+      "delete": 0,
+      "insert": 0,
+      "rep": 0,
+      "measured": true
+    },
+    {
+      "case": "idle",
+      "delete": 0,
+      "insert": 0,
+      "rep": 0,
+      "measured": false
+    },
+    {
+      "case": "add1",
+      "delete": 0,
+      "insert": 1,
+      "rep": 0,
+      "measured": true
+    },
+    {
+      "case": "add1",
+      "delete": 1,
+      "insert": 0,
+      "rep": 0,
+      "measured": false
+    },
+    {
+      "case": "delete1",
+      "delete": 1,
+      "insert": 0,
+      "rep": 0,
+      "measured": true
+    },
+    {
+      "case": "delete1",
+      "delete": 0,
+      "insert": 1,
+      "rep": 0,
+      "measured": false
+    },
+    {
+      "case": "mixed2",
+      "delete": 1,
+      "insert": 1,
+      "rep": 0,
+      "measured": true
+    },
+    {
+      "case": "mixed2",
+      "delete": 1,
+      "insert": 1,
+      "rep": 0,
+      "measured": false
+    },
+    {
+      "case": "mixed4",
+      "delete": 2,
+      "insert": 2,
+      "rep": 0,
+      "measured": true
+    },
+    {
+      "case": "mixed4",
+      "delete": 2,
+      "insert": 2,
+      "rep": 0,
+      "measured": false
+    },
+    {
+      "case": "idle",
+      "delete": 0,
+      "insert": 0,
+      "rep": 1,
+      "measured": true
+    },
+    {
+      "case": "idle",
+      "delete": 0,
+      "insert": 0,
+      "rep": 1,
+      "measured": false
+    },
+    {
+      "case": "add1",
+      "delete": 0,
+      "insert": 1,
+      "rep": 1,
+      "measured": true
+    },
+    {
+      "case": "add1",
+      "delete": 1,
+      "insert": 0,
+      "rep": 1,
+      "measured": false
+    },
+    {
+      "case": "delete1",
+      "delete": 1,
+      "insert": 0,
+      "rep": 1,
+      "measured": true
+    },
+    {
+      "case": "delete1",
+      "delete": 0,
+      "insert": 1,
+      "rep": 1,
+      "measured": false
+    },
+    {
+      "case": "mixed2",
+      "delete": 1,
+      "insert": 1,
+      "rep": 1,
+      "measured": true
+    },
+    {
+      "case": "mixed2",
+      "delete": 1,
+      "insert": 1,
+      "rep": 1,
+      "measured": false
+    },
+    {
+      "case": "mixed4",
+      "delete": 2,
+      "insert": 2,
+      "rep": 1,
+      "measured": true
+    },
+    {
+      "case": "mixed4",
+      "delete": 2,
+      "insert": 2,
+      "rep": 1,
+      "measured": false
+    },
+    {
+      "case": "idle",
+      "delete": 0,
+      "insert": 0,
+      "rep": 2,
+      "measured": true
+    },
+    {
+      "case": "idle",
+      "delete": 0,
+      "insert": 0,
+      "rep": 2,
+      "measured": false
+    },
+    {
+      "case": "add1",
+      "delete": 0,
+      "insert": 1,
+      "rep": 2,
+      "measured": true
+    },
+    {
+      "case": "add1",
+      "delete": 1,
+      "insert": 0,
+      "rep": 2,
+      "measured": false
+    },
+    {
+      "case": "delete1",
+      "delete": 1,
+      "insert": 0,
+      "rep": 2,
+      "measured": true
+    },
+    {
+      "case": "delete1",
+      "delete": 0,
+      "insert": 1,
+      "rep": 2,
+      "measured": false
+    },
+    {
+      "case": "mixed2",
+      "delete": 1,
+      "insert": 1,
+      "rep": 2,
+      "measured": true
+    },
+    {
+      "case": "mixed2",
+      "delete": 1,
+      "insert": 1,
+      "rep": 2,
+      "measured": false
+    },
+    {
+      "case": "mixed4",
+      "delete": 2,
+      "insert": 2,
+      "rep": 2,
+      "measured": true
+    },
+    {
+      "case": "mixed4",
+      "delete": 2,
+      "insert": 2,
+      "rep": 2,
+      "measured": false
+    }
+  ],
+  "input_sha256": {
+    "N4096-S.json": "d71c6861ff676ec6c4499e897bc78bf9c904936416615a50926fcf19bdbe4674",
+    "N4096-R.json": "812573d435515245ef7f4e4500360bafbb284388f4430024187fcde1fe7079c7"
+  },
+  "projection_assumptions": [
+    "16 disjoint consistently routed input partitions",
+    "independent keys/randomness/protocol states",
+    "perfectly balanced prescribed update allocation",
+    "sixteen effective exclusive cores per owner",
+    "network aggregation/coordination excluded from ideal compute time"
+  ],
+  "statistical_note": "Local RR22 SSP44 reserves four union-bound bits for sixteen instances targeting SSP40. This does not establish a composition proof or 128-bit security.",
+  "source_sha256": {
+    "channel.py": "36b4465c17a3ccc56a88d6c31a4268c610f68171ecf43297dcd5ca7bf3205e27",
+    "crypto.py": "30ebfa67c21d4776d998919ecef5c6f17c5cbda019d6a6da64b11db679672be9",
+    "experiment.py": "3ff0d708428c9daaf9bb326d18bda012464620a25197ee8edb1db6f7ab690d11",
+    "network.py": "30b8afcb827f5c38dc0f09c39f73ff40183bea1b2b215eaa41020fbb52581668",
+    "paperbench.py": "0b875c5fbc5c981054442ff68efa4196eedd10ff4cf42d4afc531a9ffadb15f0",
+    "parallel.py": "f0f77ca1ef863fdc0ddb9fdb6d8a052ba395609b6c5a26da308395e431ac4e7d",
+    "private.py": "8fbe2506abe861d68c185a84896a37da630fcd41d299d00ad8f5f7fcf138b4ea",
+    "randomizers.py": "991a1f495ed89ae7fec375a11b2d01cb5a739142076ff267e2ee593ee5a873f9",
+    "role.py": "a53d7174aa6a349cbb67abad3ec79c3af83f0916ca06f4e3e95916ac39e9c117",
+    "rr22.py": "1401ad16402f4ade91e1b8ecc6f7061410a69f6bc3c3d1ca77d170b6eab9b3fc",
+    "__init__.py": "e057a2b057900e7535b469eba041f4d1a7668a21852e47ac3d03418540589816"
+  }
+}

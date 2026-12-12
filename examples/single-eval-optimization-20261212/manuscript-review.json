@@ -1,0 +1,13 @@
+{
+  "manuscript": "PUPSI_Masked_Reviewed_Final/main.tex",
+  "sha256": "6b2e43c02dd320839c254cfaf22f1ae11c89842348d4431602be0923f4d2aef7",
+  "reviewed_operations": [
+    "Poly",
+    "Refresh",
+    "Match",
+    "ordered update workflow",
+    "incremental merge"
+  ],
+  "initialization_variant": "native RR22 plus full encrypted cache exchange replaces cloud d=0",
+  "privacy_proof_scope": "functional and algebra regression checks; no independent cryptographic audit or partition-composition proof"
+}

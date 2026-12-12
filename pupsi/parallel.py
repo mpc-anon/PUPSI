@@ -180,18 +180,26 @@ class LocalWorkers:
                               for i in range(0, len(values), 8)]).result()
 
     def evaluate_and_mask(self, pk, polynomials, alphas, masks, q, encrypted_masks=None):
+        if not len(polynomials) == len(alphas) == len(masks):
+            raise ValueError('evaluation batch length mismatch')
+        if encrypted_masks is not None and len(encrypted_masks) != len(masks):
+            raise ValueError('encrypted mask batch length mismatch')
         pending = []
         for coefficients, alpha in zip(polynomials, alphas):
             power, pairs = 1, []
             for c in coefficients:
                 pairs.append((c, power))
                 power = power * alpha % q
+            # A sole process gains no parallelism from splitting a polynomial.
+            # One joint product shares window squarings across all coefficients.
+            # Worker pools retain their task granularity for actual parallelism.
+            chunk = self.evaluate_chunk if self.pool else max(1, len(pairs))
             if self.pool and self.resident_keys:
-                jobs = [self.submit('evaluate_terms_resident', (pk.n, pairs[i:i + self.evaluate_chunk]))
-                        for i in range(0, len(pairs), self.evaluate_chunk)]
+                jobs = [self.submit('evaluate_terms_resident', (pk.n, pairs[i:i + chunk]))
+                        for i in range(0, len(pairs), chunk)]
             else:
-                jobs = [self.submit('evaluate_terms', (pk.n2, pairs[i:i + self.evaluate_chunk]))
-                        for i in range(0, len(pairs), self.evaluate_chunk)]
+                jobs = [self.submit('evaluate_terms', (pk.n2, pairs[i:i + chunk]))
+                        for i in range(0, len(pairs), chunk)]
             pending.append(Pending(self, jobs, flatten=False))
         if encrypted_masks is None:
             encrypted_masks = self.encrypt_async(pk, masks).result()

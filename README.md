@@ -6,6 +6,8 @@ Current default update totals are **4, 8, 16, 32 and 64 per party** (equal delet
 
 Current English performance reports:
 
+- [Experiment plan, accounting, protocol mapping and optimization priorities](docs/EXPERIMENT_PLAN.md)
+- [Single-process algorithm optimization: measured before/after](examples/single-eval-optimization-20261212/report.md)
 - [Single-process partition measurements and ideal sixteen-partition model](docs/SINGLE_PARTITION_MODEL.md)
 - [Measured local results and clearly labeled parallel projections](examples/single-partition-20261212/report.md)
 - [Current small updates (4–64) versus full RR22 reruns](examples/small-updates-vs-rr22-20261211/rr22-comparison.md)
