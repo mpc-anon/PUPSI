@@ -31,7 +31,8 @@ class RR22Tests(unittest.TestCase):
                evaluate_chunk=16,inline_decrypt_limit=1,resident_keys=True,
                precompute_updates=True,pipeline_updates=True,randomizer_cache_buckets=0,
                network='loopback',initial_psi='rr22',rr22_binary=os.environ['PUPSI_RR22_BINARY'],
-               rr22_ssp=40,rr22_threads=2,parallel_initial_buckets=True,initial_cache_offline=True)
+               rr22_ssp=40,rr22_threads=2,parallel_initial_buckets=True,initial_cache_offline=True,
+               initial_cache_batch=1)
         with tempfile.TemporaryDirectory() as temporary:
             target=Path(temporary)/'run'
             result=execute(target,s,r,c,timeout=120)

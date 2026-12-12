@@ -31,3 +31,11 @@ Use a separate clone at commit `81045ab288450d8ef2780b5f1745fa7b25ca3478` or the
 The local cleanup also created an external ZIP of the entire tracked pre-cleanup tree and a per-file SHA256 removal manifest. These backup files are outside the main repository; historical access does not depend on checking them into the curated tree.
 
 Current selected reports and logs remain under examples. All pupsi protocol modules, tests, the native RR22 bridge, pinned upstream archives and dependency licenses were retained. No private keys, OT tapes or credentials are part of the archive.
+
+## Superseded LAN-only partition report
+
+The earlier single-partition-20261212 folder was replaced in the main tree by
+latest-network-20261212, which measures the latest code under both LAN and
+WAN200. The [original LAN-only report and source](https://github.com/mpc-anon/PUPSI/tree/50efeda68136e0dd62fe63cc540628e40a078ac4/examples/single-partition-20261212)
+remain in Git history. The refresh also exports a local ZIP of the superseded
+report before removal. Its measurements are preserved, not relabeled as new.

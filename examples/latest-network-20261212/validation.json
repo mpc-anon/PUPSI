@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "states_verified": 124,
+  "measured_target_rounds": 60,
+  "actual_inverse_rounds": 60,
+  "unit_tests_passed": 34,
+  "host_and_docker_analysis_identical": true,
+  "measured_profiles": [
+    "LAN",
+    "WAN200"
+  ],
+  "actual_local_initial_sizes_per_party": [
+    16384,
+    65536
+  ],
+  "arithmetic_processes_per_party": 1,
+  "initial_cache_batch": 256,
+  "global_partition_count_assumed": 16,
+  "global_execution_measured": false,
+  "application_bytes_not_TCP_packet_bytes": true,
+  "clean_repository_docker_build_passed": true,
+  "rebuilt_image_unit_tests_passed": 34,
+  "retained_markdown_links_valid": true
+}

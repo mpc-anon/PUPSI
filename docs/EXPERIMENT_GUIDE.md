@@ -17,15 +17,27 @@ be new. The default image entrypoint is python3 and its source is at /app.
 NET_ADMIN configures only the isolated container's loopback LAN profile:
 0.2 ms target RTT and 1 Gbit/s. Shaping failure aborts the run.
 
-## One measured partition, one arithmetic process per owner
+## Latest measured LAN/WAN profile: one arithmetic process per owner
 
 Start with `--sizes 4096` for a small functional/performance sample. To repeat
 the recorded local sizes used in the sixteen-way projection:
 
 ```powershell
-docker run --rm --cap-add NET_ADMIN --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/single_partition_model.py --sizes 16384 65536 --output /results/partition-NEW
+docker run --rm --cap-add NET_ADMIN --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/single_partition_model.py --network LAN --initial-cache-batch 256 --sizes 16384 65536 --output /results/partition-NEW
 docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/analyze_single_partition.py --suite /results/partition-NEW --output /results/partition-NEW/analysis
 ```
+
+Repeat with `--network WAN200` and fresh output/analysis directories. WAN200
+uses 80 ms target RTT and 200 Mbit/s. Once both suites pass their analyzers:
+
+```powershell
+docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/analyze_network_profiles.py --suites /results/partition-LAN /results/partition-WAN200 --output /results/network-report
+```
+
+Replace the example paths with the actual completed suite directories.
+Initial cached ciphertexts are transferred in public batches of 256 buckets,
+independent of arithmetic worker count, to amortize network round trips.
+Every ciphertext and final partial batch is retained.
 
 This is a real local RR22/caches/update run, with no cloud and no preset O0.
 The two owners execute concurrently, each with one arithmetic process and

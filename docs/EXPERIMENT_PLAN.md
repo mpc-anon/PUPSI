@@ -12,6 +12,8 @@ party**; if both parties make u changes, the combined workload is 2u.
 The sender and receiver execute concurrently. Do not divide their observed
 wall time by two. For each round report the slower owner, bidirectional
 sent bytes, and stage timings. MB means 10^6 bytes.
+The byte counter covers serialized application frames and native RR22
+stream traffic; it excludes TCP/IP headers, ACK packets and retransmissions.
 
 ## Stages and accounting
 
@@ -109,6 +111,29 @@ Local times include communication. Shared-link contention and global
 coordination are excluded from the ideal reference. Initial exchange
 traffic is large and must obey the shared physical link's bandwidth.
 Initial/precompute timings and update timings must remain separate.
+
+### LAN and WAN measurements with the latest code
+
+The current refresh runs the two recorded local sizes under LAN (0.2 ms
+target RTT, 1000 Mbit/s) and WAN200 (80 ms target RTT, 200 Mbit/s). Each
+profile has a separate full precomputation, real RR22/cache d=0 and real
+update history. Network shaping is actually applied inside each container
+and checked with RTT/payload probes. Suites run sequentially to avoid
+cross-suite CPU contention. Inputs are identical across profiles; fresh
+keys and public hash randomness are used in each suite.
+
+All stages use the latest full-polynomial evaluation and bucket grouping.
+Prepared initial caches are transferred in public batches of 256 buckets,
+independent of the single arithmetic process. This amortizes network round
+trips without omitting ciphertexts or changing bucket contents. The final
+partial batch and all peer cache entries are checked. Precomputation and
+update accounting boundaries are unchanged. Randomizer pools remain off.
+
+Use scripts/analyze_network_profiles.py only after each suite passes
+scripts/analyze_single_partition.py. Keep measured LAN/WAN local results
+and ideal sixteen-partition estimates in separate report sections. A WAN
+profile changes elapsed latency; it does not justify multiplying the
+application byte count by a bandwidth or delay factor.
 
 ## Controlled workload and correctness gates
 

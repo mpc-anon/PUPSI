@@ -1,0 +1,81 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.rr22
+#1 transferring dockerfile: 1.70kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for registry-1.docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#2 DONE 0.1s
+
+#3 [internal] load metadata for ghcr.io/qqqqyyy/fastupsi@sha256:47610af00af65d354f8523305ab8bb61649d53bece2fcc7b989ce9c2f94da586
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 86B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 153.47kB 0.0s done
+#5 DONE 0.0s
+
+#6 [python_dependencies 1/3] FROM registry-1.docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#6 resolve registry-1.docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c 0.0s done
+#6 DONE 0.0s
+
+#7 [native 1/8] FROM ghcr.io/qqqqyyy/fastupsi@sha256:47610af00af65d354f8523305ab8bb61649d53bece2fcc7b989ce9c2f94da586
+#7 resolve ghcr.io/qqqqyyy/fastupsi@sha256:47610af00af65d354f8523305ab8bb61649d53bece2fcc7b989ce9c2f94da586 0.0s done
+#7 DONE 0.0s
+
+#8 [native 4/8] RUN python3 /bridge/prepare.py
+#8 CACHED
+
+#9 [python_dependencies 2/3] COPY requirements.txt /requirements.txt
+#9 CACHED
+
+#10 [stage-2 1/5] COPY --from=python_dependencies /opt/pupsi-python /opt/pupsi-python
+#10 CACHED
+
+#11 [native 5/8] RUN cmake -S /home/fastupsi/libOTe -B /home/fastupsi/libOTe/out/build/linux -DENABLE_CIRCUITS=ON
+#11 CACHED
+
+#12 [python_dependencies 3/3] RUN pip install --no-cache-dir --target /opt/pupsi-python -r /requirements.txt
+#12 CACHED
+
+#13 [native 7/8] RUN cmake -S /opt/rr22-visa -B /opt/rr22-visa-build     -DCMAKE_BUILD_TYPE=Release -DFETCH_AUTO=OFF     -DlibOTe_DIR=/home/fastupsi/libOTe/out/build/linux     -Dcoproto_DIR=/home/fastupsi/libOTe/out/build/linux/coproto/coproto     -Dmacoro_DIR=/home/fastupsi/libOTe/out/build/linux/macoro/macoro     '-DCMAKE_PREFIX_PATH=/home/fastupsi/libOTe/out/build/linux;/home/fastupsi/libOTe/out/install/linux'     -DSPARSEHASH_INCLUDE_DIRS=/opt/sparsehash     -DVOLE_PSI_ENABLE_BOOST=ON -DVOLE_PSI_ENABLE_GMW=OFF     -DVOLE_PSI_ENABLE_CPSI=OFF -DVOLE_PSI_ENABLE_OPPRF=OFF     -DVOLE_PSI_ENABLE_BITPOLYMUL=OFF
+#13 CACHED
+
+#14 [native 6/8] RUN cmake --build /home/fastupsi/libOTe/out/build/linux --target libOTe -j 4
+#14 CACHED
+
+#15 [native 2/8] COPY native/vendor /vendor
+#15 CACHED
+
+#16 [native 8/8] RUN cmake --build /opt/rr22-visa-build --target pupsi_rr22 -j 4
+#16 CACHED
+
+#17 [native 3/8] COPY native/rr22 /bridge
+#17 CACHED
+
+#18 [stage-2 2/5] WORKDIR /app
+#18 CACHED
+
+#19 [stage-2 3/5] COPY pupsi ./pupsi
+#19 DONE 0.0s
+
+#20 [stage-2 4/5] COPY tests ./tests
+#20 DONE 0.0s
+
+#21 [stage-2 5/5] COPY scripts ./scripts
+#21 DONE 0.0s
+
+#22 exporting to image
+#22 exporting layers 0.1s done
+#22 exporting manifest sha256:7002f3d6e3259092812246036d59d7f95533366e0f1617df059628500be7a79d 0.0s done
+#22 exporting config sha256:534216c4e2d2febbc3e456b69e65ddb7da2d2ac5cb1d9a3cd6cac4b69ce7e8fe done
+#22 exporting attestation manifest sha256:3f6722abe28ae1142f332cc6c93b35abe4fafcae0f69a236f8516730ad7a8581 0.0s done
+#22 exporting manifest list sha256:57b559aa7e0963f08ed7ac49f81017aeb845ce970de833de4013b61c5cd3f2d2 done
+#22 naming to docker.io/library/pupsi:rr22-latest done
+#22 unpacking to docker.io/library/pupsi:rr22-latest 0.1s done
+#22 DONE 0.3s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/8jd5ehfbto2xpvd2q6lrjnmuo

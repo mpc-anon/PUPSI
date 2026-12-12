@@ -15,6 +15,14 @@ assumed global sizes 262,144 and 1,048,576 under sixteen equally sized
 partitions. A global size of 4,194,304 needs a further local 262,144
 measurement; this suite does not run it by default.
 
+## Latest LAN/WAN measurements
+
+The latest report uses both LAN (0.2 ms target RTT, 1000 Mbit/s) and
+WAN200 (80 ms target RTT, 200 Mbit/s), sequentially. Initial prepared-cache
+transfer uses batches of 256 buckets; arithmetic remains one process per
+owner. This replaces the earlier LAN-only numbers as the primary profile.
+See the [latest report](../examples/latest-network-20261212/report.md).
+
 ## Reproduce
 
 From the repository directory in PowerShell, build the pinned native image
@@ -22,9 +30,13 @@ as described in the README. Use a fresh results directory each run:
 
 ```powershell
 docker build -f Dockerfile.rr22 -t pupsi:rr22 .
-docker run --rm --cap-add NET_ADMIN --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/single_partition_model.py --sizes 16384 65536 --output /results/single-partition-NEW
+docker run --rm --cap-add NET_ADMIN --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/single_partition_model.py --network LAN --initial-cache-batch 256 --sizes 16384 65536 --output /results/single-partition-NEW
 docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/analyze_single_partition.py --suite /results/single-partition-NEW --output /results/single-partition-NEW/analysis
 ```
+
+Repeat the commands with `--network WAN200` and a new output directory.
+After analyzing both suites, merge them with `scripts/analyze_network_profiles.py
+--suites <LAN-directory> <WAN-directory> --output <report-directory>`.
 
 The container's NET_ADMIN capability is used to shape its own loopback
 interface for the LAN profile (0.2 ms target RTT, 1 Gbit/s). Initial local

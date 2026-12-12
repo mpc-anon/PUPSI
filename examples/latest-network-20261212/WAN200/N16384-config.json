@@ -5,10 +5,10 @@
   "delta": 100,
   "m": 1310,
   "days": 30,
-  "hash_seed": "7fc11bcb501e4724ca300c4b75f75754c0da18d0d782cb3c3acec5490525d3ea",
-  "peer_port": 37557,
-  "cloud_port": 33155,
-  "network": "LAN",
+  "hash_seed": "d6ba58e19cd45e9029bb64cc9cbebb59dd7143f5fb7ea8a572ec8cfc0099df7c",
+  "peer_port": 33751,
+  "cloud_port": 44599,
+  "network": "WAN200",
   "backend": "single-partition-single-arithmetic-process",
   "workers": 1,
   "precompute_updates": true,
@@ -24,9 +24,10 @@
   "bucket_expansion": 8,
   "initial_psi": "rr22",
   "rr22_binary": "/opt/rr22-visa-build/pupsi_rr22",
-  "rr22_port": 40181,
+  "rr22_port": 57023,
   "rr22_ssp": 44,
   "rr22_threads": 1,
   "parallel_initial_buckets": true,
-  "initial_cache_offline": true
+  "initial_cache_offline": true,
+  "initial_cache_batch": 256
 }

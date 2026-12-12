@@ -228,6 +228,9 @@ def check_parameters(config, keys):
     nmax, days, delta, m = (config[k] for k in ('nmax', 'days', 'delta', 'm'))
     if min(nmax, delta, m) <= 0 or days < 0:
         raise ValueError('invalid size bounds')
+    cache_batch = config.get('initial_cache_batch', 1)
+    if type(cache_batch) is not int or not 1 <= cache_batch <= 1024:
+        raise ValueError('initial cache exchange batch must be between 1 and 1024')
     expansion = config.get('bucket_expansion', 4)
     if type(expansion) is not int or expansion < 4:
         raise ValueError('bucket expansion must be an integer at least four')

@@ -1,0 +1,723 @@
+{
+  "scope": "REAL LOCAL LAN/WAN MEASUREMENTS; GLOBAL SIXTEEN-PARTITION VALUES ARE IDEALIZED ESTIMATES",
+  "network_evidence": [
+    {
+      "profile": "LAN",
+      "target_rtt_ms": 0.2,
+      "target_mbps": 1000,
+      "observed_rtt_ms_median": 0.34933949791593477,
+      "observed_rtt_ms_samples": [
+        0.36065800668438897,
+        0.3608900005929172,
+        0.5552189977606758,
+        0.4344469998613931,
+        0.3147060051560402,
+        0.371067006199155,
+        0.35819799813907593,
+        0.32957500661723316,
+        0.3404809976927936,
+        0.3398359986022115,
+        0.2904540015151724,
+        0.2715270020416938
+      ],
+      "payload_probe_bytes": 1048576,
+      "payload_probe_seconds": 0.01053758199850563,
+      "effective_payload_mbps_including_startup_and_ack": 796.0657389133121,
+      "tc_qdisc": [
+        {
+          "kind": "netem",
+          "handle": "802b:",
+          "root": true,
+          "refcnt": 2,
+          "options": {
+            "limit": 100000,
+            "delay": {
+              "delay": 9.9e-05,
+              "jitter": 0,
+              "correlation": 0
+            },
+            "rate": {
+              "rate": 125000000,
+              "packetoverhead": 0,
+              "cellsize": 0,
+              "celloverhead": 0
+            },
+            "ecn": false,
+            "gap": 0
+          }
+        }
+      ],
+      "note": "Probe excluded from protocol timing. Effective throughput includes TCP startup and final RTT."
+    },
+    {
+      "profile": "WAN200",
+      "target_rtt_ms": 80,
+      "target_mbps": 200,
+      "observed_rtt_ms_median": 80.51543750116252,
+      "observed_rtt_ms_samples": [
+        80.64600799843902,
+        80.37482999498025,
+        80.49483899958432,
+        80.53603600274073,
+        80.44086099835113,
+        80.39142599591287,
+        80.66296100150794,
+        80.25828700192505,
+        80.5955370014999,
+        80.5392030015355,
+        80.43842599727213,
+        80.59543700073846
+      ],
+      "payload_probe_bytes": 1048576,
+      "payload_probe_seconds": 0.5096876630050247,
+      "effective_payload_mbps_including_startup_and_ack": 16.458330481342852,
+      "tc_qdisc": [
+        {
+          "kind": "netem",
+          "handle": "802c:",
+          "root": true,
+          "refcnt": 2,
+          "options": {
+            "limit": 100000,
+            "delay": {
+              "delay": 0.04,
+              "jitter": 0,
+              "correlation": 0
+            },
+            "rate": {
+              "rate": 25000000,
+              "packetoverhead": 0,
+              "cellsize": 0,
+              "celloverhead": 0
+            },
+            "ecn": false,
+            "gap": 0
+          }
+        }
+      ],
+      "note": "Probe excluded from protocol timing. Effective throughput includes TCP startup and final RTT."
+    }
+  ],
+  "measured_stages": [
+    {
+      "partition_N_per_party": 16384,
+      "m_per_partition": 1310,
+      "network_profile": "LAN",
+      "precomputation_seconds": 86.76873836299637,
+      "precomputation_MB": 0.022873,
+      "d0_seconds": 1.7817240160002257,
+      "d0_MB": 95.294832,
+      "RR22_core_seconds": 0.025445306
+    },
+    {
+      "partition_N_per_party": 65536,
+      "m_per_partition": 5242,
+      "network_profile": "LAN",
+      "precomputation_seconds": 385.33822290000535,
+      "precomputation_MB": 0.022873,
+      "d0_seconds": 6.928073625997058,
+      "d0_MB": 380.477238,
+      "RR22_core_seconds": 0.077258581
+    },
+    {
+      "partition_N_per_party": 16384,
+      "m_per_partition": 1310,
+      "network_profile": "WAN200",
+      "precomputation_seconds": 97.40168189100223,
+      "precomputation_MB": 0.022873,
+      "d0_seconds": 8.636130415005027,
+      "d0_MB": 95.296212,
+      "RR22_core_seconds": 1.109332126
+    },
+    {
+      "partition_N_per_party": 65536,
+      "m_per_partition": 5242,
+      "network_profile": "WAN200",
+      "precomputation_seconds": 408.1779136699988,
+      "precomputation_MB": 0.022873,
+      "d0_seconds": 29.00392408100015,
+      "d0_MB": 380.502394,
+      "RR22_core_seconds": 1.565792674
+    }
+  ],
+  "measured_updates": [
+    {
+      "network_profile": "LAN",
+      "partition_N_per_party": 16384,
+      "case": "idle",
+      "seconds": 0.0009818910014776823,
+      "MB": 9.4e-05,
+      "samples_seconds": [
+        0.0006788120008422993,
+        0.0009383760043419898,
+        0.001328484999248758
+      ]
+    },
+    {
+      "network_profile": "LAN",
+      "partition_N_per_party": 16384,
+      "case": "add1",
+      "seconds": 0.11567454999991848,
+      "MB": 0.298389,
+      "samples_seconds": [
+        0.11646035499870777,
+        0.11420472199824871,
+        0.11635857300279895
+      ]
+    },
+    {
+      "network_profile": "LAN",
+      "partition_N_per_party": 16384,
+      "case": "delete1",
+      "seconds": 0.09472783100257705,
+      "MB": 0.18559466666666666,
+      "samples_seconds": [
+        0.09115543200459797,
+        0.10139964800328016,
+        0.09162841299985303
+      ]
+    },
+    {
+      "network_profile": "LAN",
+      "partition_N_per_party": 16384,
+      "case": "mixed2",
+      "seconds": 0.212905847998627,
+      "MB": 0.4838826666666667,
+      "samples_seconds": [
+        0.22613846500462387,
+        0.2074838889966486,
+        0.20509518999460852
+      ]
+    },
+    {
+      "network_profile": "LAN",
+      "partition_N_per_party": 16384,
+      "case": "mixed4",
+      "seconds": 0.4106989013331865,
+      "MB": 0.9453433333333333,
+      "samples_seconds": [
+        0.409511546997237,
+        0.41759844600164797,
+        0.4049867110006744
+      ]
+    },
+    {
+      "network_profile": "LAN",
+      "partition_N_per_party": 65536,
+      "case": "idle",
+      "seconds": 0.0012091326667966011,
+      "MB": 9.4e-05,
+      "samples_seconds": [
+        0.0008611250013927929,
+        0.0009231599979102612,
+        0.0018431130010867491
+      ]
+    },
+    {
+      "network_profile": "LAN",
+      "partition_N_per_party": 65536,
+      "case": "add1",
+      "seconds": 0.11639137700452314,
+      "MB": 0.2983863333333333,
+      "samples_seconds": [
+        0.1137687190057477,
+        0.12012960500578629,
+        0.11527580700203544
+      ]
+    },
+    {
+      "network_profile": "LAN",
+      "partition_N_per_party": 65536,
+      "case": "delete1",
+      "seconds": 0.08929733633461485,
+      "MB": 0.185601,
+      "samples_seconds": [
+        0.08734010099578882,
+        0.08797087100538192,
+        0.09258103700267384
+      ]
+    },
+    {
+      "network_profile": "LAN",
+      "partition_N_per_party": 65536,
+      "case": "mixed2",
+      "seconds": 0.19988932066432122,
+      "MB": 0.4838926666666667,
+      "samples_seconds": [
+        0.19775336799648358,
+        0.2013232280005468,
+        0.2005913659959333
+      ]
+    },
+    {
+      "network_profile": "LAN",
+      "partition_N_per_party": 65536,
+      "case": "mixed4",
+      "seconds": 0.41992617399955634,
+      "MB": 0.9453676666666666,
+      "samples_seconds": [
+        0.4736666989992955,
+        0.39121808799973223,
+        0.3948937349996413
+      ]
+    },
+    {
+      "network_profile": "WAN200",
+      "partition_N_per_party": 16384,
+      "case": "idle",
+      "seconds": 0.16190455133619253,
+      "MB": 9.4e-05,
+      "samples_seconds": [
+        0.16199263000453357,
+        0.16144855200400343,
+        0.16227247200004058
+      ]
+    },
+    {
+      "network_profile": "WAN200",
+      "partition_N_per_party": 16384,
+      "case": "add1",
+      "seconds": 0.6145080743347838,
+      "MB": 0.2983886666666667,
+      "samples_seconds": [
+        0.6054854940011865,
+        0.6235106919993996,
+        0.6145280370037653
+      ]
+    },
+    {
+      "network_profile": "WAN200",
+      "partition_N_per_party": 16384,
+      "case": "delete1",
+      "seconds": 0.4293390583334258,
+      "MB": 0.18558866666666668,
+      "samples_seconds": [
+        0.42865721600537654,
+        0.43545076200098265,
+        0.42390919699391816
+      ]
+    },
+    {
+      "network_profile": "WAN200",
+      "partition_N_per_party": 16384,
+      "case": "mixed2",
+      "seconds": 0.883677986334078,
+      "MB": 0.48389366666666667,
+      "samples_seconds": [
+        0.8791797160010901,
+        0.8885297759989044,
+        0.8833244670022395
+      ]
+    },
+    {
+      "network_profile": "WAN200",
+      "partition_N_per_party": 16384,
+      "case": "mixed4",
+      "seconds": 1.0826429506681354,
+      "MB": 0.9453616666666667,
+      "samples_seconds": [
+        1.1014275100023951,
+        1.0896715380004025,
+        1.0568298040016089
+      ]
+    },
+    {
+      "network_profile": "WAN200",
+      "partition_N_per_party": 65536,
+      "case": "idle",
+      "seconds": 0.1620821883334429,
+      "MB": 9.4e-05,
+      "samples_seconds": [
+        0.16157724799995776,
+        0.16146790699713165,
+        0.1632014100032393
+      ]
+    },
+    {
+      "network_profile": "WAN200",
+      "partition_N_per_party": 65536,
+      "case": "add1",
+      "seconds": 0.6305834346664293,
+      "MB": 0.298401,
+      "samples_seconds": [
+        0.6229268030001549,
+        0.6392866869937279,
+        0.6295368140054052
+      ]
+    },
+    {
+      "network_profile": "WAN200",
+      "partition_N_per_party": 65536,
+      "case": "delete1",
+      "seconds": 0.4191730173382287,
+      "MB": 0.18560566666666667,
+      "samples_seconds": [
+        0.4136605150051764,
+        0.41683034100424265,
+        0.4270281960052671
+      ]
+    },
+    {
+      "network_profile": "WAN200",
+      "partition_N_per_party": 65536,
+      "case": "mixed2",
+      "seconds": 0.872846569000103,
+      "MB": 0.4839003333333333,
+      "samples_seconds": [
+        0.8735175370020443,
+        0.8721113610008615,
+        0.8729108089974034
+      ]
+    },
+    {
+      "network_profile": "WAN200",
+      "partition_N_per_party": 65536,
+      "case": "mixed4",
+      "seconds": 1.1159750966665645,
+      "MB": 0.9453816666666667,
+      "samples_seconds": [
+        1.182844342001772,
+        1.0946436079975683,
+        1.0704373400003533
+      ]
+    }
+  ],
+  "ideal_initial_projections": [
+    {
+      "network_profile": "LAN",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 262144,
+      "ideal_precomputation_reference_seconds": 86.76873836299637,
+      "estimated_global_precomputation_MB": 0.365968,
+      "ideal_online_d0_reference_seconds": 1.7817240160002257,
+      "estimated_global_d0_MB": 1524.717312,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 6.098869248
+    },
+    {
+      "network_profile": "LAN",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 1048576,
+      "ideal_precomputation_reference_seconds": 385.33822290000535,
+      "estimated_global_precomputation_MB": 0.365968,
+      "ideal_online_d0_reference_seconds": 6.928073625997058,
+      "estimated_global_d0_MB": 6087.635808,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 24.350543232
+    },
+    {
+      "network_profile": "WAN200",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 262144,
+      "ideal_precomputation_reference_seconds": 97.40168189100223,
+      "estimated_global_precomputation_MB": 0.365968,
+      "ideal_online_d0_reference_seconds": 8.636130415005027,
+      "estimated_global_d0_MB": 1524.739392,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 30.49478784
+    },
+    {
+      "network_profile": "WAN200",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 1048576,
+      "ideal_precomputation_reference_seconds": 408.1779136699988,
+      "estimated_global_precomputation_MB": 0.365968,
+      "ideal_online_d0_reference_seconds": 29.00392408100015,
+      "estimated_global_d0_MB": 6088.038304,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 121.76076608
+    }
+  ],
+  "ideal_update_projections": [
+    {
+      "network_profile": "LAN",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 262144,
+      "global_total_changes_per_party": 4,
+      "partition_allocation": {
+        "add1": 2,
+        "delete1": 2,
+        "idle": 12
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.11567454999991848,
+      "estimated_global_MB": 0.9690953333333333,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.003876381333333333,
+      "aggregate_bucket_count": 20960
+    },
+    {
+      "network_profile": "LAN",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 262144,
+      "global_total_changes_per_party": 8,
+      "partition_allocation": {
+        "add1": 4,
+        "delete1": 4,
+        "idle": 8
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.11567454999991848,
+      "estimated_global_MB": 1.9366866666666667,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.007746746666666667,
+      "aggregate_bucket_count": 20960
+    },
+    {
+      "network_profile": "LAN",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 262144,
+      "global_total_changes_per_party": 16,
+      "partition_allocation": {
+        "add1": 8,
+        "delete1": 8
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.11567454999991848,
+      "estimated_global_MB": 3.8718693333333336,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.015487477333333334,
+      "aggregate_bucket_count": 20960
+    },
+    {
+      "network_profile": "LAN",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 262144,
+      "global_total_changes_per_party": 32,
+      "partition_allocation": {
+        "mixed2": 16
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.212905847998627,
+      "estimated_global_MB": 7.742122666666667,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.030968490666666668,
+      "aggregate_bucket_count": 20960
+    },
+    {
+      "network_profile": "LAN",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 262144,
+      "global_total_changes_per_party": 64,
+      "partition_allocation": {
+        "mixed4": 16
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.4106989013331865,
+      "estimated_global_MB": 15.125493333333333,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.060501973333333334,
+      "aggregate_bucket_count": 20960
+    },
+    {
+      "network_profile": "LAN",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 1048576,
+      "global_total_changes_per_party": 4,
+      "partition_allocation": {
+        "add1": 2,
+        "delete1": 2,
+        "idle": 12
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.11639137700452314,
+      "estimated_global_MB": 0.9691026666666666,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.003876410666666666,
+      "aggregate_bucket_count": 83872
+    },
+    {
+      "network_profile": "LAN",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 1048576,
+      "global_total_changes_per_party": 8,
+      "partition_allocation": {
+        "add1": 4,
+        "delete1": 4,
+        "idle": 8
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.11639137700452314,
+      "estimated_global_MB": 1.9367013333333332,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.007746805333333333,
+      "aggregate_bucket_count": 83872
+    },
+    {
+      "network_profile": "LAN",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 1048576,
+      "global_total_changes_per_party": 16,
+      "partition_allocation": {
+        "add1": 8,
+        "delete1": 8
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.11639137700452314,
+      "estimated_global_MB": 3.8718986666666666,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.015487594666666667,
+      "aggregate_bucket_count": 83872
+    },
+    {
+      "network_profile": "LAN",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 1048576,
+      "global_total_changes_per_party": 32,
+      "partition_allocation": {
+        "mixed2": 16
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.19988932066432122,
+      "estimated_global_MB": 7.742282666666667,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.030969130666666667,
+      "aggregate_bucket_count": 83872
+    },
+    {
+      "network_profile": "LAN",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 1048576,
+      "global_total_changes_per_party": 64,
+      "partition_allocation": {
+        "mixed4": 16
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.41992617399955634,
+      "estimated_global_MB": 15.125882666666666,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.060503530666666666,
+      "aggregate_bucket_count": 83872
+    },
+    {
+      "network_profile": "WAN200",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 262144,
+      "global_total_changes_per_party": 4,
+      "partition_allocation": {
+        "add1": 2,
+        "delete1": 2,
+        "idle": 12
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.6145080743347838,
+      "estimated_global_MB": 0.9690826666666668,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.019381653333333335,
+      "aggregate_bucket_count": 20960
+    },
+    {
+      "network_profile": "WAN200",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 262144,
+      "global_total_changes_per_party": 8,
+      "partition_allocation": {
+        "add1": 4,
+        "delete1": 4,
+        "idle": 8
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.6145080743347838,
+      "estimated_global_MB": 1.9366613333333336,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.03873322666666667,
+      "aggregate_bucket_count": 20960
+    },
+    {
+      "network_profile": "WAN200",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 262144,
+      "global_total_changes_per_party": 16,
+      "partition_allocation": {
+        "add1": 8,
+        "delete1": 8
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.6145080743347838,
+      "estimated_global_MB": 3.871818666666667,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.07743637333333334,
+      "aggregate_bucket_count": 20960
+    },
+    {
+      "network_profile": "WAN200",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 262144,
+      "global_total_changes_per_party": 32,
+      "partition_allocation": {
+        "mixed2": 16
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.883677986334078,
+      "estimated_global_MB": 7.742298666666667,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.15484597333333333,
+      "aggregate_bucket_count": 20960
+    },
+    {
+      "network_profile": "WAN200",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 262144,
+      "global_total_changes_per_party": 64,
+      "partition_allocation": {
+        "mixed4": 16
+      },
+      "ideal_balanced_elapsed_reference_seconds": 1.0826429506681354,
+      "estimated_global_MB": 15.125786666666666,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.3025157333333333,
+      "aggregate_bucket_count": 20960
+    },
+    {
+      "network_profile": "WAN200",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 1048576,
+      "global_total_changes_per_party": 4,
+      "partition_allocation": {
+        "add1": 2,
+        "delete1": 2,
+        "idle": 12
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.6305834346664293,
+      "estimated_global_MB": 0.9691413333333334,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.01938282666666667,
+      "aggregate_bucket_count": 83872
+    },
+    {
+      "network_profile": "WAN200",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 1048576,
+      "global_total_changes_per_party": 8,
+      "partition_allocation": {
+        "add1": 4,
+        "delete1": 4,
+        "idle": 8
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.6305834346664293,
+      "estimated_global_MB": 1.9367786666666669,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.038735573333333335,
+      "aggregate_bucket_count": 83872
+    },
+    {
+      "network_profile": "WAN200",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 1048576,
+      "global_total_changes_per_party": 16,
+      "partition_allocation": {
+        "add1": 8,
+        "delete1": 8
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.6305834346664293,
+      "estimated_global_MB": 3.8720533333333336,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.07744106666666667,
+      "aggregate_bucket_count": 83872
+    },
+    {
+      "network_profile": "WAN200",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 1048576,
+      "global_total_changes_per_party": 32,
+      "partition_allocation": {
+        "mixed2": 16
+      },
+      "ideal_balanced_elapsed_reference_seconds": 0.872846569000103,
+      "estimated_global_MB": 7.742405333333333,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.15484810666666665,
+      "aggregate_bucket_count": 83872
+    },
+    {
+      "network_profile": "WAN200",
+      "label": "IDEALIZED PROJECTION, NOT MEASURED GLOBAL EXECUTION",
+      "global_N_per_party": 1048576,
+      "global_total_changes_per_party": 64,
+      "partition_allocation": {
+        "mixed4": 16
+      },
+      "ideal_balanced_elapsed_reference_seconds": 1.1159750966665645,
+      "estimated_global_MB": 15.126106666666667,
+      "full_duplex_profile_aggregate_payload_lower_bound_seconds": 0.30252213333333333,
+      "aggregate_bucket_count": 83872
+    }
+  ],
+  "source_sha256": {
+    "channel.py": "36b4465c17a3ccc56a88d6c31a4268c610f68171ecf43297dcd5ca7bf3205e27",
+    "crypto.py": "6df2a61c04c5af24e1a95acd3aa32009ba3e70cd1b8d9802e428cf1dda3d44ef",
+    "experiment.py": "5e2b7e3630aa2081399adf005568d0d82b49faff204cbca1da95a722495b0626",
+    "network.py": "30b8afcb827f5c38dc0f09c39f73ff40183bea1b2b215eaa41020fbb52581668",
+    "paperbench.py": "0b875c5fbc5c981054442ff68efa4196eedd10ff4cf42d4afc531a9ffadb15f0",
+    "parallel.py": "f0f77ca1ef863fdc0ddb9fdb6d8a052ba395609b6c5a26da308395e431ac4e7d",
+    "private.py": "8fbe2506abe861d68c185a84896a37da630fcd41d299d00ad8f5f7fcf138b4ea",
+    "randomizers.py": "991a1f495ed89ae7fec375a11b2d01cb5a739142076ff267e2ee593ee5a873f9",
+    "role.py": "8f2aa928bd4587959d68b3174998bffe917b279f112cdf93094400ab37050633",
+    "rr22.py": "1401ad16402f4ade91e1b8ecc6f7061410a69f6bc3c3d1ca77d170b6eab9b3fc",
+    "__init__.py": "e057a2b057900e7535b469eba041f4d1a7668a21852e47ac3d03418540589816"
+  },
+  "correct_states": 124
+}

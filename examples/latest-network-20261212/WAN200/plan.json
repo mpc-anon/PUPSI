@@ -15,6 +15,7 @@
     "preset_initial_state": false,
     "initial_cache_offline": true,
     "parallel_initial_buckets": true,
+    "initial_cache_batch": 256,
     "days": 30,
     "delta": 100,
     "bucket_expansion": 8,
@@ -26,8 +27,8 @@
     "precompute_updates": true,
     "pipeline_updates": true,
     "randomizer_cache_buckets": 0,
-    "hash_seed": "7fc11bcb501e4724ca300c4b75f75754c0da18d0d782cb3c3acec5490525d3ea",
-    "network": "LAN",
+    "hash_seed": "d6ba58e19cd45e9029bb64cc9cbebb59dd7143f5fb7ea8a572ec8cfc0099df7c",
+    "network": "WAN200",
     "backend": "single-partition-single-arithmetic-process"
   },
   "labels": [
@@ -258,14 +259,14 @@
   "statistical_note": "Local RR22 SSP44 reserves four union-bound bits for sixteen instances targeting SSP40. This does not establish a composition proof or 128-bit security.",
   "source_sha256": {
     "channel.py": "36b4465c17a3ccc56a88d6c31a4268c610f68171ecf43297dcd5ca7bf3205e27",
-    "crypto.py": "30ebfa67c21d4776d998919ecef5c6f17c5cbda019d6a6da64b11db679672be9",
-    "experiment.py": "3ff0d708428c9daaf9bb326d18bda012464620a25197ee8edb1db6f7ab690d11",
+    "crypto.py": "6df2a61c04c5af24e1a95acd3aa32009ba3e70cd1b8d9802e428cf1dda3d44ef",
+    "experiment.py": "5e2b7e3630aa2081399adf005568d0d82b49faff204cbca1da95a722495b0626",
     "network.py": "30b8afcb827f5c38dc0f09c39f73ff40183bea1b2b215eaa41020fbb52581668",
     "paperbench.py": "0b875c5fbc5c981054442ff68efa4196eedd10ff4cf42d4afc531a9ffadb15f0",
-    "parallel.py": "99662971fb1703896e367c0752925ae1e3cfbbf057f148d2a0c2beeb30a2b3be",
+    "parallel.py": "f0f77ca1ef863fdc0ddb9fdb6d8a052ba395609b6c5a26da308395e431ac4e7d",
     "private.py": "8fbe2506abe861d68c185a84896a37da630fcd41d299d00ad8f5f7fcf138b4ea",
     "randomizers.py": "991a1f495ed89ae7fec375a11b2d01cb5a739142076ff267e2ee593ee5a873f9",
-    "role.py": "8d5b4dc593bcd82923a46e06241ffdcca104d34508a0e2c8020e7d9c87b5c4b8",
+    "role.py": "8f2aa928bd4587959d68b3174998bffe917b279f112cdf93094400ab37050633",
     "rr22.py": "1401ad16402f4ade91e1b8ecc6f7061410a69f6bc3c3d1ca77d170b6eab9b3fc",
     "__init__.py": "e057a2b057900e7535b469eba041f4d1a7668a21852e47ac3d03418540589816"
   }

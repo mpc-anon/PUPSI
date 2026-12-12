@@ -23,7 +23,11 @@ def history(n,role):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',required=True)
-    p.add_argument('--sizes',type=int,nargs='+',default=[16384,65536]);args=p.parse_args()
+    p.add_argument('--sizes',type=int,nargs='+',default=[16384,65536])
+    p.add_argument('--network',choices=sorted(PROFILES),default='LAN')
+    p.add_argument('--initial-cache-batch',type=int,default=256)
+    args=p.parse_args()
+    if not 1<=args.initial_cache_batch<=1024:p.error('--initial-cache-batch must be between 1 and 1024')
     root=Path(args.output);root.mkdir(parents=True,exist_ok=False)
     inputs={};hashes={}
     for n in args.sizes:
@@ -34,9 +38,10 @@ def main():
     c=dict(security_bits=128,paillier_bits=1024,experimental_legacy_paillier=True,
            initial_psi='rr22',rr22_binary='/opt/rr22-visa-build/pupsi_rr22',rr22_ssp=44,rr22_threads=1,
            preset_initial_state=False,initial_cache_offline=True,parallel_initial_buckets=True,
+           initial_cache_batch=args.initial_cache_batch,
            days=len(labels),delta=100,bucket_expansion=8,workers=1,resident_keys=True,
            encrypt_chunk=16,evaluate_chunk=16,inline_decrypt_limit=1,precompute_updates=True,
-           pipeline_updates=True,randomizer_cache_buckets=0,hash_seed=secrets.token_hex(32),network='LAN',
+           pipeline_updates=True,randomizer_cache_buckets=0,hash_seed=secrets.token_hex(32),network=args.network,
            backend='single-partition-single-arithmetic-process')
     plan={'scope':'Only ONE partition is measured. Any sixteen-partition numbers are idealized projections, not global experimental results.',
           'sizes':args.sizes,'config':c,'labels':labels,'input_sha256':hashes,
@@ -44,9 +49,9 @@ def main():
           'statistical_note':'Local RR22 SSP44 reserves four union-bound bits for sixteen instances targeting SSP40. This does not establish a composition proof or 128-bit security.',
           'source_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(pupsi.__file__).parent.glob('*.py')}}
     (root/'plan.json').write_text(json.dumps(plan,indent=2))
-    delay,rate,_,_=PROFILES['LAN'];subprocess.run(['tc','qdisc','add','dev','lo','root','netem','delay',delay,'rate',rate,'limit','100000'],check=True)
+    delay,rate,_,_=PROFILES[args.network];subprocess.run(['tc','qdisc','add','dev','lo','root','netem','delay',delay,'rate',rate,'limit','100000'],check=True)
     try:
-        network=probe('LAN');(root/'network.json').write_text(json.dumps(network,indent=2))
+        network=probe(args.network);(root/'network.json').write_text(json.dumps(network,indent=2))
         for n,hs in inputs.items():
             print(f'START SINGLE PARTITION N={n}, arithmetic workers=1/party, RR22 threads=1',flush=True)
             nmax=n+1;cfg={**c,'nmax':nmax,'m':8*nmax//100,'network_evidence':network}

@@ -250,6 +250,10 @@ class Owner:
             # Every peer cache bucket is genuinely encrypted and exchanged.
             phase_start = time.perf_counter()
             batch = 2*config.get('workers',1) if config.get('parallel_initial_buckets',False) else 8
+            if offline_entries is not None:
+                # Prepared ciphertexts need no arithmetic scheduling. Amortize
+                # network round trips independently of the arithmetic pool size.
+                batch = config.get('initial_cache_batch', batch)
             for first in range(0, config['m'], batch):
                 indices = list(range(first, min(first + batch, config['m'])))
                 if offline_entries is not None:
