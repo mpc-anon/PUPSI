@@ -15,6 +15,12 @@ sent bytes, and stage timings. MB means 10^6 bytes.
 
 ## Stages and accounting
 
+| Stage | Time boundary | Communication boundary | Counted again in d>=1? |
+|---|---|---|---|
+| Precomputation | Initial bucket construction, polynomial generation, initial coefficient encryption, key generation and primitive setup, ending at the precompute barrier | Public-key/base-OT setup traffic is recorded separately; initial full-cache transfer is excluded | No; only additional work actually done in a later round is charged there |
+| Initial online computation, d=0 | From the post-precompute barrier through RR22 O0, complete cache exchange and completion synchronization | RR22 plus initial complete-cache exchange | No |
+| Update, d>=1 | From availability of the current update through refreshed cache installation, all matches, intersection merge and completion synchronization | All update refresh, matching, ssPMT, OT and synchronization traffic | Yes, for that round only |
+
 1. Precomputation: each party forms its own buckets and padded polynomials,
    generates its own Paillier key, freshly encrypts its own complete cache,
    and establishes public keys/base OT. Record this time separately.
@@ -60,6 +66,37 @@ communication = sum of all assumed partition messages. Neither time is
 divided by sixteen. There is no further division for the two owners.
 This estimates a partitioned architecture with independent instances,
 not sixteen workers applied automatically to one monolithic protocol.
+
+For sixteen identical-cost replicas in stage s, write
+`T_s,ideal = T_s,local` and `B_s,estimated = 16 * B_s,local`.
+For different local cases, use `max_i(T_s,i)` and `sum_i(B_s,i)`.
+Apply these formulas separately to precomputation, online d=0 and each
+update; do not transfer initial costs into an update or call their sum
+the update latency. Separate initial setup bytes from d=0 bytes.
+
+### Meaning of copying a cache sixteen times
+
+Replicating a measured cache's size sixteen times is an accounting model.
+It does not require allocating sixteen physical copies. If only one local
+instance was transmitted, the sixteen-copy byte count is estimated global
+communication, not measured network traffic. Generating sixteen copies
+in memory would not change that distinction.
+
+A correctness test must execute native RR22, real cache exchange and the
+subsequent updates for the measured instance, then compare every output to
+the independent oracle. Merely copying O0 or cache bytes is not this test.
+Sixteen duplicate inputs in the same element domain still have the same
+set cardinality as one input, not sixteen times as many distinct elements.
+They also do not test independent partition state, routing or composition.
+Never fork a prepared session's private keys/random tapes/OT counters into
+supposedly independent live sessions. Correctness reported here is local
+protocol correctness under tested workloads; global execution is modeled.
+
+The implementation uses one **arithmetic process** per owner. This should
+not be described as a measured sixteen-process run or as proof that every
+runtime/helper thread is absent. The recorded `seconds` is wall time and
+includes local communication and waits. It may serve as an ideal parallel
+elapsed reference, but must not be relabeled pure computation time.
 
 Disjoint consistently routed inputs, independent keys/randomness/OT
 states, sufficient cores per owner, and correct union of partition outputs

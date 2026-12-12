@@ -1,5 +1,10 @@
 # One measured partition, sixteen assumed parallel partitions
 
+See [the accounting table and cache-replication boundary](EXPERIMENT_PLAN.md)
+for the separate precomputation, online d=0 and update measurements. Copying
+a local cache's size sixteen times estimates aggregate communication;
+copying cache bytes does not validate a sixteen-partition global execution.
+
 This experiment measures one complete PUPSI instance with **one arithmetic
 process per owner and one native RR22 thread**. The two owners run concurrently.
 There is no nested sixteen-worker pool. All initial bucket polynomials,
