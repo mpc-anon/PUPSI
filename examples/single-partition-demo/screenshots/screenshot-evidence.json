@@ -1,0 +1,18 @@
+{
+  "screenshots_are_real_window_captures": true,
+  "image_edits": false,
+  "image_sha256": {
+    "01-live-intersection.jpg": "5edb33939e01f642866232c621176764f4a3b0293d23f6999889b5d9e4f7b62e",
+    "02-unit-tests.jpg": "2021d364a72551858d6ee5d712099814633cea1dc8b64fe16a7b19d92ce65b37",
+    "03-lan-wan-audit.jpg": "6312e6cf46b2e1f66a066eeda41787610d5c57f50ffa1623390b83cf10519aac"
+  },
+  "live_protocol_states": 5,
+  "unit_tests_passed": 34,
+  "saved_LAN_WAN_states_reaudited": 124,
+  "note": "Saved-results screenshot is a new audit of recorded outputs, not a fresh performance benchmark. All three Docker containers exited 0.",
+  "containers": [
+    "pupsi-proof-live-20261212",
+    "pupsi-proof-tests-20261212",
+    "pupsi-proof-saved-20261212"
+  ]
+}

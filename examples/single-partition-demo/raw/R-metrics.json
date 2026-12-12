@@ -1,0 +1,165 @@
+[
+  {
+    "role": "R",
+    "state": 0,
+    "seconds": 0.013686061000043992,
+    "sent_bytes": 311702,
+    "process_peak_rss_mb": 24.83203125,
+    "components": {
+      "rr22_total_wall_seconds": 0.012036754000291694,
+      "rr22_cache_preparation_seconds": 0.0007935280009405687
+    },
+    "local_worker_peak_rss_mb_by_pid": {},
+    "randomizer_inventory": {},
+    "inline_decryption_count": 0,
+    "peer_cache_bucket_count": 1,
+    "intersection": [
+      "038d1784e56e54d505c1d15c46e4295e",
+      "bba20213e86be2c70ed3e57fe1c926c2"
+    ],
+    "output_materialization_seconds_outside_update": 1.3454999134410173e-05,
+    "rr22": {
+      "core_seconds": 0.008591408,
+      "connect_seconds": 0.000610258,
+      "sent_bytes": 275621,
+      "received_bytes": 27621,
+      "ssp": 44,
+      "threads": 1,
+      "default_mult_type": 11,
+      "set_size": 4,
+      "peer_size": 4,
+      "intersection_size": 2
+    },
+    "offline_initialization": {
+      "seconds": 0.5183761549997143,
+      "sent_bytes": 9797,
+      "prepared_buckets": 1,
+      "coefficient_encryptions": 101
+    }
+  },
+  {
+    "role": "R",
+    "state": 1,
+    "seconds": 0.19767893799871672,
+    "sent_bytes": 103456,
+    "process_peak_rss_mb": 25.20703125,
+    "components": {
+      "randomizer_precompute_seconds": 0.0,
+      "refresh_preparation_seconds": 0.12580092499410966,
+      "refresh_local_seconds": 8.822300151223317e-05,
+      "refreshed_buckets": 2,
+      "match_decryption_seconds": 0.0006824500014772639,
+      "private_match_wall_seconds": 0.03880140899855178,
+      "encrypted_evaluation_and_mask_seconds": 0.010497301002033055
+    },
+    "local_worker_peak_rss_mb_by_pid": {},
+    "randomizer_inventory": {},
+    "inline_decryption_count": 2,
+    "peer_cache_bucket_count": 1,
+    "intersection": [
+      "3469d3473a24ba781f73e95daa18df4c"
+    ],
+    "output_materialization_seconds_outside_update": 1.333999534836039e-05,
+    "online_seconds": 0.07186665100016398,
+    "final_receiver_refresh_seconds": 0.0002200980015913956,
+    "response_seconds": 0.197677135001868,
+    "randomizer_precompute_seconds": 0.0,
+    "local_precompute_seconds": 0.12580092499410966,
+    "precompute_sync_seconds": 0.0
+  },
+  {
+    "role": "R",
+    "state": 2,
+    "seconds": 0.19492119600181468,
+    "sent_bytes": 103444,
+    "process_peak_rss_mb": 25.20703125,
+    "components": {
+      "randomizer_precompute_seconds": 0.0,
+      "refresh_preparation_seconds": 0.12484793899784563,
+      "refresh_local_seconds": 8.159800199791789e-05,
+      "refreshed_buckets": 2,
+      "match_decryption_seconds": 0.0007058120027068071,
+      "private_match_wall_seconds": 0.03831779000029201,
+      "encrypted_evaluation_and_mask_seconds": 0.009848424997471739
+    },
+    "local_worker_peak_rss_mb_by_pid": {},
+    "randomizer_inventory": {},
+    "inline_decryption_count": 4,
+    "peer_cache_bucket_count": 1,
+    "intersection": [
+      "0a5fe2507edc9bb8e02144352bafd9c0",
+      "3469d3473a24ba781f73e95daa18df4c",
+      "b3ae14438213121f85f4342bfd10998c"
+    ],
+    "output_materialization_seconds_outside_update": 1.1795003956649452e-05,
+    "online_seconds": 0.07005859700439032,
+    "final_receiver_refresh_seconds": 0.00026284000341547653,
+    "response_seconds": 0.19491947800270282,
+    "randomizer_precompute_seconds": 0.0,
+    "local_precompute_seconds": 0.12484793899784563,
+    "precompute_sync_seconds": 0.0
+  },
+  {
+    "role": "R",
+    "state": 3,
+    "seconds": 0.2003448629984632,
+    "sent_bytes": 103449,
+    "process_peak_rss_mb": 25.20703125,
+    "components": {
+      "randomizer_precompute_seconds": 0.0,
+      "refresh_preparation_seconds": 0.127878140003304,
+      "refresh_local_seconds": 9.448701166547835e-05,
+      "refreshed_buckets": 2,
+      "match_decryption_seconds": 0.0006889209980727173,
+      "private_match_wall_seconds": 0.039483216001826804,
+      "encrypted_evaluation_and_mask_seconds": 0.010296642998582684
+    },
+    "local_worker_peak_rss_mb_by_pid": {},
+    "randomizer_inventory": {},
+    "inline_decryption_count": 6,
+    "peer_cache_bucket_count": 1,
+    "intersection": [
+      "038d1784e56e54d505c1d15c46e4295e",
+      "0a5fe2507edc9bb8e02144352bafd9c0",
+      "b3ae14438213121f85f4342bfd10998c"
+    ],
+    "output_materialization_seconds_outside_update": 1.642600545892492e-05,
+    "online_seconds": 0.07245196800067788,
+    "final_receiver_refresh_seconds": 0.0002863349945982918,
+    "response_seconds": 0.20034321099956287,
+    "randomizer_precompute_seconds": 0.0,
+    "local_precompute_seconds": 0.127878140003304,
+    "precompute_sync_seconds": 0.0
+  },
+  {
+    "role": "R",
+    "state": 4,
+    "seconds": 0.0002935960001195781,
+    "sent_bytes": 47,
+    "process_peak_rss_mb": 25.20703125,
+    "components": {
+      "randomizer_precompute_seconds": 0.0,
+      "refresh_preparation_seconds": 2.6524998247623444e-05,
+      "refresh_local_seconds": 1.0766998457256705e-05,
+      "refreshed_buckets": 0,
+      "match_decryption_seconds": 2.9619986889883876e-06,
+      "encrypted_evaluation_and_mask_seconds": 3.0510054784826934e-06
+    },
+    "local_worker_peak_rss_mb_by_pid": {},
+    "randomizer_inventory": {},
+    "inline_decryption_count": 6,
+    "peer_cache_bucket_count": 1,
+    "intersection": [
+      "038d1784e56e54d505c1d15c46e4295e",
+      "0a5fe2507edc9bb8e02144352bafd9c0",
+      "b3ae14438213121f85f4342bfd10998c"
+    ],
+    "output_materialization_seconds_outside_update": 4.663997970055789e-06,
+    "online_seconds": 0.000248226999246981,
+    "final_receiver_refresh_seconds": 1.2558004527818412e-05,
+    "response_seconds": 0.0002920870028901845,
+    "randomizer_precompute_seconds": 0.0,
+    "local_precompute_seconds": 2.6524998247623444e-05,
+    "precompute_sync_seconds": 0.0
+  }
+]

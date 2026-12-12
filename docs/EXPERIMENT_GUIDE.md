@@ -17,6 +17,19 @@ be new. The default image entrypoint is python3 and its source is at /app.
 NET_ADMIN configures only the isolated container's loopback LAN profile:
 0.2 ms target RTT and 1 Gbit/s. Shaping failure aborts the run.
 
+## Start with readable inputs and outputs
+
+After building the image, run the small loopback correctness example:
+
+```powershell
+docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/single_partition_demo.py --output /results/demo-NEW
+```
+
+It needs no NET_ADMIN and executes real RR22, complete encrypted caches and
+four updates in one partition. Read `inputs.json`, `result.json` and
+`inputs-outputs.md` in the chosen output directory. The [published example](../examples/single-partition-demo/README.md)
+includes raw records and genuine screenshots. Use a new directory each run.
+
 ## Latest measured LAN/WAN profile: one arithmetic process per owner
 
 Start with `--sizes 4096` for a small functional/performance sample. To repeat
@@ -79,12 +92,9 @@ Recorded PUPSI traffic is lower only at N=65,536 for u=4/8. Recorded PUPSI
 elapsed time is higher in every cell. The [comparison report](../examples/small-updates-vs-rr22-20261211/rr22-comparison.md)
 retains these findings; partition estimates do not replace that evidence.
 
-## Actual sixteen-worker functional check
+## Historical worker-pool checks
 
-```powershell
-docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/verify_16_workers.py --output /results/verify16-NEW
-```
-
-This checks N=4,096, actual worker PIDs, full caches, native O0 and a mixed
-update. It is a functional loopback check, not a global partition benchmark.
-Older experiments and their exact source versions are in [history](HISTORY.md).
+The current main example uses one partition and one arithmetic process per
+owner. Actual sixteen-worker initialization/verification studies and their
+runners remain available through the [history index](HISTORY.md). They are
+separate from the current ideal sixteen-partition performance model.

@@ -1,0 +1,142 @@
+[
+  {
+    "role": "S",
+    "state": 0,
+    "seconds": 0.013649001004523598,
+    "sent_bytes": 63702,
+    "process_peak_rss_mb": 24.5625,
+    "components": {
+      "rr22_total_wall_seconds": 0.011939713003812358,
+      "rr22_cache_preparation_seconds": 0.001090821999241598
+    },
+    "local_worker_peak_rss_mb_by_pid": {},
+    "randomizer_inventory": {},
+    "inline_decryption_count": 0,
+    "peer_cache_bucket_count": 1,
+    "output_materialization_seconds_outside_update": 9.49300010688603e-06,
+    "rr22": {
+      "core_seconds": 0.008522494,
+      "connect_seconds": 0.000377686,
+      "sent_bytes": 27621,
+      "received_bytes": 275621,
+      "ssp": 44,
+      "threads": 1,
+      "default_mult_type": 11,
+      "set_size": 4,
+      "peer_size": 4
+    },
+    "offline_initialization": {
+      "seconds": 0.5184020770029747,
+      "sent_bytes": 13076,
+      "prepared_buckets": 1,
+      "coefficient_encryptions": 101
+    }
+  },
+  {
+    "role": "S",
+    "state": 1,
+    "seconds": 0.19768677999672946,
+    "sent_bytes": 344381,
+    "process_peak_rss_mb": 24.9375,
+    "components": {
+      "randomizer_precompute_seconds": 0.0,
+      "refresh_preparation_seconds": 0.06471080600022106,
+      "refresh_local_seconds": 5.008900188840926e-05,
+      "refreshed_buckets": 1,
+      "encrypted_evaluation_and_mask_seconds": 0.01955935300065903,
+      "private_match_wall_seconds": 0.03715663500042865,
+      "match_decryption_seconds": 0.00034028899972327054
+    },
+    "local_worker_peak_rss_mb_by_pid": {},
+    "randomizer_inventory": {},
+    "inline_decryption_count": 1,
+    "peer_cache_bucket_count": 1,
+    "output_materialization_seconds_outside_update": 1.1069001629948616e-05,
+    "online_seconds": 0.13296948399511166,
+    "final_receiver_refresh_seconds": 0.0,
+    "response_seconds": 0.19768527099950006,
+    "randomizer_precompute_seconds": 0.0,
+    "local_precompute_seconds": 0.06471080600022106,
+    "precompute_sync_seconds": 0.0
+  },
+  {
+    "role": "S",
+    "state": 2,
+    "seconds": 0.1949912089985446,
+    "sent_bytes": 344385,
+    "process_peak_rss_mb": 24.9375,
+    "components": {
+      "randomizer_precompute_seconds": 0.0,
+      "refresh_preparation_seconds": 0.06439091700303834,
+      "refresh_local_seconds": 4.6157998440321535e-05,
+      "refreshed_buckets": 1,
+      "encrypted_evaluation_and_mask_seconds": 0.019021674001123756,
+      "private_match_wall_seconds": 0.03654901499976404,
+      "match_decryption_seconds": 0.0003412410005694255
+    },
+    "local_worker_peak_rss_mb_by_pid": {},
+    "randomizer_inventory": {},
+    "inline_decryption_count": 2,
+    "peer_cache_bucket_count": 1,
+    "output_materialization_seconds_outside_update": 7.556998752988875e-06,
+    "online_seconds": 0.1305892589953146,
+    "final_receiver_refresh_seconds": 0.0,
+    "response_seconds": 0.19498968299740227,
+    "randomizer_precompute_seconds": 0.0,
+    "local_precompute_seconds": 0.06439091700303834,
+    "precompute_sync_seconds": 0.0
+  },
+  {
+    "role": "S",
+    "state": 3,
+    "seconds": 0.20035689699579962,
+    "sent_bytes": 344381,
+    "process_peak_rss_mb": 24.9375,
+    "components": {
+      "randomizer_precompute_seconds": 0.0,
+      "refresh_preparation_seconds": 0.06375787400611443,
+      "refresh_local_seconds": 4.4278996938373893e-05,
+      "refreshed_buckets": 1,
+      "encrypted_evaluation_and_mask_seconds": 0.01970923799672164,
+      "private_match_wall_seconds": 0.03734085600444814,
+      "match_decryption_seconds": 0.00034250600583618507
+    },
+    "local_worker_peak_rss_mb_by_pid": {},
+    "randomizer_inventory": {},
+    "inline_decryption_count": 3,
+    "peer_cache_bucket_count": 1,
+    "output_materialization_seconds_outside_update": 1.0578994988463819e-05,
+    "online_seconds": 0.13658890499937115,
+    "final_receiver_refresh_seconds": 0.0,
+    "response_seconds": 0.20035549999738578,
+    "randomizer_precompute_seconds": 0.0,
+    "local_precompute_seconds": 0.06375787400611443,
+    "precompute_sync_seconds": 0.0
+  },
+  {
+    "role": "S",
+    "state": 4,
+    "seconds": 0.00029190300119807944,
+    "sent_bytes": 47,
+    "process_peak_rss_mb": 24.9375,
+    "components": {
+      "randomizer_precompute_seconds": 0.0,
+      "refresh_preparation_seconds": 2.8813003154937178e-05,
+      "refresh_local_seconds": 6.397996912710369e-06,
+      "refreshed_buckets": 0,
+      "encrypted_evaluation_and_mask_seconds": 5.144996976014227e-06,
+      "match_decryption_seconds": 2.0500010577961802e-06
+    },
+    "local_worker_peak_rss_mb_by_pid": {},
+    "randomizer_inventory": {},
+    "inline_decryption_count": 3,
+    "peer_cache_bucket_count": 1,
+    "output_materialization_seconds_outside_update": 4.260000423528254e-06,
+    "online_seconds": 0.00025038600142579526,
+    "final_receiver_refresh_seconds": 0.0,
+    "response_seconds": 0.00029044000257272273,
+    "randomizer_precompute_seconds": 0.0,
+    "local_precompute_seconds": 2.8813003154937178e-05,
+    "precompute_sync_seconds": 0.0
+  }
+]

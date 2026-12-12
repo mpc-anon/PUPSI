@@ -1,0 +1,21 @@
+ONE REAL PARTITION; one arithmetic process per owner; no preset O0.
+S initial = {a,b,c,d}; R initial = {c,d,e,f}
+Native RR22 -> complete encrypted cache -> real updates -> exact oracle check.
+Letters are harness labels; protocol roles use their own 128-bit IDs.
+PASS /results/single-partition-demo-20261212/protocol: every state verified; all launched roles exit 0
+  state=0 time=0.0137s comm=0.375404MB intersection=2
+  state=1 time=0.1977s comm=0.447837MB intersection=1
+  state=2 time=0.1950s comm=0.447829MB intersection=3
+  state=3 time=0.2004s comm=0.447830MB intersection=3
+  state=4 time=0.0003s comm=0.000094MB intersection=3
+
+d   S after update    R after update    Actual R output   Exact match
+0   {a,b,c,d}         {c,d,e,f}         {c,d}             PASS
+1   {a,b,d,g}         {e,f,g}           {g}               PASS
+2   {b,d,e,g}         {b,e,g}           {b,e,g}           PASS
+3   {b,c,d,e}         {b,c,e}           {b,c,e}           PASS
+4   {b,c,d,e}         {b,c,e}           {b,c,e}           PASS
+
+PASS: all 5 element-level intersections match; only R gets output.
+S exit=0; R exit=0. All updates hit the same bucket, including both R refresh versions.
+Public readable records: inputs.json, result.json, label-map.json, inputs-outputs.md.

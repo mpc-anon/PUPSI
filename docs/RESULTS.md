@@ -6,11 +6,10 @@ report's plan, configuration, source hashes and logs before combining rows.
 
 | Selected evidence | Status | Use |
 |---|---|---|
+| [Readable single-partition demo](../examples/single-partition-demo/README.md) | Real RR22, complete cache and four updates; one process per owner | Explicit inputs, operations and actual outputs; five exact correct states |
 | [Latest LAN/WAN partitions](../examples/latest-network-20261212/report.md) | Latest code; real LAN/WAN200 local N=16,384/65,536; one arithmetic process per owner | Separate preparation, online d=0 and updates; clearly labeled sixteen-partition projections |
 | [Single-process algorithm optimization](../examples/single-eval-optimization-20261212/report.md) | Real local N=4,096 before/after; three samples per case; 62 correct states | Approximately 8–10% lower observed changed-round time in this small sample; not a large-scale measurement |
 | [Full RR22 reruns](../examples/small-updates-vs-rr22-20261211/rr22-comparison.md) | Real cached updates versus native reruns on exact post-update sets | Actual implementation comparison; no elapsed-time win in the recorded cells |
-| [Sixteen-worker initialization](../examples/initial-parallel16-20261211/report.md) | Real worker pools; N=4,096/65,536 | Distinct from one-process partition extrapolation |
-| [Sixteen-worker verification](../examples/release16-20261211/report.md) | Actual worker PID and cache/output checks | Functional verification, not shaped-LAN/global performance |
 
 The selected reports retain their supporting summaries, configuration,
 parameter checks and logs as originally published. Full new raw results live

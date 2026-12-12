@@ -1,0 +1,39 @@
+{
+  "initial": [
+    "038d1784e56e54d505c1d15c46e4295e",
+    "bba20213e86be2c70ed3e57fe1c926c2",
+    "0a5fe2507edc9bb8e02144352bafd9c0",
+    "fda9d02766e6b9e64a3606c813d1828f"
+  ],
+  "updates": [
+    {
+      "minus": [
+        "038d1784e56e54d505c1d15c46e4295e",
+        "bba20213e86be2c70ed3e57fe1c926c2"
+      ],
+      "plus": [
+        "3469d3473a24ba781f73e95daa18df4c"
+      ]
+    },
+    {
+      "minus": [
+        "fda9d02766e6b9e64a3606c813d1828f"
+      ],
+      "plus": [
+        "b3ae14438213121f85f4342bfd10998c"
+      ]
+    },
+    {
+      "minus": [
+        "3469d3473a24ba781f73e95daa18df4c"
+      ],
+      "plus": [
+        "038d1784e56e54d505c1d15c46e4295e"
+      ]
+    },
+    {
+      "minus": [],
+      "plus": []
+    }
+  ]
+}

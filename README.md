@@ -8,6 +8,7 @@ updates. Only the designated receiver obtains the intersection.
 
 ## Read first
 
+- [Start with a real single-partition example: inputs, outputs and screenshots](examples/single-partition-demo/README.md)
 - [Experiment plan and exact stage accounting](docs/EXPERIMENT_PLAN.md)
 - [Docker reproduction guide](docs/EXPERIMENT_GUIDE.md)
 - [Single-process measurements and the ideal sixteen-partition model](docs/SINGLE_PARTITION_MODEL.md)
@@ -51,29 +52,32 @@ source/licenses remain in the vendored archives. Network access is required
 for a first Docker build. NET_ADMIN is needed only for container-local
 network shaping; do not use host networking for shaped experiments.
 
-## Run a small real experiment first
+## Run the readable single-partition example
 
 ```powershell
-docker run --rm --cap-add NET_ADMIN --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/single_partition_model.py --network LAN --initial-cache-batch 256 --sizes 4096 --output /results/local-NEW
-docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/analyze_single_partition.py --suite /results/local-NEW --output /results/local-NEW/analysis
+docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/single_partition_demo.py --output /results/demo-NEW
 ```
 
-Use a fresh output directory. Both owners build and exchange every local
-bucket. Every receiver output is checked against an independent harness
-oracle; the oracle is not provided to protocol roles. The analyzer verifies
-inputs, source hashes, actual worker settings, caches and inverse updates.
-The guide covers LAN and WAN200 for the 16,384/65,536 partitions and the separate
-4–64 update comparison with full native RR22 reruns.
+Use a fresh output directory. This loopback demo requires no NET_ADMIN.
+It starts from S={a,b,c,d} and R={c,d,e,f}, then executes real RR22, complete
+cache exchange and four update rounds. R's outputs are {c,d}, {g}, {b,e,g},
+{b,c,e}, {b,c,e}; every element is checked independently after execution.
+The protocol uses hashed IDs while the harness displays readable labels.
+See [the full example](examples/single-partition-demo/README.md) for input
+histories, actual outputs, raw records and genuine screenshots.
+
+For performance experiments, the [guide](docs/EXPERIMENT_GUIDE.md) covers
+LAN/WAN200 partitions of 16,384/65,536 elements and the separate 4–64 update
+comparison with full native RR22 reruns.
 
 ## Recorded evidence
 
 | Evidence | What actually ran |
 |---|---|
+| [Readable correctness example](examples/single-partition-demo/README.md) | One partition, actual native RR22/caches, four updates; five exact correct states |
 | [Latest LAN/WAN measurements](examples/latest-network-20261212/report.md) | Latest optimized code, one process per owner, local N=16,384/65,536; global values explicitly projected |
-| [Latest optimization](examples/single-eval-optimization-20261212/report.md) | Local N=4,096 before/after, exact arithmetic checks, 34 unit tests |
+| [Earlier algorithm optimization comparison](examples/single-eval-optimization-20261212/report.md) | Local N=4,096 before/after, exact arithmetic checks, 34 unit tests |
 | [PUPSI versus full RR22](examples/small-updates-vs-rr22-20261211/rr22-comparison.md) | Real cached updates and full reruns on the exact resulting sets; u=4–64 |
-| [Initial preparation with sixteen workers](examples/initial-parallel16-20261211/report.md) | Real worker pools at N=4,096/65,536; distinct from partition projections |
-| [Sixteen-worker functional check](examples/release16-20261211/report.md) | Actual worker PIDs, full caches and exact initial/update intersections |
 
 Results retain their original source hashes and configurations. Historical
 measurements are not silently updated after code changes. Passing tests

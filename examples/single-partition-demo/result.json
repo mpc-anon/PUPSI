@@ -1,0 +1,303 @@
+{
+  "passed": true,
+  "fresh_protocol_execution": true,
+  "partitions_measured": 1,
+  "arithmetic_processes_per_party": 1,
+  "m": 1,
+  "delta": 100,
+  "initial_inputs": {
+    "S": {
+      "initial": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "updates": [
+        {
+          "minus": [
+            "c"
+          ],
+          "plus": [
+            "g"
+          ]
+        },
+        {
+          "minus": [
+            "a"
+          ],
+          "plus": [
+            "e"
+          ]
+        },
+        {
+          "minus": [
+            "g"
+          ],
+          "plus": [
+            "c"
+          ]
+        },
+        {
+          "minus": [],
+          "plus": []
+        }
+      ]
+    },
+    "R": {
+      "initial": [
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "updates": [
+        {
+          "minus": [
+            "c",
+            "d"
+          ],
+          "plus": [
+            "g"
+          ]
+        },
+        {
+          "minus": [
+            "f"
+          ],
+          "plus": [
+            "b"
+          ]
+        },
+        {
+          "minus": [
+            "g"
+          ],
+          "plus": [
+            "c"
+          ]
+        },
+        {
+          "minus": [],
+          "plus": []
+        }
+      ]
+    }
+  },
+  "states": [
+    {
+      "d": 0,
+      "changes": {
+        "S": {
+          "minus": [],
+          "plus": []
+        },
+        "R": {
+          "minus": [],
+          "plus": []
+        }
+      },
+      "S": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "R": [
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "expected_intersection": [
+        "c",
+        "d"
+      ],
+      "actual_receiver_intersection": [
+        "c",
+        "d"
+      ],
+      "correct": true
+    },
+    {
+      "d": 1,
+      "changes": {
+        "S": {
+          "minus": [
+            "c"
+          ],
+          "plus": [
+            "g"
+          ]
+        },
+        "R": {
+          "minus": [
+            "c",
+            "d"
+          ],
+          "plus": [
+            "g"
+          ]
+        }
+      },
+      "S": [
+        "a",
+        "b",
+        "d",
+        "g"
+      ],
+      "R": [
+        "e",
+        "f",
+        "g"
+      ],
+      "expected_intersection": [
+        "g"
+      ],
+      "actual_receiver_intersection": [
+        "g"
+      ],
+      "correct": true
+    },
+    {
+      "d": 2,
+      "changes": {
+        "S": {
+          "minus": [
+            "a"
+          ],
+          "plus": [
+            "e"
+          ]
+        },
+        "R": {
+          "minus": [
+            "f"
+          ],
+          "plus": [
+            "b"
+          ]
+        }
+      },
+      "S": [
+        "b",
+        "d",
+        "e",
+        "g"
+      ],
+      "R": [
+        "b",
+        "e",
+        "g"
+      ],
+      "expected_intersection": [
+        "b",
+        "e",
+        "g"
+      ],
+      "actual_receiver_intersection": [
+        "b",
+        "e",
+        "g"
+      ],
+      "correct": true
+    },
+    {
+      "d": 3,
+      "changes": {
+        "S": {
+          "minus": [
+            "g"
+          ],
+          "plus": [
+            "c"
+          ]
+        },
+        "R": {
+          "minus": [
+            "g"
+          ],
+          "plus": [
+            "c"
+          ]
+        }
+      },
+      "S": [
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "R": [
+        "b",
+        "c",
+        "e"
+      ],
+      "expected_intersection": [
+        "b",
+        "c",
+        "e"
+      ],
+      "actual_receiver_intersection": [
+        "b",
+        "c",
+        "e"
+      ],
+      "correct": true
+    },
+    {
+      "d": 4,
+      "changes": {
+        "S": {
+          "minus": [],
+          "plus": []
+        },
+        "R": {
+          "minus": [],
+          "plus": []
+        }
+      },
+      "S": [
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "R": [
+        "b",
+        "c",
+        "e"
+      ],
+      "expected_intersection": [
+        "b",
+        "c",
+        "e"
+      ],
+      "actual_receiver_intersection": [
+        "b",
+        "c",
+        "e"
+      ],
+      "correct": true
+    }
+  ],
+  "exit_codes": {
+    "S": 0,
+    "R": 0
+  },
+  "inputs_sha256": "a05f0f2a9c7801a35bbbedac73e77512e46a64ab1d943a27bace2f933b82841c",
+  "source_sha256": {
+    "__init__.py": "e057a2b057900e7535b469eba041f4d1a7668a21852e47ac3d03418540589816",
+    "channel.py": "36b4465c17a3ccc56a88d6c31a4268c610f68171ecf43297dcd5ca7bf3205e27",
+    "crypto.py": "6df2a61c04c5af24e1a95acd3aa32009ba3e70cd1b8d9802e428cf1dda3d44ef",
+    "experiment.py": "5e2b7e3630aa2081399adf005568d0d82b49faff204cbca1da95a722495b0626",
+    "network.py": "30b8afcb827f5c38dc0f09c39f73ff40183bea1b2b215eaa41020fbb52581668",
+    "paperbench.py": "0b875c5fbc5c981054442ff68efa4196eedd10ff4cf42d4afc531a9ffadb15f0",
+    "parallel.py": "f0f77ca1ef863fdc0ddb9fdb6d8a052ba395609b6c5a26da308395e431ac4e7d",
+    "private.py": "8fbe2506abe861d68c185a84896a37da630fcd41d299d00ad8f5f7fcf138b4ea",
+    "randomizers.py": "991a1f495ed89ae7fec375a11b2d01cb5a739142076ff267e2ee593ee5a873f9",
+    "role.py": "8f2aa928bd4587959d68b3174998bffe917b279f112cdf93094400ab37050633",
+    "rr22.py": "1401ad16402f4ade91e1b8ecc6f7061410a69f6bc3c3d1ca77d170b6eab9b3fc"
+  },
+  "scope": "Functional correctness demo; loopback, legacy Paillier1024. Not a performance or privacy proof."
+}

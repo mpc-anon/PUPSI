@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "fresh_real_RR22": true,
+  "preset_O0": false,
+  "cloud_used": false,
+  "partitions_measured": 1,
+  "arithmetic_processes_per_party": 1,
+  "exact_correct_states": 5,
+  "sender_exit": 0,
+  "receiver_exit": 0,
+  "complete_peer_caches": true,
+  "fresh_image_build_passed": true,
+  "curated_image_unit_tests_passed": 34,
+  "local_markdown_links_valid": true,
+  "original_screenshot_hashes_verified": true,
+  "protocol_source_unchanged": true,
+  "note": "Screenshots are the documented earlier invocations; published structured demo data come from the new portable runner."
+}

@@ -39,3 +39,17 @@ latest-network-20261212, which measures the latest code under both LAN and
 WAN200. The [original LAN-only report and source](https://github.com/mpc-anon/PUPSI/tree/50efeda68136e0dd62fe63cc540628e40a078ac4/examples/single-partition-20261212)
 remain in Git history. The refresh also exports a local ZIP of the superseded
 report before removal. Its measurements are preserved, not relabeled as new.
+
+## Older worker-pool and cloud convenience runners
+
+The main tree now starts with the readable one-partition demo and latest
+LAN/WAN measurements. The following earlier special-purpose evidence remains
+in [commit ebbf7aa](https://github.com/mpc-anon/PUPSI/tree/ebbf7aa1b4f3ef8f4e8f6d7ab21b4387fa437dc0):
+
+- [Actual sixteen-worker initialization](https://github.com/mpc-anon/PUPSI/tree/ebbf7aa1b4f3ef8f4e8f6d7ab21b4387fa437dc0/examples/initial-parallel16-20261211)
+- [Sixteen-worker functional verification](https://github.com/mpc-anon/PUPSI/tree/ebbf7aa1b4f3ef8f4e8f6d7ab21b4387fa437dc0/examples/release16-20261211)
+- [Their experiment runners/analyzers and original cloud convenience launchers](https://github.com/mpc-anon/PUPSI/tree/ebbf7aa1b4f3ef8f4e8f6d7ab21b4387fa437dc0/scripts)
+
+The protocol's worker-pool implementation/tests and original cloud baseline
+remain in the current source. Only superseded top-level experiment material
+was retired. A local byte-preserving ZIP was saved before removal.
