@@ -1,100 +1,112 @@
-# Reproduce current experiments
+# Run and analyze experiments
 
-Read [the experiment plan](EXPERIMENT_PLAN.md) for stage definitions,
-per-party update budgets, correctness scope and statistical limitations.
-The repository offers two different configurations; do not mix their timings.
+First complete [setup](SETUP.md), including the image build and creation of
+`results`. Run these **PowerShell** blocks from the repository root. The
+[configuration reference](CONFIGURATION.md) explains supported flags and fixed
+settings; the [data guide](RESULTS.md) explains output files and units.
 
-## Build once and run tests
-
-```powershell
-docker build -f Dockerfile.rr22 -t pupsi:rr22 .
-docker run --rm -e PUPSI_RR22_BINARY=/opt/rr22-visa-build/pupsi_rr22 pupsi:rr22 -m unittest discover -s tests -v
-New-Item -ItemType Directory -Force results | Out-Null
-```
-
-Commands run from the repository root in PowerShell. Output directories must
-be new. The default image entrypoint is python3 and its source is at /app.
-NET_ADMIN configures only the isolated container's loopback LAN profile:
-0.2 ms target RTT and 1 Gbit/s. Shaping failure aborts the run.
-
-## Start with readable inputs and outputs
-
-After building the image, run the small loopback correctness example:
+## 1. Readable correctness example
 
 ```powershell
-docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/single_partition_demo.py --output /results/demo-NEW
+docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/single_partition_demo.py --output /results/demo-002
+Get-Content results/demo-002/inputs-outputs.md
 ```
 
-It needs no NET_ADMIN and executes real RR22, complete encrypted caches and
-four updates in one partition. Read `inputs.json`, `result.json` and
-`inputs-outputs.md` in the chosen output directory. The [published example](../examples/single-partition-demo/README.md)
-includes raw records and genuine screenshots. Use a new directory each run.
+This is loopback, one real partition and one arithmetic process per owner.
+It runs real RR22, complete cache exchange and four updates. No NET_ADMIN
+is needed. Every result is compared element by element after execution.
+Use a fresh output name. The [published example](../examples/single-partition-demo/README.md)
+contains input histories, actual outputs, raw records and screenshot provenance.
 
-## Latest measured LAN/WAN profile: one arithmetic process per owner
+## 2. Optional smaller LAN sample
 
-Start with `--sizes 4096` for a small functional/performance sample. To repeat
-the recorded local sizes used in the sixteen-way projection:
+Before the full recorded-size suite, a local N=4,096 sample is:
 
 ```powershell
-docker run --rm --cap-add NET_ADMIN --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/single_partition_model.py --network LAN --initial-cache-batch 256 --sizes 16384 65536 --output /results/partition-NEW
-docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/analyze_single_partition.py --suite /results/partition-NEW --output /results/partition-NEW/analysis
+docker run --rm --cap-add NET_ADMIN --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/single_partition_model.py --network LAN --initial-cache-batch 256 --sizes 4096 --output /results/quick-LAN-001
+docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/analyze_single_partition.py --suite /results/quick-LAN-001 --output /results/quick-LAN-001/analysis
 ```
 
-Repeat with `--network WAN200` and fresh output/analysis directories. WAN200
-uses 80 ms target RTT and 200 Mbit/s. Once both suites pass their analyzers:
+The analyzer expects distinct touched buckets for the controlled workload.
+A detected collision is not a reason to silently retry random seeds; see
+[configuration constraints](CONFIGURATION.md). Use the tiny demo above for
+deliberately overlapping-bucket functional checks.
+
+## 3. Full LAN/WAN200 suite, then merged report
+
+The complete block below uses consistent directory names automatically.
+LAN is 0.2 ms target RTT / 1000 Mbit/s; WAN200 is 80 ms / 200 Mbit/s.
+They execute sequentially to avoid cross-suite CPU contention.
 
 ```powershell
-docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/analyze_network_profiles.py --suites /results/partition-LAN /results/partition-WAN200 --output /results/network-report
+$PupsiRunStamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+foreach ($PupsiProfile in @('LAN','WAN200')) {
+    $PupsiSuite = 'partition-' + $PupsiProfile + '-' + $PupsiRunStamp
+    docker run --rm --cap-add NET_ADMIN --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/single_partition_model.py --network $PupsiProfile --initial-cache-batch 256 --sizes 16384 65536 --output "/results/$PupsiSuite"
+    if ($LASTEXITCODE -ne 0) { throw "Protocol failed: $PupsiSuite" }
+    docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/analyze_single_partition.py --suite "/results/$PupsiSuite" --output "/results/$PupsiSuite/analysis"
+    if ($LASTEXITCODE -ne 0) { throw "Analysis failed: $PupsiSuite" }
+}
+docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/analyze_network_profiles.py --suites "/results/partition-LAN-$PupsiRunStamp" "/results/partition-WAN200-$PupsiRunStamp" --output "/results/network-report-$PupsiRunStamp"
+if ($LASTEXITCODE -ne 0) { throw 'Merged report failed' }
+Get-Content "results/network-report-$PupsiRunStamp/report.md"
 ```
 
-Replace the example paths with the actual completed suite directories.
-Initial cached ciphertexts are transferred in public batches of 256 buckets,
-independent of arithmetic worker count, to amortize network round trips.
-Every ciphertext and final partial batch is retained.
+Initial single-process encryption at N=65,536 takes minutes on the recorded
+host; the script must finish it before running the updates. A quiet initial
+console does not mean RR22/updates were skipped. Preserve the complete output
+and inspect role logs if a run fails; do not treat a partial suite as complete.
 
-This is a real local RR22/caches/update run, with no cloud and no preset O0.
-The two owners execute concurrently, each with one arithmetic process and
-one native RR22 thread. The full initial cache is encrypted once and reused
-within the session. Preparation, online d=0 and updates are separate.
-Single-process preparation at N=65,536 takes minutes on the recorded host.
+Every profile independently performs full precomputation, real RR22 O0,
+complete encrypted cache exchange and updates. Initial prepared ciphertexts
+are transferred in public batches of 256 buckets, independent of arithmetic
+worker count. Final partial batches are included. Per owner, RR22 has one
+thread/SSP44; arithmetic uses one process. Delta=100, legacy Paillier1024.
 
-Each local case is measured three times: idle, one insertion, one deletion,
-one deletion plus one insertion, and two deletions plus two insertions.
-Every target is followed by a real inverse. These are within-session samples,
-not independent-key runs. All outputs are checked against a harness oracle.
+Each local case is measured three times: idle, add1, delete1, mixed2, mixed4.
+A real inverse follows each target. The analyzer checks input commitments,
+source hashes, actual outputs, caches and logical restoration before writing
+separate measured and idealized projection arrays. Repetitions are within a
+session; cryptographic state is never rolled back. Cross-restart cache-state
+persistence is not implemented.
 
-The analyzer writes separate measured and idealized projected JSON records.
-A global N=2^18/2^20 maps to local N=2^14/2^16. It does not physically execute
-sixteen partitions, transmit sixteen cache copies or establish composition.
-Local N=2^18, needed for a 2^22 global projection, is not yet measured.
-RR22 uses SSP44; Paillier1024 is the declared legacy profile.
+## 4. Understand what was measured
 
-## Actual cached updates versus full RR22 reruns
+Precomputation ends at the post-preparation synchronization. Online d=0
+contains RR22 and full-cache exchange. d>=1 includes its current-batch
+preparation, fresh encryption, evaluation, decryption, private matching/OT,
+communication, synchronization and incremental O maintenance. These stages
+stay separate; `precompute_updates=true` does not make current-batch work free.
 
-This separate comparison uses sixteen arithmetic workers per owner, a fixed
-m=5,242 across N=4,096/65,536 and exactly matching update bucket identities.
-It is not the single-process partition model above. Default update totals
-stop at 64 per party, split equally into deletion and insertion halves.
+Only one partition is actually executed in each local run. The assumed
+global N=2^18/2^20 maps to local N=2^14/2^16. Global update totals 4–64 are
+constructed from prescribed allocations of local cases; they are not new
+large rounds. The elapsed reference is the maximum local mean; traffic is
+summed. Shared-link transfer time and random-update imbalance are not modeled.
+No global 2^22 measurement or real sixteen-instance execution is claimed.
+
+## 5. Separate cached-update versus full-RR22 comparison
+
+This is an optional **different configuration**, retained for comparison:
+fixed m=5,242 at N=4,096/65,536, sixteen arithmetic workers per owner, native
+RR22 threads=4 and SSP40. Its scripted network is LAN. It is not the one-process
+LAN/WAN profile above. Defaults stop at u=64 per party, split equally into
+deletion/insertion halves. This larger comparison can take substantial time.
 
 ```powershell
-docker run --rm --cap-add NET_ADMIN --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/compare_rr22_mixed.py --offline-initialization --sizes 4096 65536 --update-sizes 4 8 16 32 64 --repetitions 3 --rr22-update-baseline --timeout 1800 --output /results/rr22-NEW
-docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/analyze_offline_d0.py --suite /results/rr22-NEW --output /results/rr22-NEW/analysis
-docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/analyze_rr22_reruns.py --suite /results/rr22-NEW --analysis /results/rr22-NEW/analysis
+docker run --rm --cap-add NET_ADMIN --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/compare_rr22_mixed.py --offline-initialization --sizes 4096 65536 --update-sizes 4 8 16 32 64 --repetitions 3 --rr22-update-baseline --timeout 1800 --output /results/rr22-001
+docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/analyze_offline_d0.py --suite /results/rr22-001 --output /results/rr22-001/analysis
+docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/analyze_rr22_reruns.py --suite /results/rr22-001 --analysis /results/rr22-001/analysis
 ```
 
-Every RR22 rerun receives the exact post-update sets. Its native core timing
-excludes file I/O, startup and connection setup; wrapper timings are retained.
-PUPSI times its complete update using resident state. Both include protocol
-communication. RR22 has four threads per owner and SSP40 in this comparison,
-so this is not equal CPU allocation or a pure-computation comparison.
+Every full RR22 rerun receives the exact post-update sets. Its native core
+time excludes process/file/connection setup; wrapper time is retained.
+PUPSI times its complete round from resident state. Both include protocol
+communication, and CPU allocations differ. The [recorded comparison](../examples/small-updates-vs-rr22-20261211/rr22-comparison.md)
+shows lower PUPSI traffic only at N=65,536,u=4/8 and higher PUPSI elapsed time
+in every recorded cell. Projected partition references do not reverse that
+actual result.
 
-Recorded PUPSI traffic is lower only at N=65,536 for u=4/8. Recorded PUPSI
-elapsed time is higher in every cell. The [comparison report](../examples/small-updates-vs-rr22-20261211/rr22-comparison.md)
-retains these findings; partition estimates do not replace that evidence.
-
-## Historical worker-pool checks
-
-The current main example uses one partition and one arithmetic process per
-owner. Actual sixteen-worker initialization/verification studies and their
-runners remain available through the [history index](HISTORY.md). They are
-separate from the current ideal sixteen-partition performance model.
+Older worker-pool studies and source versions are in [history](HISTORY.md).
+The current demo, primary data and useful comparisons are listed in the
+[example index](../examples/README.md). Keep original configurations together.

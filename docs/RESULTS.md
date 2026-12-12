@@ -1,50 +1,131 @@
-# Recorded results and scope
+# Data guide and recorded results
 
-Reports are immutable observations of their recorded source version. A code
-optimization does not retroactively improve an earlier timing. Refer to each
-report's plan, configuration, source hashes and logs before combining rows.
+The machine-readable index is [examples/catalog.json](../examples/catalog.json).
+It identifies each selected dataset, its purpose, primary JSON and report.
+Its canonical-JSON SHA256 fingerprints ignore formatting differences, not
+changes in data values. The index points to original results rather than
+creating another copy of every timing table.
 
-| Selected evidence | Status | Use |
-|---|---|---|
-| [Readable single-partition demo](../examples/single-partition-demo/README.md) | Real RR22, complete cache and four updates; one process per owner | Explicit inputs, operations and actual outputs; five exact correct states |
-| [Latest LAN/WAN partitions](../examples/latest-network-20261212/report.md) | Latest code; real LAN/WAN200 local N=16,384/65,536; one arithmetic process per owner | Separate preparation, online d=0 and updates; clearly labeled sixteen-partition projections |
-| [Single-process algorithm optimization](../examples/single-eval-optimization-20261212/report.md) | Real local N=4,096 before/after; three samples per case; 62 correct states | Approximately 8–10% lower observed changed-round time in this small sample; not a large-scale measurement |
-| [Full RR22 reruns](../examples/small-updates-vs-rr22-20261211/rr22-comparison.md) | Real cached updates versus native reruns on exact post-update sets | Actual implementation comparison; no elapsed-time win in the recorded cells |
+## Which dataset should I use?
 
-The selected reports retain their supporting summaries, configuration,
-parameter checks and logs as originally published. Full new raw results live
-under ignored results directories or external export packages; this curated
-repository does not claim those large exports are committed.
+| Dataset | Status | Readable report | Primary data |
+|---|---|---|---|
+| Single-partition demo | Primary correctness example | [Inputs/outputs and screenshots](../examples/single-partition-demo/README.md) | [result.json](../examples/single-partition-demo/result.json) |
+| Latest LAN/WAN partitions | Primary performance evidence | [Full stage and update report](../examples/latest-network-20261212/report.md) | [network-comparison.json](../examples/latest-network-20261212/network-comparison.json) |
+| Single-process algorithm comparison | Historical before/after comparison | [Original report](../examples/single-eval-optimization-20261212/report.md) | [comparison.json](../examples/single-eval-optimization-20261212/comparison.json) |
+| Full native RR22 reruns | Historical direct comparison | [Original comparison](../examples/small-updates-vs-rr22-20261211/rr22-comparison.md) | [rr22-comparison.json](../examples/small-updates-vs-rr22-20261211/rr22-comparison.json) |
 
-## How to label a paper table
+The two primary datasets answer different questions: the tiny demo shows
+exact behavior; the LAN/WAN suites measure costs. The historical comparisons
+retain their original configurations and source hashes. A code change does
+not retroactively improve their numbers. The [history index](HISTORY.md)
+keeps older studies/source snapshots accessible without crowding the main tree.
 
-Keep three columns/stages distinct: precomputation, online d=0, and each d>=1
-update. State N and u per party, delta, bucket count, workers, native RR22
-threads/SSP, modulus, repetitions, timing boundary and whether a row is
-measured or projected. Bidirectional communication counts each send once.
+## Demo files
 
-In the partition model, measured local elapsed already includes local
-communication and waits. The ideal global reference is not pure CPU time or
-an observed global latency. Communication multiplied by sixteen is an estimate
-unless all sixteen transmissions were actually performed. Balanced prescribed
-updates are not evidence of random-update load balance.
+| File | Meaning |
+|---|---|
+| `inputs.json` | Readable initial set and every minus/plus batch for S and R |
+| `label-map.json` | Deterministic mapping from demo letters to canonical 128-bit protocol IDs |
+| `result.json` | Every post-update S/R set, expected intersection and actual R output |
+| `inputs-outputs.md` | The same result presented as a table |
+| `console.log` | Actual portable-runner console output |
+| `raw/S-input.json`, `raw/R-input.json` | Separate inputs provided to the roles |
+| `raw/S-metrics.json`, `raw/R-metrics.json` | Original per-role records; only R contains intersections |
+| `raw/config.json`, `raw/summary.json` | Public configuration, stage rows, exits and protocol-source fingerprints |
+| `screenshots/` | Unedited Docker Desktop captures and original image hashes |
 
-Only actual N=65,536, u=4/8 cells in the recorded RR22 comparison show lower
-PUPSI traffic; recorded PUPSI elapsed time is higher in every tested cell.
-Do not use ideal partition projections to reverse that measured conclusion.
+Screenshots are explicitly identified as earlier invocations of the same
+case or as saved-result audits. Their timings are not substituted into the
+portable runner's records. Secret keys and OT random tapes are not exported.
 
-All measured Paillier1024 performance rows use the explicit legacy profile.
-No complete-system 128-bit security, full sixteen-instance composition,
-2^22 global execution, cross-restart private-state cache persistence or
-fastest-possible backend has been established.
+## LAN/WAN JSON fields
 
-Earlier experiments and duplicated development snapshots remain accessible
-through the [history index](HISTORY.md).
+| Array in `network-comparison.json` | Interpretation |
+|---|---|
+| `network_evidence` | Configured profile and observed RTT/payload probes |
+| `measured_stages` | Actual local precomputation, setup bytes, online d=0 and its RR22 core submeasurement |
+| `measured_updates` | Actual local case means, communication and three elapsed samples |
+| `ideal_initial_projections` | Assumed sixteen-partition initial-stage references and summed bytes |
+| `ideal_update_projections` | Assumed balanced global workloads and costs derived from measured local cases |
 
-The earlier LAN-only partition report is superseded by the latest LAN/WAN
-profile, which uses the full-polynomial evaluation and larger initial
-cache-transfer batches. Its original report remains accessible at
-[commit 50efeda](https://github.com/mpc-anon/PUPSI/tree/50efeda68136e0dd62fe63cc540628e40a078ac4/examples/single-partition-20261212).
-The RR22 full-rerun comparison and algorithm before/after report above are
-separate, older recorded comparisons; they are not relabeled as latest WAN
-measurements or mixed into the new primary timing tables.
+`measured` and `ideal` must stay distinct in paper tables. A time reference
+from one local process is not an observed sixteen-instance wall time or pure
+CPU time. Multiplying bytes by sixteen estimates traffic unless sixteen
+transmissions were actually performed. Extra global coordination, routing,
+shared bandwidth and random-update imbalance are not measured.
+
+The profile subfolders contain plans, public configurations, probes, console
+logs and compact state summaries. The full large-run input histories and
+per-role intersection arrays are in ignored local `results` folders / export
+packages, not all committed here. **Do not pass these compact example folders
+as full raw suites to `analyze_single_partition.py`.** First create a new full
+suite using the [reproduction guide](EXPERIMENT_GUIDE.md), then analyze that
+output. The recorded 124 exact raw-output checks are a run-time claim with
+saved validation/logs; the repository checker does not recreate omitted data.
+
+## Units and timing boundaries
+
+- N and u are per party; u is deletions plus insertions. Both-party changes
+  total 2u. Local add1/delete1/mixed2/mixed4 mean 1/1/2/4 changes per party.
+- Times are seconds of elapsed protocol execution, including local messages,
+  waits and synchronization. Use the slower owner. Full output sorting and
+  the independent oracle are outside update time.
+- Precomputation includes own initial representation/encryption and primitive
+  setup. Online d=0 includes real RR22 and full cache exchange. Later updates
+  include their own fresh construction/encryption, matching/OT and O maintenance.
+- MB means 10^6 application bytes, including serialization/framing and native
+  RR22 stream bytes. TCP/IP headers, ACK packets and retransmissions are excluded.
+- RR22 core is part of d=0, not another value to add to d=0. Independently
+  maximized preparation/online columns need not sum to the maximum full round.
+- Update means have three within-session samples; inverse rounds are actual
+  state-restoring operations with advancing cryptographic state. They are not
+  three independent-key trials or an inferential confidence interval.
+
+The Paillier1024 performance profile is explicit legacy opt-in, not overall
+128-bit computational security. Tests and screenshots establish tested
+functional behavior, not privacy, composition or optimality.
+
+## Verify the published artifacts
+
+From the repository root after building the current image:
+
+```powershell
+docker run --rm --mount "type=bind,source=$($PWD.Path),target=/repo,readonly" pupsi:rr22 scripts/check_repository.py --root /repo
+```
+
+The repository is mounted because examples/docs are intentionally excluded
+from the runtime image. No host Python installation is needed. The checker:
+
+1. Checks catalog fingerprints and local documentation file links.
+2. Reconstructs all five demo intersections from readable histories, checks
+   the actual raw R IDs/outputs, source/input provenance, caches and screenshots.
+3. Checks all 124 compact network summary states, case means, profile/source
+   consistency and the arithmetic of the ideal projection tables.
+
+Its output deliberately reports `large_run_raw_intersections_rechecked=false`.
+That means omitted large raw arrays were not revalidated by this command; it
+does not contradict the earlier complete run-time checks. To repeat those
+checks, run the full protocol suite and its analyzer on the resulting raw data.
+An artifact check is not a replacement for a protocol execution or unit tests.
+
+For an optional report file, add a results mount and `--output`:
+
+```powershell
+docker run --rm --mount "type=bind,source=$($PWD.Path),target=/repo,readonly" --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/check_repository.py --root /repo --output /results/repository-check.json
+```
+
+## Keep future data tidy
+
+Use a fresh ignored results directory for every run. Preserve raw inputs,
+role metrics, configurations, source hashes and restoration rounds together.
+After validation, select one report/primary JSON and the necessary supporting
+records for a published example. Add its scope/status/fingerprint to the
+catalog and update links. Preserve an old result's original version when
+replacing its main entry; do not mix different configurations in one table.
+
+Keep failed/partial runs separately and label them. Do not hide failures,
+reselect a convenient hash seed or fill unmeasured rows with projected values.
+Full large raw exports can remain outside the main tree; disclose their absence.
+The current four-dataset index keeps current evidence and useful comparisons
+without committing temporary scripts, duplicate source trees or container files.

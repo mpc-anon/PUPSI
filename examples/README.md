@@ -11,3 +11,7 @@ The first two are the main entry points. Each report keeps its original
 configuration and source hashes. Later code does not rewrite earlier numbers.
 Older development studies and sixteen-worker special-purpose reports remain
 available through the [history index](../docs/HISTORY.md).
+
+For machine-readable dataset paths/status/fingerprints use [catalog.json](catalog.json).
+For file meanings, units, raw-data availability and validation limits use the
+[data guide](../docs/RESULTS.md). Start with [setup](../docs/SETUP.md) before running commands.

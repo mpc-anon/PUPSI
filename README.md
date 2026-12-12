@@ -1,109 +1,103 @@
 # PUPSI: Private Set Intersection with Local Polynomial Refreshes
 
-Research reference implementation of **Updatable Private Set Intersection via
-Local Polynomial Refreshes**. The current experiment profile precomputes
-bucket representations, computes the initial intersection with native RR22,
-exchanges full encrypted caches, and maintains the intersection with local
-updates. Only the designated receiver obtains the intersection.
+PUPSI maintains the intersection of two different private sets as both parties
+insert/delete elements. Only the designated receiver R obtains the intersection.
+The current implementation uses native RR22 for the initial O0, exchanges
+complete encrypted bucket caches, then updates only affected representations.
 
-## Read first
+## Start here
 
-- [Start with a real single-partition example: inputs, outputs and screenshots](examples/single-partition-demo/README.md)
-- [Experiment plan and exact stage accounting](docs/EXPERIMENT_PLAN.md)
-- [Docker reproduction guide](docs/EXPERIMENT_GUIDE.md)
-- [Single-process measurements and the ideal sixteen-partition model](docs/SINGLE_PARTITION_MODEL.md)
-- [Recorded results and their measurement scope](docs/RESULTS.md)
-- [Protocol implementation and verification boundaries](PROTOCOL_REVIEW.md)
-
-## Three separate costs
-
-| Stage | Included work | Reported separately |
-|---|---|---|
-| Precomputation | Initial bucket polynomials and fresh coefficient encryption; keys and base OT | Preparation time and setup traffic |
-| Online d=0 | Native RR22 computes O0; both parties exchange complete encrypted caches | Initial online time and communication |
-| Updates d>=1 | Refresh affected buckets; masked evaluation, decryption, private matching/OT and incremental intersection maintenance | Full round time and update communication |
-
-Both parties execute concurrently. An update uses the real O0 and caches
-established in that session. Current-batch polynomial construction and
-reencryption are included in update cost. State reuse is within-session;
-restoring secret protocol state across process restarts is not implemented.
-
-The selected performance model measures one arithmetic process per party
-on N/16 elements and uses that local elapsed value as the **ideal balanced
-sixteen-partition reference**. Communication is the sum of assumed partition
-traffic. Neither time is divided by sixteen or by two. These are projected
-global costs, not a measured global execution. Local elapsed time includes
-communication and waits. Copying cache bytes does not validate sixteen
-different inputs, independent sessions or global composition.
-
-## Build and check
-
-From the repository root in PowerShell, with Docker running:
-
-```powershell
-docker build -f Dockerfile.rr22 -t pupsi:rr22 .
-docker run --rm -e PUPSI_RR22_BINARY=/opt/rr22-visa-build/pupsi_rr22 pupsi:rr22 -m unittest discover -s tests -v
-New-Item -ItemType Directory -Force results | Out-Null
-```
-
-The native image uses pinned upstream archives and compatibility adaptations
-recorded in [native/rr22/manifest.json](native/rr22/manifest.json). Upstream
-source/licenses remain in the vendored archives. Network access is required
-for a first Docker build. NET_ADMIN is needed only for container-local
-network shaping; do not use host networking for shaped experiments.
-
-## Run the readable single-partition example
-
-```powershell
-docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/single_partition_demo.py --output /results/demo-NEW
-```
-
-Use a fresh output directory. This loopback demo requires no NET_ADMIN.
-It starts from S={a,b,c,d} and R={c,d,e,f}, then executes real RR22, complete
-cache exchange and four update rounds. R's outputs are {c,d}, {g}, {b,e,g},
-{b,c,e}, {b,c,e}; every element is checked independently after execution.
-The protocol uses hashed IDs while the harness displays readable labels.
-See [the full example](examples/single-partition-demo/README.md) for input
-histories, actual outputs, raw records and genuine screenshots.
-
-For performance experiments, the [guide](docs/EXPERIMENT_GUIDE.md) covers
-LAN/WAN200 partitions of 16,384/65,536 elements and the separate 4–64 update
-comparison with full native RR22 reruns.
-
-## Recorded evidence
-
-| Evidence | What actually ran |
+| I want to... | Read |
 |---|---|
-| [Readable correctness example](examples/single-partition-demo/README.md) | One partition, actual native RR22/caches, four updates; five exact correct states |
-| [Latest LAN/WAN measurements](examples/latest-network-20261212/report.md) | Latest optimized code, one process per owner, local N=16,384/65,536; global values explicitly projected |
-| [Earlier algorithm optimization comparison](examples/single-eval-optimization-20261212/report.md) | Local N=4,096 before/after, exact arithmetic checks, 34 unit tests |
-| [PUPSI versus full RR22](examples/small-updates-vs-rr22-20261211/rr22-comparison.md) | Real cached updates and full reruns on the exact resulting sets; u=4–64 |
+| Install/configure and run my first example | [Setup walkthrough](docs/SETUP.md) |
+| See actual inputs, operations, outputs and screenshots | [Readable single-partition example](examples/single-partition-demo/README.md) |
+| Understand what every code block does | [Code walkthrough](docs/CODE_GUIDE.md) |
+| Change a supported parameter | [Configuration reference](docs/CONFIGURATION.md) |
+| Run LAN/WAN measurements | [Experiment commands](docs/EXPERIMENT_GUIDE.md) |
+| Find data files and interpret the numbers | [Data guide](docs/RESULTS.md) and [catalog](examples/catalog.json) |
+| Understand accounting and the ideal sixteen-partition model | [Experiment plan](docs/EXPERIMENT_PLAN.md) |
 
-Results retain their original source hashes and configurations. Historical
-measurements are not silently updated after code changes. Passing tests
-establishes tested functional behavior, not a privacy proof or globally
-optimal performance. No full sixteen-partition execution or 2^22 global
-performance experiment has been measured.
+## Quickstart: one real partition
 
-## Implementation boundary
+With Git, Docker Desktop's WSL 2 Linux backend and PowerShell ready:
 
-The original cloud d=0 initialization remains available through `Dockerfile`
-and `python -m pupsi.experiment`; RR22 plus cache exchange is an explicit
-initialization variant. Updates retain the manuscript's receiver-deletion,
-sender-refresh, three-match and receiver-insertion order.
+```powershell
+git clone https://github.com/mpc-anon/PUPSI.git
+Set-Location PUPSI
+docker build -f Dockerfile.rr22 -t pupsi:rr22 .
+New-Item -ItemType Directory -Force results | Out-Null
+docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" pupsi:rr22 scripts/single_partition_demo.py --output /results/demo-001
+```
 
-The backend uses real Paillier, P-256 base OT, IKNP extension and garbled
-singleton equality. It assumes semi-honest parties and authenticated channels;
-local TCP is not authenticated remote deployment. Affected bucket indices
-and the stated batch metadata are disclosed. The measured Paillier1024
-profile is legacy and does not establish 128-bit computational security.
-See the protocol review for details.
+Already cloned? Run from that repository root and rebuild after pulling updates.
+Use a new output name each run. The [setup guide](docs/SETUP.md) explains every
+command, the image/container distinction, path mounts and common errors.
 
-`pupsi/` contains the protocol; `native/` the RR22 bridge and pinned archives;
-`scripts/` the current experiment runners/analyzers; `tests/` regression checks;
-`examples/` selected recorded evidence. Original manuscript files and credentials
-are not distributed. No project license has been selected on the author's behalf.
+Initial S={a,b,c,d}; initial R={c,d,e,f}. The actual demo sequence is:
 
-Earlier cloud studies, temporary source snapshots, obsolete screening scripts
-and superseded reports are removed from the main tree. Their original data
-and source remain accessible through the [history index](docs/HISTORY.md).
+| d | S operation | R operation | Actual R intersection |
+|---|---|---|---|
+| 0 | Initial input | Initial input | {c,d} |
+| 1 | Delete c; insert g | Delete c,d; insert g | {g} |
+| 2 | Delete a; insert e | Delete f; insert b | {b,e,g} |
+| 3 | Delete g; reinsert c | Delete g; reinsert c | {b,c,e} |
+| 4 | No change | No change | {b,c,e} |
+
+This executes real RR22, real cache exchange and updates in one partition;
+letters are readable harness labels for the 128-bit protocol IDs. The
+independent oracle checks every complete intersection after the roles exit.
+
+## Check the implementation and published records
+
+```powershell
+docker run --rm -e PUPSI_RR22_BINARY=/opt/rr22-visa-build/pupsi_rr22 pupsi:rr22 -m unittest discover -s tests -v
+docker run --rm --mount "type=bind,source=$($PWD.Path),target=/repo,readonly" pupsi:rr22 scripts/check_repository.py --root /repo
+```
+
+The unit suite exercises real cryptographic/OT and update behavior. The
+artifact checker rechecks demo raw outputs, compact-summary/projection
+consistency, fingerprints and local links; it does not rerun large experiments.
+
+## Three separately reported costs
+
+| Stage | Included work |
+|---|---|
+| Precomputation | Own initial buckets, padded polynomials, fresh coefficient encryption, keys/base OT |
+| Online d=0 | Native RR22 O0 and complete initial encrypted cache exchange |
+| Updates d>=1 | Current-batch refresh/encryption, masked evaluation, decryption, private matching/OT and incremental intersection maintenance |
+
+Both parties execute concurrently. Current update preparation is charged to
+that update. State is reused within-session. The ideal sixteen-partition
+model uses the maximum relevant local case mean and sums assumed traffic;
+it is not a measured sixteen-instance execution. Times include communication.
+
+## Data and source layout
+
+- [Latest LAN/WAN report](examples/latest-network-20261212/report.md): actual
+  local N=16,384/65,536; measured and ideal projected sections are separate.
+- [Example index](examples/README.md): the current demo, latest network data
+  and two useful historical comparisons, with original configurations intact.
+- `pupsi/`: protocol and independent harness; `native/`: pinned RR22 bridge/source;
+  `scripts/`: runners/analyzers/checker; `tests/`: regression checks;
+  `examples/`: curated evidence; `results/`: ignored new local runs.
+
+The [code guide](docs/CODE_GUIDE.md) maps files/functions to every protocol stage.
+Earlier studies and duplicate development material remain in [history](docs/HISTORY.md).
+
+## Research scope
+
+RR22 plus cache exchange replaces the manuscript's original cloud d=0;
+the cloud reference remains available through `Dockerfile`. The
+[protocol review](PROTOCOL_REVIEW.md) describes update order, metadata leakage,
+receiver-only output and remaining security/composition boundaries.
+
+The measured Paillier1024 setting is a legacy performance profile, not
+128-bit computational-security evidence. The custom research backend assumes
+semi-honest parties/authenticated channels; local TCP is not authenticated
+remote deployment. Passing tests is not a privacy proof. No actual global
+sixteen-partition or 2^22 performance run is claimed.
+
+Python/native dependency pins are in `requirements.txt` and
+[native/rr22/manifest.json](native/rr22/manifest.json). Third-party licenses
+remain with the vendored archives. Original manuscript files/credentials are
+not distributed; no project license is selected on the author's behalf.

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "fingerprint_format": "SHA256 of UTF-8 json.dumps(value, sort_keys=True, separators=(comma,colon), ensure_ascii=False), without newline",
+  "datasets": [
+    {
+      "id": "single-partition-demo",
+      "status": "primary_correctness",
+      "report": "examples/single-partition-demo/README.md",
+      "data": "examples/single-partition-demo/result.json",
+      "canonical_json_sha256": "259becac4ee5b728361b599d528395dd1dd2f1810fc7609600d329fcf3155d95",
+      "scope": "One real partition, readable fixture, five element-level states; not a performance benchmark."
+    },
+    {
+      "id": "latest-network-20261212",
+      "status": "primary_performance",
+      "report": "examples/latest-network-20261212/report.md",
+      "data": "examples/latest-network-20261212/network-comparison.json",
+      "canonical_json_sha256": "aee5255fa93e2eb811b6aa76649e23f2d57d212650fd0ddd119491a0740b9dec",
+      "scope": "LAN/WAN200 actual local N=16384/65536; ideal global projections in separate arrays."
+    },
+    {
+      "id": "single-eval-optimization-20261212",
+      "status": "historical_comparison",
+      "report": "examples/single-eval-optimization-20261212/report.md",
+      "data": "examples/single-eval-optimization-20261212/comparison.json",
+      "canonical_json_sha256": "67e827b36dee7775b5517ff39e2e21f7847aea7a0a9d5d2323dda8051fb232b4",
+      "scope": "Earlier N=4096 before/after algorithm samples; keep original version and source hashes."
+    },
+    {
+      "id": "small-updates-vs-rr22-20261211",
+      "status": "historical_comparison",
+      "report": "examples/small-updates-vs-rr22-20261211/rr22-comparison.md",
+      "data": "examples/small-updates-vs-rr22-20261211/rr22-comparison.json",
+      "canonical_json_sha256": "c52b0aef1a536bcb3a219aa0401ed57654198b38f89deaaecfb2ed825f74c743",
+      "scope": "Earlier cached updates against native full reruns; different process/thread and SSP settings."
+    }
+  ]
+}
