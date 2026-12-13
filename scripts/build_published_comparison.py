@@ -39,8 +39,8 @@ def main():
        'best_time_by_baseline':peaks,
        'best_BMS24_communication':max((r for r in deletion_pairs if r['baseline']==protocols[0]),key=lambda r:r['reported_comm_over_pupsi_online'])}
  assert peaks['LMR26-cuckoo']['N']==2**22 and peaks['LMR26-cuckoo']['u_per_party']==16 and peaks['LMR26-cuckoo']['network']=='WAN200'
- (root/'best-observed.json').write_text(json.dumps(best,indent=2)+'\n',encoding='utf-8')
- (root/'ratios.json').write_text(json.dumps({'definition':'baseline published value divided by PUPSI measured value; >1 means PUPSI lower for that metric. Not a matched-condition causal speedup.','rows':ratios},indent=2)+'\n',encoding='utf-8')
+ (root/'best-observed.json').write_text(json.dumps(best,indent=2)+'\n',encoding='utf-8',newline='\n')
+ (root/'ratios.json').write_text(json.dumps({'definition':'baseline published value divided by PUPSI measured value; >1 means PUPSI lower for that metric. Not a matched-condition causal speedup.','rows':ratios},indent=2)+'\n',encoding='utf-8',newline='\n')
  for name,rows in [('published-baselines.csv',baselines),('pupsi-cells.csv',cells),('ratios.csv',ratios)]:
   with (root/name).open('w',encoding='utf-8',newline='') as f:
    writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
@@ -110,11 +110,11 @@ $N$ & $u$ & BMS24 LAN & PUPSI online LAN & BMS24 WAN & PUPSI online WAN\\\midrul
 \par\smallskip\parbox{\textwidth}{\footnotesize BMS24 values are from its original Table 4; PUPSI values are individual active-cache measurements after preparation. WAN is 200 Mbit/s. Hardware and security profiles differ. LMR26's addition table begins at $u=256$, so no small-batch LMR26 addition value is inferred.}
 \end{table*}
 '''
- (root/'insertion-comparison.tex').write_text(table,encoding='utf-8')
+ (root/'insertion-comparison.tex').write_text(table,encoding='utf-8',newline='\n')
  evidence={'passed':True,'published_rows':len(baselines),'pupsi_cells':len(cells),'matched_configuration_ratios':len(ratios),
            'comparison_type':'Published implementation measurements versus existing local measurements; no new baseline execution',
            'data_sha256':{name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in ('published-baselines.json','pupsi-cells.json','source-manifest.json')}}
- (root/'validation.json').write_text(json.dumps(evidence,indent=2)+'\n',encoding='utf-8')
+ (root/'validation.json').write_text(json.dumps(evidence,indent=2)+'\n',encoding='utf-8',newline='\n')
  print(json.dumps(evidence,indent=2))
 
 if __name__=='__main__':main()

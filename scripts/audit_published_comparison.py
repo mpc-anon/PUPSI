@@ -40,5 +40,5 @@ report={'passed':True,'source_files_rehashed':len(manifest['pupsi_measurement_fi
         'best_time_configurations_checked':len(best['best_time_by_baseline']),
         'published_values':'Numeric transcription separately checked against rendered source PDF tables; not a new execution of the baseline implementations.',
         'scope':'Record integrity, role-clock consistency, exact-byte conversion and ratio arithmetic; not a cryptographic security proof.'}
-(folder/'audit.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+(folder/'audit.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n')
 print(json.dumps(report,indent=2))
