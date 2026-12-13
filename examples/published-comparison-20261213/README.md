@@ -13,7 +13,27 @@ PUPSI measurements. It does not claim a new local execution of the paper tables.
   [Paper](https://eprint.iacr.org/2026/438),
   [implementation](https://github.com/qqqqyyy/FastUPSI).
 
-## Read the figures
+## Compact manuscript figures
+
+![Insertion and mixed updates](compact-insertion-mixed.png)
+
+![Deletion time and communication](compact-deletion-comparison.png)
+
+These two complementary figures replace overlapping presentations in the paper.
+PUPSI's 36 insertion/mixed timing points and 18 deletion points each appear once.
+BMS24 insertion observations at 16/64 items are incorporated into the insertion
+panels; no 32-item value is manufactured. Communication is decimal MB throughout
+the compact figures. Update clocks still start after preparation and mutual
+readiness; the complete timing records and explicit field names remain below.
+
+The [coverage check](compact-figure-check.json) verifies all 54 distinct timing
+points. Rebuild the compact figures from the repository root:
+
+~~~powershell
+python scripts/plot_compact_paper.py
+~~~
+
+## Retained detailed figures
 
 ![Deletion update times](deletion-time-comparison.png)
 

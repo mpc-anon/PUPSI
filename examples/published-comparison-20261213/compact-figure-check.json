@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "unique_pupsi_time_points": 54,
+  "time_point_occurrences_in_primary_figures": 54,
+  "insertion_and_mixed_time_points": 36,
+  "deletion_time_points": 18,
+  "communication_unit": "MB = 10^6 bytes; baseline MiB converted before plotting",
+  "presentation": "Two complementary figures; no full-update or preparation-time curve; old detailed charts preserved",
+  "inputs_sha256": {
+    "pupsi-cells.json": "dd9e5a339cffaee74de38787a017e89d875e4302baae76d97b382bf15b661ff2",
+    "published-baselines.json": "2e99786ca0f5e998a87d4958eedd7dcf3774142da03389f4bec5de506afd696b"
+  }
+}
