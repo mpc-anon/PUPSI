@@ -1,7 +1,8 @@
-# Attributed comparison with BMS24 and LMR26
+# Attributed comparison with BMSTZ24 and LMR26
 
 This artifact combines **published implementation measurements** with existing
-PUPSI measurements. It does not claim a new local execution of the paper tables.
+PUPSI measurements. BMSTZ24 is called BMS24 in frozen source identifiers;
+the names refer to the same work. It does not claim a new local execution of the paper tables.
 
 - **BMS24**: Badrinarayanan, Miao, Shi, Tromanhauser and Zeng,
   *Updatable Private Set Intersection Revisited: Extended Functionalities,
@@ -15,16 +16,20 @@ PUPSI measurements. It does not claim a new local execution of the paper tables.
 
 ## Current manuscript figures
 
-![Insertion and mixed update times](compact-insertion-mixed.png)
+![Insertion update times](paper-insertion-time.png)
+
+![Mixed update times](paper-mixed-time.png)
 
 ![Deletion update times](paper-deletion-time.png)
 
 ![Deletion communication](paper-deletion-communication.png)
 
-The two timing figures use double-column layouts; communication is a separate
-single-column figure. The 36 insertion/mixed timing points and 18 deletion
-points each appear once. BMS24 insertion observations use hollow dashed markers;
-no missing 32-item observation is inferred. Communication is decimal MB.
+Insertion and mixed-update figures each fit one column, with LAN/WAN stacked.
+Deletion time uses a double-column six-panel layout; communication remains a
+separate single-column figure. Each of the 54 PUPSI timing points occurs once.
+Insertion legend entries identify both scheme and initial size using the actual
+series handles: filled connected PUPSI markers and hollow unconnected BMSTZ24
+markers. No missing 32-item observation is inferred. Communication is decimal MB.
 Communication markers show N=2^22 under LAN; envelopes cover all three initial
 sizes and both PUPSI links. They are ranges of observations, not confidence intervals.
 
@@ -39,7 +44,8 @@ python scripts/check_paper_consistency.py
 
 ## Retained detailed figures
 
-The [earlier six-panel timing chart](deletion-time-comparison.png),
+The [earlier combined insertion/mixed chart](compact-insertion-mixed.png),
+[earlier six-panel timing chart](deletion-time-comparison.png),
 [three-panel MiB communication chart](deletion-communication-comparison.png),
 [combined nine-panel MB chart](compact-deletion-comparison.png) and
 [insertion table](insertion-comparison.tex) remain available for traceability.

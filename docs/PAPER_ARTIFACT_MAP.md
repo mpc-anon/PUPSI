@@ -13,7 +13,7 @@ is maintained separately; it is not distributed by this repository.
 2. Read the [large-input controlled experiment](../examples/active-cache-20261213/comparison.md)
    for real full-set RR22 and localized update measurements.
 3. Open the [comparison results](../examples/published-comparison-20261213/README.md)
-   for the three current paper figures, source attribution and favorable/unfavorable points.
+   for the four current paper figures, source attribution and favorable/unfavorable points.
 4. Use the [data guide](RESULTS.md) and [catalog](../examples/catalog.json)
    to locate raw archives, checksums and earlier experiments.
 
@@ -22,7 +22,8 @@ is maintained separately; it is not distributed by this repository.
 | Presentation | Data | Interpretation |
 |---|---|---|
 | Single-column initialization table | [initial-RR22.json](../examples/active-cache-20261213/initial-RR22.json) | RR22 wrapper time/bytes and active-cache initialization time/bytes; native-core counters remain in the source |
-| Double-column insertion/mixed time, 2 by 2 | [pupsi-cells.json](../examples/published-comparison-20261213/pupsi-cells.json) and attributed insertion rows | 36 timing points; no missing baseline point is inferred |
+| Single-column insertion time, LAN/WAN stacked | [pupsi-cells.json](../examples/published-comparison-20261213/pupsi-cells.json) and attributed insertion rows | 18 PUPSI points; exact scheme/size legend; hollow BMSTZ24 markers at 16/64 only, with no interpolation |
+| Single-column mixed time, LAN/WAN stacked | Same measured cells | 18 PUPSI points, half insertion/half deletion per batch; no matching baseline |
 | Double-column deletion time, 2 by 3 | Same measured cells and [published-baselines.json](../examples/published-comparison-20261213/published-baselines.json) | 18 timing points; LAN/WAN and all three initial sizes |
 | Single-column deletion communication | Exact sent-byte counters and attributed deletion rows | Markers show N=2^22, LAN; envelopes cover the three sizes and both PUPSI links, not confidence intervals |
 
@@ -30,6 +31,13 @@ Every one of the 54 measured PUPSI update timing points occurs once in these
 primary figures. All current paper communication axes use decimal MB (10^6 bytes).
 Earlier retained detailed communication figures use MiB (2^20 bytes) and are
 explicitly historical. Raw byte counts and original reported units are retained.
+
+The related-work feature table uses the seven constructions in the
+[manifest](../examples/published-comparison-20261213/paper-layout.json),
+with one BMSTZ24 row and no repetition column. Its arithmetic-locality column
+is conditional on fixed capacity/primitive parameters and is not a ranking of
+elapsed time. BMSTZ24 is the same source called BMS24 in frozen dataset IDs;
+the IDs and original values are unchanged.
 
 ## Configuration and timing boundary
 

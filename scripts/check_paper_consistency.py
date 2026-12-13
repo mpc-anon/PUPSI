@@ -59,8 +59,11 @@ def main():
   assert all(s in main for s in ('26.66','129.48','95.31'))
   assert 'after both owners have prepared the current batch and passed a mutual-ready barrier' in evaluation
   assert 'each with one arithmetic process' in evaluation and 'RR22 uses one thread' in evaluation
+  feature=next(x for x in re.findall(r'\\begin\{table\*\}.*?\\end\{table\*\}',main,re.S) if r'\label{tab:features}' in x)
+  assert 'Repetition' not in feature and feature.count('BMSTZ24~')==1
+  assert all(row in feature for row in layout['related_work_table']['rows'])
   assert '192 per owner' in evaluation and 'not complete-cache provisioning or residency' in evaluation
-  paper_checks={'title_and_pdf_metadata':True,'data_snapshots':5,'figure_PDF_bytes':3,'column_layout':True,'headline_values_and_phase_boundary':True}
+  paper_checks={'title_and_pdf_metadata':True,'data_snapshots':5,'figure_PDF_bytes':len(layout['figures']),'column_layout':True,'headline_values_and_phase_boundary':True}
  report={'passed':True,'title':title,'measured_time_points_reconciled':54,'headline_time_factors':layout['best_time_factors'],
          'communication_reduction_percent':95.31,'parameters_checked_across_initial_sizes':3,
          'primary_figures':len(layout['figures']),'local_paper_checks':paper_checks,

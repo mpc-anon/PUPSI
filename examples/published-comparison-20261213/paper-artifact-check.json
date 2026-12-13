@@ -8,7 +8,7 @@
   },
   "communication_reduction_percent": 95.31,
   "parameters_checked_across_initial_sizes": 3,
-  "primary_figures": 3,
+  "primary_figures": 4,
   "local_paper_checks": null,
   "scope": "Artifact/source/data consistency; not a new performance run or cryptographic security proof."
 }

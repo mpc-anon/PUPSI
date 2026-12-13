@@ -24,10 +24,14 @@
   "communication_unit": "MB = 10^6 application bytes; baseline MiB converted before plotting",
   "figures": [
     {
-      "stem": "compact-insertion-mixed",
-      "columns": 2,
-      "purpose": "Insertion and mixed update times; shared BMS24 insertion points",
-      "pupsi_time_points": 36
+      "stem": "paper-insertion-time",
+      "columns": 1,
+      "timepoints": 18
+    },
+    {
+      "stem": "paper-mixed-time",
+      "columns": 1,
+      "timepoints": 18
     },
     {
       "stem": "paper-deletion-time",
@@ -61,5 +65,26 @@
     "BMS24-reported-by-LMR26": 129.48
   },
   "best_communication_factor_vs_BMS24": 21.34,
-  "data_policy": "Measured input files and source archives unchanged; detailed and earlier figures retained"
+  "data_policy": "Measured input files and source archives unchanged; detailed and earlier figures retained",
+  "related_work_table": {
+    "rows": [
+      "BMSTZ24",
+      "LMR26 tree",
+      "LMR26 OKVS",
+      "LMR26 cuckoo",
+      "ACF+26",
+      "LTSQ26",
+      "PUPSI"
+    ],
+    "columns": [
+      "Construction",
+      "Insertion",
+      "Deletion",
+      "Only receiver gets output",
+      "No explicit N term in update arithmetic"
+    ],
+    "repetition_column": false,
+    "BMSTZ24_rows": 1,
+    "scope": "Cited complete constructions; fixed capacity and primitive parameters; not an unconditional latency ordering"
+  }
 }
