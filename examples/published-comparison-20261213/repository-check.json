@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "catalog_datasets": 7,
+  "catalog_datasets": 8,
   "demo_elementwise_states_rechecked": 5,
   "latest_network_compact_summary_states_checked": 124,
   "local18_network_compact_summary_states_checked": 62,
@@ -17,6 +17,6 @@
   },
   "recorded_source_archives_checked": 2,
   "large_run_raw_intersections_rechecked": false,
-  "local_document_links_checked": 238,
+  "local_document_links_checked": 257,
   "scope": "Demo raw element checks; network compact-summary/projection consistency; catalog fingerprints and local file links. Not a new protocol/performance run or privacy proof."
 }

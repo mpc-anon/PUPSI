@@ -5,7 +5,13 @@
   "insertion_and_mixed_time_points": 36,
   "deletion_time_points": 18,
   "communication_unit": "MB = 10^6 bytes; baseline MiB converted before plotting",
-  "presentation": "Two complementary figures; no full-update or preparation-time curve; old detailed charts preserved",
+  "primary_figures": [
+    "compact-insertion-mixed",
+    "paper-deletion-time",
+    "paper-deletion-communication"
+  ],
+  "communication_markers": "N=2^22 LAN; envelopes span all initial sizes and both PUPSI links; not confidence intervals",
+  "presentation": "Three complementary figures; time plots span two columns and communication fits one; no full-update or preparation-time curve; earlier layouts preserved",
   "inputs_sha256": {
     "pupsi-cells.json": "dd9e5a339cffaee74de38787a017e89d875e4302baae76d97b382bf15b661ff2",
     "published-baselines.json": "2e99786ca0f5e998a87d4958eedd7dcf3774142da03389f4bec5de506afd696b"

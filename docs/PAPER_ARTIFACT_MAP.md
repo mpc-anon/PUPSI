@@ -1,0 +1,80 @@
+# Paper and artifact map
+
+**PUPSI: Small-Batch Updates for Private Set Intersection over Large Sets**
+
+The manuscript presents the construction, model, analysis and selected results.
+This repository provides configuration, executable reproduction steps, readable
+inputs/outputs, full counters and attributed source data. The manuscript source
+is maintained separately; it is not distributed by this repository.
+
+## Reading route
+
+1. Follow [setup](SETUP.md) and the [reader guide](READER_GUIDE.md) to run the tiny example.
+2. Read the [large-input controlled experiment](../examples/active-cache-20261213/comparison.md)
+   for real full-set RR22 and localized update measurements.
+3. Open the [comparison results](../examples/published-comparison-20261213/README.md)
+   for the three current paper figures, source attribution and favorable/unfavorable points.
+4. Use the [data guide](RESULTS.md) and [catalog](../examples/catalog.json)
+   to locate raw archives, checksums and earlier experiments.
+
+## Figure and table responsibilities
+
+| Presentation | Data | Interpretation |
+|---|---|---|
+| Single-column initialization table | [initial-RR22.json](../examples/active-cache-20261213/initial-RR22.json) | RR22 wrapper time/bytes and active-cache initialization time/bytes; native-core counters remain in the source |
+| Double-column insertion/mixed time, 2 by 2 | [pupsi-cells.json](../examples/published-comparison-20261213/pupsi-cells.json) and attributed insertion rows | 36 timing points; no missing baseline point is inferred |
+| Double-column deletion time, 2 by 3 | Same measured cells and [published-baselines.json](../examples/published-comparison-20261213/published-baselines.json) | 18 timing points; LAN/WAN and all three initial sizes |
+| Single-column deletion communication | Exact sent-byte counters and attributed deletion rows | Markers show N=2^22, LAN; envelopes cover the three sizes and both PUPSI links, not confidence intervals |
+
+Every one of the 54 measured PUPSI update timing points occurs once in these
+primary figures. All current paper communication axes use decimal MB (10^6 bytes).
+Earlier retained detailed communication figures use MiB (2^20 bytes) and are
+explicitly historical. Raw byte counts and original reported units are retained.
+
+## Configuration and timing boundary
+
+Initial sizes per party are 2^18, 2^20 and 2^22; updates per party are 16, 32
+and 64. Each party uses one arithmetic worker; parties execute concurrently.
+The profile uses degree bound delta=100, bucket expansion 8, legacy Paillier1024,
+and RR22 with one thread and statistical parameter 44. See the
+[layout/configuration manifest](../examples/published-comparison-20261213/paper-layout.json).
+
+Update clocks start after local current-batch preparation and mutual readiness.
+They include interaction, dependent evaluation/decryption/private matching,
+state maintenance and the final barrier. Preparation and complete-update
+counters remain available in the raw records. This is not a 16-process result.
+
+RR22 computes the genuine full-size initial intersection. Only 192 queried
+encrypted bucket caches per owner are materialized. Unchanged caches outside
+the controlled update region are not constructed; full-cache provisioning,
+large-cache residency effects and arbitrary bucket access are not measured.
+One target sample per cell supports descriptive observations, not statistical
+claims of equality or universal speedups.
+
+The best observed shared deletion point gives time ratios 26.66 and 129.48
+against LMR26 cuckoo and the BMS24 deletion measurements in LMR26 respectively.
+This is a scoped cross-report comparison, not a matched-host/security experiment.
+Insertion and communication tradeoffs are also retained and discussed.
+
+## Rebuild and verify
+
+From the repository root, with Python and matplotlib installed:
+
+```powershell
+python scripts/plot_compact_paper.py
+python scripts/audit_published_comparison.py
+python scripts/check_paper_consistency.py
+python scripts/check_repository.py
+```
+
+These commands redraw included records and check data/figure/configuration
+consistency; they do not execute a new protocol benchmark or prove security.
+For an available local LaTeX source folder, an additional check is supported:
+
+```powershell
+python scripts/check_paper_consistency.py --paper path/to/manuscript
+```
+
+The [current figure coverage check](../examples/published-comparison-20261213/compact-figure-check.json)
+records unique timing points and input hashes. Source measurements and archives
+are preserved; editorial updates do not replace earlier measured values.

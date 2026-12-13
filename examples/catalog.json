@@ -57,6 +57,14 @@
       "data": "examples/small-updates-vs-rr22-20261211/rr22-comparison.json",
       "canonical_json_sha256": "c52b0aef1a536bcb3a219aa0401ed57654198b38f89deaaecfb2ed825f74c743",
       "scope": "Earlier cached updates against native full reruns; different process/thread and SSP settings."
+    },
+    {
+      "id": "published-comparison-20261213",
+      "status": "published_baseline_comparison",
+      "report": "examples/published-comparison-20261213/README.md",
+      "data": "examples/published-comparison-20261213/ratios.json",
+      "canonical_json_sha256": "b80e0de3801e83dff8e1be79b566dd2cea21c97e75e381dac876be517c842222",
+      "scope": "35 attributed published rows; 54 measured PUPSI cells; 62 shared-configuration ratios; descriptive cross-report comparison, no new benchmark."
     }
   ]
 }

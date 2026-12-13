@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "title": "PUPSI: Small-Batch Updates for Private Set Intersection over Large Sets",
+  "parameters": {
+    "N_per_party": [
+      262144,
+      1048576,
+      4194304
+    ],
+    "u_per_party": [
+      16,
+      32,
+      64
+    ],
+    "delta": 100,
+    "workers": 1,
+    "rr22_threads": 1,
+    "rr22_ssp": 44,
+    "paillier_bits": 1024,
+    "bucket_expansion": 8,
+    "materialized_buckets_per_owner": 192
+  },
+  "measurement_boundary": "After current-batch local preparation and mutual-ready barrier; includes interaction, waiting and final synchronization",
+  "communication_unit": "MB = 10^6 application bytes; baseline MiB converted before plotting",
+  "figures": [
+    {
+      "stem": "compact-insertion-mixed",
+      "columns": 2,
+      "purpose": "Insertion and mixed update times; shared BMS24 insertion points",
+      "pupsi_time_points": 36
+    },
+    {
+      "stem": "paper-deletion-time",
+      "columns": 2,
+      "purpose": "Deletion times across sizes and links",
+      "pupsi_time_points": 18
+    },
+    {
+      "stem": "paper-deletion-communication",
+      "columns": 1,
+      "purpose": "Deletion communication; N=2^22 markers with configuration envelopes",
+      "pupsi_time_points": 0
+    }
+  ],
+  "initialization_table": {
+    "columns": 1,
+    "N_per_party": [
+      262144,
+      1048576,
+      4194304
+    ],
+    "metrics": [
+      "RR22_wrapper_seconds",
+      "RR22_sent_bytes",
+      "partial_cache_d0_seconds",
+      "partial_cache_d0_sent_bytes"
+    ]
+  },
+  "best_time_factors": {
+    "LMR26-cuckoo": 26.66,
+    "BMS24-reported-by-LMR26": 129.48
+  },
+  "best_communication_factor_vs_BMS24": 21.34,
+  "data_policy": "Measured input files and source archives unchanged; detailed and earlier figures retained"
+}

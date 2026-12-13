@@ -1,5 +1,8 @@
 # Read, configure and reproduce PUPSI
 
+For current manuscript figures, parameters and evidence boundaries, see the
+[paper/artifact map](PAPER_ARTIFACT_MAP.md).
+
 Follow the tiny input/output example first, then choose a performance profile.
 Commands here are **Windows PowerShell**, run from the repository root after
 building the image in [setup](SETUP.md). The tested route is Linux x86-64 Docker

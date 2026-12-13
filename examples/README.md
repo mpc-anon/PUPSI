@@ -2,6 +2,7 @@
 
 | Start here | Purpose |
 |---|---|
+| [Paper figures and attributed comparisons](published-comparison-20261213/README.md) | Current figure set, original counters, published source attribution and scoped ratios |
 | [Readable single-partition demo](single-partition-demo/README.md) | Actual inputs, operations and outputs; five exact correct states; Docker commands and genuine screenshots |
 | [Large-input controlled online pilot](active-cache-20261213/comparison.md) | Real full-set RR22 at N=2^18/20/22; only 192 queried caches per party; 111 complete fingerprints independently rechecked; one sample per cell |
 | [Latest LAN/WAN measurements](latest-network-20261212/report.md) | Precomputation, d=0 and updates measured separately; projected global values clearly labeled |

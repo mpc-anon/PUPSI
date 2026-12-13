@@ -1,4 +1,4 @@
-# PUPSI: Private Set Intersection with Local Polynomial Refreshes
+# PUPSI: Small-Batch Updates for Private Set Intersection over Large Sets
 
 PUPSI maintains the intersection of two different private sets as both parties
 insert/delete elements. Only the designated receiver R obtains the intersection.
@@ -8,6 +8,10 @@ The explicit [active-cache benchmark](docs/ACTIVE_PARTITION_EXPERIMENT.md)
 keeps real full-set RR22 while preparing only buckets queried by its controlled
 updates. Initial and current-update local preparation are reported separately
 from online interaction.
+
+For the paper-facing results, figure roles and exact data provenance, start with
+the [paper/artifact map](docs/PAPER_ARTIFACT_MAP.md). Reproduction instructions
+and full accounting remain here; the manuscript presents results and analysis.
 
 ## Visual overview
 

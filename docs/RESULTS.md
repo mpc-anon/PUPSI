@@ -1,5 +1,8 @@
 # Data guide and recorded results
 
+For current manuscript figures, parameters and evidence boundaries, see the
+[paper/artifact map](PAPER_ARTIFACT_MAP.md).
+
 The machine-readable index is [examples/catalog.json](../examples/catalog.json).
 It identifies each selected dataset, its purpose, primary JSON and report.
 Its canonical-JSON SHA256 fingerprints ignore formatting differences, not

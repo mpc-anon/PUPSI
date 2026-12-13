@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "title": "PUPSI: Small-Batch Updates for Private Set Intersection over Large Sets",
+  "measured_time_points_reconciled": 54,
+  "headline_time_factors": {
+    "LMR26-cuckoo": 26.66,
+    "BMS24-reported-by-LMR26": 129.48
+  },
+  "communication_reduction_percent": 95.31,
+  "parameters_checked_across_initial_sizes": 3,
+  "primary_figures": 3,
+  "local_paper_checks": null,
+  "scope": "Artifact/source/data consistency; not a new performance run or cryptographic security proof."
+}

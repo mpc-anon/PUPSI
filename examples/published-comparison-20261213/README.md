@@ -13,31 +13,37 @@ PUPSI measurements. It does not claim a new local execution of the paper tables.
   [Paper](https://eprint.iacr.org/2026/438),
   [implementation](https://github.com/qqqqyyy/FastUPSI).
 
-## Compact manuscript figures
+## Current manuscript figures
 
-![Insertion and mixed updates](compact-insertion-mixed.png)
+![Insertion and mixed update times](compact-insertion-mixed.png)
 
-![Deletion time and communication](compact-deletion-comparison.png)
+![Deletion update times](paper-deletion-time.png)
 
-These two complementary figures replace overlapping presentations in the paper.
-PUPSI's 36 insertion/mixed timing points and 18 deletion points each appear once.
-BMS24 insertion observations at 16/64 items are incorporated into the insertion
-panels; no 32-item value is manufactured. Communication is decimal MB throughout
-the compact figures. Update clocks still start after preparation and mutual
-readiness; the complete timing records and explicit field names remain below.
+![Deletion communication](paper-deletion-communication.png)
 
-The [coverage check](compact-figure-check.json) verifies all 54 distinct timing
-points. Rebuild the compact figures from the repository root:
+The two timing figures use double-column layouts; communication is a separate
+single-column figure. The 36 insertion/mixed timing points and 18 deletion
+points each appear once. BMS24 insertion observations use hollow dashed markers;
+no missing 32-item observation is inferred. Communication is decimal MB.
+Communication markers show N=2^22 under LAN; envelopes cover all three initial
+sizes and both PUPSI links. They are ranges of observations, not confidence intervals.
 
-~~~powershell
+See the [paper/artifact map](../../docs/PAPER_ARTIFACT_MAP.md) for parameters,
+timing boundaries, initialization-table fields and the reading route. The
+[coverage check](compact-figure-check.json) verifies all 54 timing points.
+
+```powershell
 python scripts/plot_compact_paper.py
-~~~
+python scripts/check_paper_consistency.py
+```
 
 ## Retained detailed figures
 
-![Deletion update times](deletion-time-comparison.png)
-
-![Deletion communication](deletion-communication-comparison.png)
+The [earlier six-panel timing chart](deletion-time-comparison.png),
+[three-panel MiB communication chart](deletion-communication-comparison.png),
+[combined nine-panel MB chart](compact-deletion-comparison.png) and
+[insertion table](insertion-comparison.tex) remain available for traceability.
+They are not additional primary manuscript results.
 
 Each size is per party. Updates are 16, 32 or 64 deletions per party.
 Times use logarithmic axes. PUPSI curves show **prepared online time only**:
@@ -57,7 +63,7 @@ per deletion. It is not treated as pure deletion or matched to PUPSI's half/half
 mixed updates. LMR26's published addition table starts at 256 insertions per party;
 no 16/32/64-item insertion result is extrapolated. Original BMS24 insertion points
 are separately transcribed, with only the common 16/64-item configurations used
-in the manuscript's insertion table.
+in the current insertion timing panels.
 
 ## Findings supported by these records
 

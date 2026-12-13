@@ -1,4 +1,4 @@
-"""Two complementary manuscript figures; raw data and detailed charts remain available."""
+"""Complementary manuscript figures; raw data and earlier layouts remain available."""
 import argparse,json,hashlib
 from pathlib import Path
 import matplotlib
@@ -56,31 +56,47 @@ def main():
 
  protocols=['BMS24-reported-by-LMR26','LMR26-tree','LMR26-cuckoo']
  styles=[('PUPSI','PUPSI','#0072B2','o'),(protocols[0],'BMS24','#D55E00','s'),(protocols[1],'LMR26 tree','#009E73','^'),(protocols[2],'LMR26 cuckoo','#A64D79','D')]
- fig,axs=plt.subplots(3,3,figsize=(7.05,5.15))
- fig.subplots_adjust(left=.075,right=.99,bottom=.09,top=.86,wspace=.23,hspace=.67)
- for r in range(3):
-  net='LAN' if r!=1 else 'WAN200'
+ fig,axs=plt.subplots(2,3,figsize=(7.05,3.65))
+ fig.subplots_adjust(left=.075,right=.99,bottom=.12,top=.81,wspace=.23,hspace=.67)
+ for r,net in enumerate(('LAN','WAN200')):
   for col,n in enumerate(ns):
    ax=axs[r,col]
    for p,label,color,marker in styles:
     if p=='PUPSI':
-     ys=[own(n,net,'delete',u)['online_seconds'] if r<2 else own(n,'LAN','delete',u)['online_sent_bytes']/1e6 for u in us]
+     ys=[own(n,net,'delete',u)['online_seconds'] for u in us]
     else:
-     ys=[prior(p,n,u)[net+'_seconds'] if r<2 else prior(p,n,u)['normalized_comm_MiB']*2**20/1e6 for u in us]
+     ys=[prior(p,n,u)[net+'_seconds'] for u in us]
     ax.plot(us,ys,label=label,color=color,marker=marker,markersize=3.1)
-   style(ax);ax.set_yscale('log');ax.set_ylim((.7,650) if r<2 else (.08,350))
-   title=('LAN' if r==0 else 'WAN' if r==1 else 'Communication')
+   style(ax);ax.set_yscale('log');ax.set_ylim(.7,650)
+   title='LAN' if r==0 else 'WAN'
    ax.set_title(rf'({chr(97+r*3+col)}) {title}, $N=2^{{{n.bit_length()-1}}}$',fontsize=8,pad=4)
-   if col==0:ax.set_ylabel('Update time (s)' if r<2 else 'Communication (MB)')
-   if r<2:coverage.extend([(n,net,'delete',u) for u in us])
+   if col==0:ax.set_ylabel('Update time (s)')
+   coverage.extend([(n,net,'delete',u) for u in us])
  handles,labels=axs[0,0].get_legend_handles_labels()
  fig.legend(handles,labels,loc='upper center',ncol=2,frameon=False,bbox_to_anchor=(.53,1.005),columnspacing=2.5)
- save(fig,'compact-deletion-comparison')
+ save(fig,'paper-deletion-time')
+ fig,ax=plt.subplots(figsize=(3.35,2.55))
+ fig.subplots_adjust(left=.18,right=.98,bottom=.19,top=.79)
+ for p,label,color,marker in styles:
+  if p=='PUPSI':
+   values=[[own(n,net,'delete',u)['online_sent_bytes']/1e6 for n in ns for net in ('LAN','WAN200')] for u in us]
+   ys=[own(2**22,'LAN','delete',u)['online_sent_bytes']/1e6 for u in us]
+  else:
+   values=[[prior(p,n,u)['normalized_comm_MiB']*2**20/1e6 for n in ns] for u in us]
+   ys=[prior(p,2**22,u)['normalized_comm_MiB']*2**20/1e6 for u in us]
+  ax.fill_between(us,[min(v) for v in values],[max(v) for v in values],color=color,alpha=.15,linewidth=0)
+  ax.plot(us,ys,label=label,color=color,marker=marker,markersize=3.3)
+ style(ax);ax.set_yscale('log');ax.set_ylim(.08,350);ax.set_ylabel('Communication (MB)')
+ handles,labels=ax.get_legend_handles_labels()
+ fig.legend(handles,labels,loc='upper center',ncol=2,frameon=False,bbox_to_anchor=(.55,1.015),columnspacing=1.2,handlelength=1.3)
+ save(fig,'paper-deletion-communication')
  assert len(coverage)==54 and len(set(coverage))==54
  report={'passed':True,'unique_pupsi_time_points':54,'time_point_occurrences_in_primary_figures':54,
          'insertion_and_mixed_time_points':36,'deletion_time_points':18,
          'communication_unit':'MB = 10^6 bytes; baseline MiB converted before plotting',
-         'presentation':'Two complementary figures; no full-update or preparation-time curve; old detailed charts preserved',
+         'primary_figures':['compact-insertion-mixed','paper-deletion-time','paper-deletion-communication'],
+         'communication_markers':'N=2^22 LAN; envelopes span all initial sizes and both PUPSI links; not confidence intervals',
+         'presentation':'Three complementary figures; time plots span two columns and communication fits one; no full-update or preparation-time curve; earlier layouts preserved',
          'inputs_sha256':{n:hashlib.sha256((root/n).read_bytes()).hexdigest() for n in ('pupsi-cells.json','published-baselines.json')}}
  (root/'compact-figure-check.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n')
  print(json.dumps(report,indent=2))
