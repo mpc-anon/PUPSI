@@ -86,5 +86,22 @@
     "repetition_column": false,
     "BMSTZ24_rows": 1,
     "scope": "Cited complete constructions; fixed capacity and primitive parameters; not an unconditional latency ordering"
+  },
+  "numerical_baseline_source": {
+    "file": "paper-baselines.json",
+    "selection": "paper-selection.json",
+    "source": "LMR26 Table 4 only",
+    "rows": 27,
+    "ratio_file": "paper-ratios.json",
+    "ratio_pairs": 54
+  },
+  "line_styles": {
+    "PUPSI": "solid, filled markers",
+    "published_baselines": "dashed, hollow markers"
+  },
+  "workload_figures": {
+    "insertion": "PUPSI self-evaluation; no same-batch baseline in LMR26 Table 3",
+    "mixed": "PUPSI self-evaluation; no matched baseline",
+    "deletion": "LMR26 Table 4 common configurations"
   }
 }

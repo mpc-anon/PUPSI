@@ -22,10 +22,16 @@ is maintained separately; it is not distributed by this repository.
 | Presentation | Data | Interpretation |
 |---|---|---|
 | Single-column initialization table | [initial-RR22.json](../examples/active-cache-20261213/initial-RR22.json) | RR22 wrapper time/bytes and active-cache initialization time/bytes; native-core counters remain in the source |
-| Single-column insertion time, LAN/WAN stacked | [pupsi-cells.json](../examples/published-comparison-20261213/pupsi-cells.json) and attributed insertion rows | 18 PUPSI points; exact scheme/size legend; hollow BMSTZ24 markers at 16/64 only, with no interpolation |
+| Single-column insertion time, LAN/WAN stacked | [pupsi-cells.json](../examples/published-comparison-20261213/pupsi-cells.json) | 18 PUPSI self-measurements; no same-batch insertion baseline in LMR26 |
 | Single-column mixed time, LAN/WAN stacked | Same measured cells | 18 PUPSI points, half insertion/half deletion per batch; no matching baseline |
-| Double-column deletion time, 2 by 3 | Same measured cells and [published-baselines.json](../examples/published-comparison-20261213/published-baselines.json) | 18 timing points; LAN/WAN and all three initial sizes |
+| Double-column deletion time, 2 by 3 | Same measured cells and [paper-baselines.json](../examples/published-comparison-20261213/paper-baselines.json) | 18 timing points; LAN/WAN and all three initial sizes |
 | Single-column deletion communication | Exact sent-byte counters and attributed deletion rows | Markers show N=2^22, LAN; envelopes cover the three sizes and both PUPSI links, not confidence intervals |
+
+All current numerical baselines come from LMR26 Table 4, including its BMSTZ24
+measurements. The [selection record](../examples/published-comparison-20261213/paper-selection.json)
+contains 27 source rows and 54 ratio pairs; earlier 35-row/62-pair archives remain
+unchanged. LMR26 insertion batches begin at 256, outside the measured small
+updates. Published deletion curves are dashed/hollow; PUPSI curves are solid/filled.
 
 Every one of the 54 measured PUPSI update timing points occurs once in these
 primary figures. All current paper communication axes use decimal MB (10^6 bytes).
@@ -69,6 +75,7 @@ Insertion and communication tradeoffs are also retained and discussed.
 From the repository root, with Python and matplotlib installed:
 
 ```powershell
+python scripts/select_eurocrypt_baselines.py
 python scripts/plot_compact_paper.py
 python scripts/audit_published_comparison.py
 python scripts/check_paper_consistency.py

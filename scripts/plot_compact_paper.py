@@ -14,7 +14,8 @@ def main():
  args=parser.parse_args();root=args.dataset.resolve()
  output=(args.output or root).resolve();output.mkdir(parents=True,exist_ok=True)
  cells=json.loads((root/'pupsi-cells.json').read_text(encoding='utf-8'))['cells']
- baseline=json.loads((root/'published-baselines.json').read_text(encoding='utf-8'))['rows']
+ baseline=json.loads((root/'paper-baselines.json').read_text(encoding='utf-8'))['rows']
+ assert len(baseline)==27 and all(b['source']=='LMR26-Table4' for b in baseline)
  ns=[2**18,2**20,2**22];us=[16,32,64]
  colors=['#0072B2','#D55E00','#009E73'];markers=['o','s','^']
  def own(n,net,kind,u):return next(c for c in cells if (c['N'],c['network'],c['workload'],c['u_per_party'])==(n,net,kind,u))
@@ -34,27 +35,22 @@ def main():
    if ext=='svg':target.write_text('\n'.join(s.rstrip() for s in target.read_text(encoding='utf-8').splitlines())+'\n',encoding='utf-8',newline='\n')
   plt.close(fig)
  coverage=[]
- for kind,stem,height in (('insert','paper-insertion-time',3.85),('mixed','paper-mixed-time',3.35)):
+ for kind,stem,height in (('insert','paper-insertion-time',3.35),('mixed','paper-mixed-time',3.35)):
   fig,axs=plt.subplots(2,1,figsize=(3.35,height))
-  fig.subplots_adjust(left=.17,right=.985,bottom=.105,top=.765 if kind=='insert' else .83,hspace=.61)
+  fig.subplots_adjust(left=.17,right=.985,bottom=.105,top=.83,hspace=.61)
   for r,net in enumerate(('LAN','WAN200')):
    ax=axs[r]
    for n,color,marker in zip(ns,colors,markers):
     ys=[own(n,net,kind,u)['online_seconds'] for u in us]
     coverage.extend([(n,net,kind,u) for u in us])
-    label=rf'PUPSI, $N=2^{{{n.bit_length()-1}}}$' if kind=='insert' else rf'$N=2^{{{n.bit_length()-1}}}$'
+    label=rf'$N=2^{{{n.bit_length()-1}}}$'
     ax.plot(us,ys,color=color,marker=marker,markersize=3.5,label=label)
-   if kind=='insert':
-    for n,color,marker in zip(ns[1:],colors[1:],markers[1:]):
-     ax.plot([16,64],[prior('BMS24-addition',n,u,'insert')[net+'_seconds'] for u in (16,64)],
-       color=color,marker=marker,markersize=4.0,markerfacecolor='white',markeredgewidth=.9,
-       linestyle='None',label=rf'BMSTZ24, $N=2^{{{n.bit_length()-1}}}$')
    style(ax);ax.set_ylim(bottom=0);ax.margins(y=.10);ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
    ax.set_title(('(a) LAN' if r==0 else '(b) WAN'),fontsize=8,pad=4)
    ax.set_ylabel('Update time (s)')
   handles,labels=axs[0].get_legend_handles_labels()
-  fig.legend(handles,labels,loc='upper center',ncol=2 if kind=='insert' else 3,frameon=False,
-    fontsize=7 if kind=='insert' else 7.5,bbox_to_anchor=(.55,.995),columnspacing=.95,handlelength=1.2,handletextpad=.45)
+  fig.legend(handles,labels,loc='upper center',ncol=3,frameon=False,
+    fontsize=7.5,bbox_to_anchor=(.55,.995),columnspacing=.95,handlelength=1.2,handletextpad=.45)
   save(fig,stem)
 
  protocols=['BMS24-reported-by-LMR26','LMR26-tree','LMR26-cuckoo']
@@ -69,7 +65,8 @@ def main():
      ys=[own(n,net,'delete',u)['online_seconds'] for u in us]
     else:
      ys=[prior(p,n,u)[net+'_seconds'] for u in us]
-    ax.plot(us,ys,label=label,color=color,marker=marker,markersize=3.1)
+    ax.plot(us,ys,label=label,color=color,marker=marker,markersize=3.1,
+      linestyle='-' if p=='PUPSI' else '--',markerfacecolor=color if p=='PUPSI' else 'white')
    style(ax);ax.set_yscale('log');ax.set_ylim(.7,650)
    title='LAN' if r==0 else 'WAN'
    ax.set_title(rf'({chr(97+r*3+col)}) {title}, $N=2^{{{n.bit_length()-1}}}$',fontsize=8,pad=4)
@@ -88,7 +85,8 @@ def main():
    values=[[prior(p,n,u)['normalized_comm_MiB']*2**20/1e6 for n in ns] for u in us]
    ys=[prior(p,2**22,u)['normalized_comm_MiB']*2**20/1e6 for u in us]
   ax.fill_between(us,[min(v) for v in values],[max(v) for v in values],color=color,alpha=.15,linewidth=0)
-  ax.plot(us,ys,label=label,color=color,marker=marker,markersize=3.3)
+  ax.plot(us,ys,label=label,color=color,marker=marker,markersize=3.3,
+    linestyle='-' if p=='PUPSI' else '--',markerfacecolor=color if p=='PUPSI' else 'white')
  style(ax);ax.set_yscale('log');ax.set_ylim(.08,350);ax.set_ylabel('Communication (MB)')
  handles,labels=ax.get_legend_handles_labels()
  fig.legend(handles,labels,loc='upper center',ncol=2,frameon=False,bbox_to_anchor=(.55,1.015),columnspacing=1.2,handlelength=1.3)
@@ -99,9 +97,11 @@ def main():
          'communication_unit':'MB = 10^6 bytes; baseline MiB converted before plotting',
          'primary_figures':['paper-insertion-time','paper-mixed-time','paper-deletion-time','paper-deletion-communication'],
          'communication_markers':'N=2^22 LAN; envelopes span all initial sizes and both PUPSI links; not confidence intervals',
-         'insertion_legend':'Actual colored and shaped series handles; filled connected PUPSI, hollow unconnected BMSTZ24 at 16/64 only',
+         'insertion_legend':'PUPSI self-evaluation only; colors and shapes identify initial size; no insertion baseline at unmatched batch sizes',
+         'baseline_style':'Dashed lines and hollow markers; PUPSI solid lines and filled markers',
+         'numerical_baseline_source':'LMR26 Table 4 only; no original BMS24 insertion values used in current paper',
          'presentation':'Four complementary figures; insertion and mixed time plots fit one column, deletion time spans two, communication fits one; no full-update or preparation-time curve; earlier layouts preserved',
-         'inputs_sha256':{n:hashlib.sha256((root/n).read_bytes()).hexdigest() for n in ('pupsi-cells.json','published-baselines.json')}}
+         'inputs_sha256':{n:hashlib.sha256((root/n).read_bytes()).hexdigest() for n in ('pupsi-cells.json','paper-baselines.json')}}
  (root/'compact-figure-check.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n')
  print(json.dumps(report,indent=2))
 

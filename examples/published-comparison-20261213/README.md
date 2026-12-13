@@ -1,7 +1,10 @@
-# Attributed comparison with BMSTZ24 and LMR26
+# Performance comparisons from EUROCRYPT 2026
 
 This artifact combines **published implementation measurements** with existing
-PUPSI measurements. BMSTZ24 is called BMS24 in frozen source identifiers;
+PUPSI measurements. **All numerical baselines used by the current manuscript
+come from LMR26 (EUROCRYPT 2026), Table 4**, including the BMSTZ24 measurements
+in that table. The original BMSTZ24 insertion observations are retained only
+as historical source data. BMSTZ24 is called BMS24 in frozen source identifiers;
 the names refer to the same work. It does not claim a new local execution of the paper tables.
 
 - **BMS24**: Badrinarayanan, Miao, Shi, Tromanhauser and Zeng,
@@ -27,9 +30,13 @@ the names refer to the same work. It does not claim a new local execution of the
 Insertion and mixed-update figures each fit one column, with LAN/WAN stacked.
 Deletion time uses a double-column six-panel layout; communication remains a
 separate single-column figure. Each of the 54 PUPSI timing points occurs once.
-Insertion legend entries identify both scheme and initial size using the actual
-series handles: filled connected PUPSI markers and hollow unconnected BMSTZ24
-markers. No missing 32-item observation is inferred. Communication is decimal MB.
+Insertion and mixed plots are PUPSI self-evaluations, with initial size identified
+by color/shape. They are distinct from the deletion comparison: no observations
+are repeated across workloads. LMR26 Table 3 begins at 256 insertions per party,
+so it supplies no same-size insertion baseline for 16/32/64. No extrapolation is
+used. In the deletion time and communication figures, PUPSI is solid with filled
+markers and published baselines are dashed with hollow markers. Communication
+is decimal MB.
 Communication markers show N=2^22 under LAN; envelopes cover all three initial
 sizes and both PUPSI links. They are ranges of observations, not confidence intervals.
 
@@ -38,6 +45,7 @@ timing boundaries, initialization-table fields and the reading route. The
 [coverage check](compact-figure-check.json) verifies all 54 timing points.
 
 ```powershell
+python scripts/select_eurocrypt_baselines.py
 python scripts/plot_compact_paper.py
 python scripts/check_paper_consistency.py
 ```
@@ -68,8 +76,8 @@ The original BMS24 addition/deletion setup uses approximately three additions
 per deletion. It is not treated as pure deletion or matched to PUPSI's half/half
 mixed updates. LMR26's published addition table starts at 256 insertions per party;
 no 16/32/64-item insertion result is extrapolated. Original BMS24 insertion points
-are separately transcribed, with only the common 16/64-item configurations used
-in the current insertion timing panels.
+are retained in the original transcription archive; they are not used by the
+current manuscript, current plots or selected configuration ratios.
 
 ## Findings supported by these records
 
@@ -95,8 +103,8 @@ affected fixed-degree buckets. LMR26's reported deletion construction incurs
 O(uN) computation, so increasing the initial size changes this tradeoff. PUPSI
 still transmits complete refreshed coefficient vectors and uses private matching;
 these account for its larger traffic relative to symmetric-key LMR26. Insertion
-requires more matching candidates and shows no advantage at the shared BMS24
-points. No cross-paper mixed-update speedup is claimed.
+requires more matching candidates in the PUPSI workload. No cross-paper insertion
+or mixed-update speedup is claimed at the measured small batch sizes.
 
 PUPSI and BMS24 release the maintained intersection only to a designated
 receiver. LMR26's complete benchmarked UPSI releases it to both parties;
@@ -112,9 +120,12 @@ definitions belong to the respective papers.
 
 | File | Role |
 |---|---|
-| [published-baselines.json](published-baselines.json) / [CSV](published-baselines.csv) | 35 attributed numeric table rows, with exact source and workload |
+| [paper-baselines.json](paper-baselines.json) / [CSV](paper-baselines.csv) | Current manuscript: 27 deletion rows selected exclusively from LMR26 Table 4 |
+| [paper-ratios.json](paper-ratios.json) / [CSV](paper-ratios.csv) | Current manuscript: 54 matched deletion configuration ratios |
+| [paper-selection.json](paper-selection.json) | Source policy, input/selection hashes, excluded historical rows and workload coverage |
+| [published-baselines.json](published-baselines.json) / [CSV](published-baselines.csv) | Historical transcription archive: 35 rows, including eight original BMS24 insertion rows excluded from the current paper |
 | [pupsi-cells.json](pupsi-cells.json) / [CSV](pupsi-cells.csv) | 54 existing measured configurations, including online and full update |
-| [ratios.json](ratios.json) / [CSV](ratios.csv) | 62 configuration pairs; numerator/denominator explicitly named |
+| [ratios.json](ratios.json) / [CSV](ratios.csv) | Historical ratio archive: 62 pairs; the eight original-source insertion pairs are excluded from the current paper |
 | [source-manifest.json](source-manifest.json) | Source URLs, PDF hashes, pages, versions, local record hashes and unit evidence |
 | [validation.json](validation.json) | Counts, input hashes and arithmetic validation |
 | [audit.json](audit.json) | Independent check against raw per-role clocks, bytes and source hashes |
@@ -127,8 +138,9 @@ python scripts/build_published_comparison.py
 python scripts/audit_published_comparison.py
 ~~~
 
-This rebuilds CSV, ratios, PNG/PDF/SVG figures and the insertion table from the
-included JSON. It executes no protocol benchmark. PDF sources are linked and
+This rebuilds the retained historical CSV, ratios, detailed figures and insertion
+table from the included JSON. Rebuild the current paper selection and figures
+with the select/plot commands above. It executes no protocol benchmark. PDF sources are linked and
 hashed rather than redistributed; the factual table cells are attributed above.
 
 The communication convention in the original BMS24 addition table is retained

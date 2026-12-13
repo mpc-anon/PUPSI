@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "numerical_source": "EUROCRYPT 2026 / LMR26 Table 4",
+  "paper_url": "https://eprint.iacr.org/2026/438",
+  "source_pdf": {
+    "title": "Updatable Private Set Intersection from Symmetric-Key Techniques",
+    "authors": "Junxin Liu, Peihan Miao, Mike Rosulek, Xinyi Shi, Jifeng Wang",
+    "doi": "10.1007/978-3-032-25317-0_13",
+    "primary_url": "https://eprint.iacr.org/2026/438",
+    "retrieved_pdf_url": "https://opencryptology.org/2026/438.pdf",
+    "pdf_sha256": "91cb2e4258b9bf2fea5eb1e470bee2e1d22d4691bb236834740adb8e288d749d",
+    "mirror_version_date": "2026-05-12",
+    "table": 4,
+    "pdf_page_one_based": 30,
+    "license": "CC BY 4.0 as listed by source mirror"
+  },
+  "selected_baseline_rows": 27,
+  "selected_ratio_pairs": 54,
+  "historical_baseline_rows_preserved": 35,
+  "historical_ratio_pairs_preserved": 62,
+  "excluded_from_current_paper": {
+    "source": "BMS24 original Table 4",
+    "baseline_rows": 8,
+    "insertion_ratio_pairs": 8,
+    "reason": "Single numerical source policy; LMR26 Table 3 starts at 256 insertions per party, outside measured 16/32/64 batches."
+  },
+  "workload_roles": {
+    "insertion": "PUPSI self-evaluation only",
+    "mixed": "PUPSI self-evaluation only",
+    "deletion": "PUPSI versus LMR26 tree/cuckoo and BMSTZ24 values in LMR26 Table 4"
+  },
+  "best_observed_values_unchanged": true,
+  "input_sha256": {
+    "published-baselines.json": "2e99786ca0f5e998a87d4958eedd7dcf3774142da03389f4bec5de506afd696b",
+    "pupsi-cells.json": "dd9e5a339cffaee74de38787a017e89d875e4302baae76d97b382bf15b661ff2",
+    "ratios.json": "1755382c8a86fcdd68b7db5955ae9878184f4ea11192c2e7a6c2d02f95d8e2e6"
+  },
+  "selected_sha256": {
+    "paper-baselines.json": "41fdeecb26091b0a3e09571be2b676724510200cb8fba9a36dd441037688ab6a",
+    "paper-ratios.json": "222459ddb935bb8ad0a4bcf00cbdc5657aac757fa7ff182504eb17c2fa6ba263"
+  },
+  "scope": "Selection and arithmetic verification of published records; no new benchmark or imputation."
+}

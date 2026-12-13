@@ -62,9 +62,9 @@
       "id": "published-comparison-20261213",
       "status": "published_baseline_comparison",
       "report": "examples/published-comparison-20261213/README.md",
-      "data": "examples/published-comparison-20261213/ratios.json",
-      "canonical_json_sha256": "b80e0de3801e83dff8e1be79b566dd2cea21c97e75e381dac876be517c842222",
-      "scope": "35 attributed published rows; 54 measured PUPSI cells; 62 shared-configuration ratios; descriptive cross-report comparison, no new benchmark."
+      "data": "examples/published-comparison-20261213/paper-ratios.json",
+      "canonical_json_sha256": "855d7746888b43b9ef6bdb9e61eedba596a394a269c5475665dae53b19650402",
+      "scope": "Current paper: 27 LMR26 Table 4 rows and 54 matched deletion ratios; 54 PUPSI update cells. Original 35-row/62-pair archives preserved; insertion/mixed are self-evaluations."
     }
   ]
 }

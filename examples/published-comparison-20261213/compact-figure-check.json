@@ -14,10 +14,12 @@
     "paper-deletion-communication"
   ],
   "communication_markers": "N=2^22 LAN; envelopes span all initial sizes and both PUPSI links; not confidence intervals",
-  "insertion_legend": "Actual colored and shaped series handles; filled connected PUPSI, hollow unconnected BMSTZ24 at 16/64 only",
+  "insertion_legend": "PUPSI self-evaluation only; colors and shapes identify initial size; no insertion baseline at unmatched batch sizes",
+  "baseline_style": "Dashed lines and hollow markers; PUPSI solid lines and filled markers",
+  "numerical_baseline_source": "LMR26 Table 4 only; no original BMS24 insertion values used in current paper",
   "presentation": "Four complementary figures; insertion and mixed time plots fit one column, deletion time spans two, communication fits one; no full-update or preparation-time curve; earlier layouts preserved",
   "inputs_sha256": {
     "pupsi-cells.json": "dd9e5a339cffaee74de38787a017e89d875e4302baae76d97b382bf15b661ff2",
-    "published-baselines.json": "2e99786ca0f5e998a87d4958eedd7dcf3774142da03389f4bec5de506afd696b"
+    "paper-baselines.json": "41fdeecb26091b0a3e09571be2b676724510200cb8fba9a36dd441037688ab6a"
   }
 }
