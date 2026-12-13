@@ -1,5 +1,8 @@
 # Configure the environment and run your first example
 
+For the ordered path from example to code and performance experiments, use the
+[reader guide](READER_GUIDE.md). This page owns the environment/build instructions.
+
 This walkthrough uses **Windows PowerShell + Docker Desktop + its WSL 2
 Linux backend**. Commands run on Windows; Python, C++ and cryptographic
 libraries run inside the image. You do not need to install those libraries
@@ -105,6 +108,10 @@ includes native RR22 when the environment variable above is set. The repository
 checker verifies published example/data consistency and documentation links;
 it does not rerun the large performance experiments. See the
 [data guide](RESULTS.md) for exactly what is and is not checked.
+
+The quick unit command skips the opt-in network-phase test. To include it,
+use NET_ADMIN and `PUPSI_BENCHMARK_NETWORK_TEST=1` as shown in
+[reader verification](READER_GUIDE.md#7-verify-your-run-and-the-published-artifacts).
 
 Next: [configuration](CONFIGURATION.md), [code walkthrough](CODE_GUIDE.md),
 then [LAN/WAN experiments](EXPERIMENT_GUIDE.md).

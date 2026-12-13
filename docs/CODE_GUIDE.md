@@ -8,6 +8,10 @@ then follow `pupsi/experiment.py` into the independent protocol roles in
 
 ## Execution and data flow
 
+This diagram describes the complete-cache profile. The separately labeled
+[active-cache experiment](ACTIVE_PARTITION_EXPERIMENT.md) prepares only queried
+caches; its initialization/storage scope is smaller.
+
 ```mermaid
 flowchart TD
     A[Harness: prepare each party's input] --> B[Precompute own buckets, polynomials, encryption and primitive setup]
@@ -76,8 +80,6 @@ harness's plain set intersection is not used to answer these protocol calls.
 | `scripts/rr22_rerun_baseline.py` | Actually rerun native PSI on each exact post-update input pair |
 | `scripts/check_repository.py` | Validate the published data catalog, supported compact consistency checks and documentation links |
 
-`pupsi/paperbench.py` retains an earlier cloud-oriented characterization
-entry point. It is not the latest RR22/LAN/WAN runner.
 `scripts/evidence_helpers.py` contains dependency-free data readers, stable
 fixture IDs and independent routing checks, extracted from retired runners.
 

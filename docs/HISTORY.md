@@ -2,6 +2,13 @@
 
 ## December 13 runner cleanup
 
+The additional unused `pupsi/paperbench.py` cloud-oriented batch sweep was
+retired during the reader-guide cleanup. No current runner or test imports it.
+Its [previous source](https://github.com/mpc-anon/PUPSI/blob/b9aa307cf4e17c6a0f2c9acb097ff7719f647a82/pupsi/paperbench.py)
+and measurement-time source archives preserve it. Historical source-hash
+manifests remain unchanged. The original cloud protocol in `role.py`, its
+`python -m pupsi.experiment` entry point, `Dockerfile` and cloud tests remain.
+
 The obsolete cloud-first `scripts/compare_same_buckets.py` and its dedicated
 `analyze_same_buckets.py`, plus the superseded `analyze_rr22_mixed.py`, were
 retired. Their unchanged shared reader, fixture-ID and independent routing

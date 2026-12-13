@@ -1,26 +1,41 @@
 # Configuration reference
 
-The experiment entry points do not expose the
-same options. Get their exact help from the built image:
-
-For the new full-input/reduced-cache runner, see the
-[active-cache experiment](ACTIVE_PARTITION_EXPERIMENT.md). Its CLI accepts
-`--sizes`, `--networks LAN WAN200`, `--repetitions`, `--seed-file`,
-`--rr22-binary` and required `--output`. Defaults are N=2^18/20/22, one
-within-session repetition, u=16/32/64 and both network profiles.
-It does not expose an option to report unexecuted work as measured traffic.
-
-The public internal fields `benchmark_active_buckets` and
-`benchmark_compact_outputs` are enabled only by this explicit profile. The
-former declares future query coverage; it is an additional benchmark disclosure.
-The latter retains complete-intersection size/SHA256 evidence outside timers.
-Normal runners retain full caches and ordinary element-list output by default.
+Start with the [reader guide](READER_GUIDE.md) to choose an experiment.
+Entry points expose different options; flags from one runner do not configure
+another. Get exact help from the built image:
 
 ```powershell
 docker run --rm pupsi:rr22 scripts/single_partition_demo.py --help
 docker run --rm pupsi:rr22 scripts/single_partition_model.py --help
+docker run --rm pupsi:rr22 scripts/active_cache_benchmark.py --help
+docker run --rm pupsi:rr22 scripts/update_scale_benchmark.py --help
 docker run --rm pupsi:rr22 scripts/compare_rr22_mixed.py --help
 ```
+
+## Full-input RR22 with queried caches only
+
+`scripts/active_cache_benchmark.py` exposes:
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--output` | Required | New result directory; existing evidence is not overwritten |
+| `--sizes` | `262144 1048576 4194304` | Real initial elements per party; start smaller as in the reader guide |
+| `--networks` | `LAN WAN200` | Public network phases in one live session per size |
+| `--repetitions` | `1` | Within-session target/inverse repetitions; one is a pilot |
+| `--seed-file` | `examples/prepared-updates-20261212/selection.json` | Saved public seed; mount examples and pass its container path |
+| `--rr22-binary` | `/opt/rr22-visa-build/pupsi_rr22` | Native backend supplied by Dockerfile.rr22 |
+
+Fixed by this profile: u=16/32/64, insertion/deletion/mixed, delta=100,
+Nmax=N+64, m=floor(8*Nmax/100), workers=1 per owner, native RR22 threads=1/SSP44,
+legacy Paillier1024, local initial/current-update preparation before the
+respective online boundaries. Update type, touched counts and cross-party
+overlap are controlled across N. See [active-cache accounting](ACTIVE_PARTITION_EXPERIMENT.md).
+
+`benchmark_active_buckets` publicly declares future query coverage, an additional
+benchmark disclosure. `benchmark_compact_outputs` records complete-intersection
+size/SHA256 outside timers. Other runners retain their own complete-cache/output
+defaults. The active runner reports actual bytes without inventing traffic for
+unexecuted background work.
 
 ## Readable correctness demo
 

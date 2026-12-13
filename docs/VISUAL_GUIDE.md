@@ -3,6 +3,8 @@
 Start with the overview, follow the reproduction arrows, then use the linked
 files below each diagram. All diagrams describe the current source and
 published data; they are not new measurements.
+The [reader guide](READER_GUIDE.md) gives the ordered path and a small command
+for trying the active-cache method before its large defaults.
 
 ## 1. Repository mind map
 
@@ -48,10 +50,12 @@ flowchart TD
     E --> F["6. Run unit tests and check_repository.py"]
     F --> G{"Need performance results?"}
     G -->|Read recorded results| H["Open latest LAN/WAN report and catalog"]
-    G -->|Measure new results| I["Run single_partition_model.py for LAN and WAN200 sequentially"]
-    I --> J["Analyze each full raw suite"]
-    J --> K["Merge with analyze_network_profiles.py"]
-    K --> L["Read measured stages and ideal projections separately"]
+    G -->|Controlled online updates| I["Run active_cache_benchmark.py at explicitly stated sizes"]
+    I --> J["Audit full inputs and intersections with audit_active_cache.py"]
+    J --> K["Read online elapsed, actual bytes and reduced-cache scope"]
+    G -->|Earlier complete-cache suite| L["Run single_partition_model.py for each network"]
+    L --> M["Analyze and merge full raw suites"]
+    M --> N["Keep measured stages and ideal projections separate"]
 ```
 
 | Step | Instructions or entry point | Expected output |
@@ -61,6 +65,7 @@ flowchart TD
 | 6 | [Unit/artifact commands](../README.md), [checker](../scripts/check_repository.py) | Tests pass; catalog/demo/summary/link checks pass |
 | Read results | [Published network report](../examples/latest-network-20261212/report.md) | Four actual local instances: two sizes under two network profiles |
 | Measure/analyze | [Complete LAN/WAN commands](EXPERIMENT_GUIDE.md) | Fresh raw suites, per-suite analysis, then merged report |
+| Controlled online updates | [Small starting command](READER_GUIDE.md#5-choose-a-performance-profile), [active method](ACTIVE_PARTITION_EXPERIMENT.md) | Genuine full-input RR22 and only queried caches; raw audit and separate online time/bytes |
 | Interpret | [Data field definitions](RESULTS.md) | Correct units, accounting and measured/projected distinction |
 
 The tiny demo is a loopback correctness case. LAN/WAN shaping belongs to the

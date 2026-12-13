@@ -35,8 +35,13 @@ linked steps, protocol dependencies and the measured/projected distinction.
 
 ## Start here
 
+First-time reader? Follow the [ordered reader and reproduction guide](docs/READER_GUIDE.md):
+inspect one input/output example, configure Docker, run it, follow the code,
+then choose and verify a performance experiment.
+
 | I want to... | Read |
 |---|---|
+| Follow one complete reading and reproduction path | [Reader guide](docs/READER_GUIDE.md) |
 | See the relationships as diagrams | [Visual guide](docs/VISUAL_GUIDE.md) |
 | Install/configure and run my first example | [Setup walkthrough](docs/SETUP.md) |
 | See actual inputs, operations, outputs and screenshots | [Readable single-partition example](examples/single-partition-demo/README.md) |
