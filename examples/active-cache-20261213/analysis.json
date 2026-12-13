@@ -1,0 +1,1140 @@
+{
+  "scope": "Real full-set RR22 with reduced active caches; no global full-cache or 16-process measurement.",
+  "cells": [
+    {
+      "N": 262144,
+      "network": "LAN",
+      "kind": "insert",
+      "u_per_party": 16,
+      "samples": [
+        {
+          "state": 1,
+          "online_seconds": 2.0436897489998955,
+          "online_sent_bytes": 4621531,
+          "local_preparation_seconds": 3.2363324350008043,
+          "S_online_seconds": 2.0436897489998955,
+          "R_online_seconds": 2.043578279997746
+        }
+      ],
+      "online_seconds_mean": 2.0436897489998955,
+      "online_sent_bytes_mean": 4621531,
+      "local_preparation_seconds_mean": 3.2363324350008043,
+      "S_online_seconds_mean": 2.0436897489998955,
+      "R_online_seconds_mean": 2.043578279997746
+    },
+    {
+      "N": 262144,
+      "network": "LAN",
+      "kind": "insert",
+      "u_per_party": 32,
+      "samples": [
+        {
+          "state": 7,
+          "online_seconds": 4.653794614998333,
+          "online_sent_bytes": 9239387,
+          "local_preparation_seconds": 6.322128744002839,
+          "S_online_seconds": 4.653750645004038,
+          "R_online_seconds": 4.653794614998333
+        }
+      ],
+      "online_seconds_mean": 4.653794614998333,
+      "online_sent_bytes_mean": 9239387,
+      "local_preparation_seconds_mean": 6.322128744002839,
+      "S_online_seconds_mean": 4.653750645004038,
+      "R_online_seconds_mean": 4.653794614998333
+    },
+    {
+      "N": 262144,
+      "network": "LAN",
+      "kind": "insert",
+      "u_per_party": 64,
+      "samples": [
+        {
+          "state": 13,
+          "online_seconds": 9.87768918799702,
+          "online_sent_bytes": 18475003,
+          "local_preparation_seconds": 13.129694280003605,
+          "S_online_seconds": 9.87768918799702,
+          "R_online_seconds": 9.877284321999468
+        }
+      ],
+      "online_seconds_mean": 9.87768918799702,
+      "online_sent_bytes_mean": 18475003,
+      "local_preparation_seconds_mean": 13.129694280003605,
+      "S_online_seconds_mean": 9.87768918799702,
+      "R_online_seconds_mean": 9.877284321999468
+    },
+    {
+      "N": 262144,
+      "network": "LAN",
+      "kind": "delete",
+      "u_per_party": 16,
+      "samples": [
+        {
+          "state": 3,
+          "online_seconds": 1.1291549629968358,
+          "online_sent_bytes": 2889118,
+          "local_preparation_seconds": 3.3307676580006955,
+          "S_online_seconds": 1.1291549629968358,
+          "R_online_seconds": 1.128118277003523
+        }
+      ],
+      "online_seconds_mean": 1.1291549629968358,
+      "online_sent_bytes_mean": 2889118,
+      "local_preparation_seconds_mean": 3.3307676580006955,
+      "S_online_seconds_mean": 1.1291549629968358,
+      "R_online_seconds_mean": 1.128118277003523
+    },
+    {
+      "N": 262144,
+      "network": "LAN",
+      "kind": "delete",
+      "u_per_party": 32,
+      "samples": [
+        {
+          "state": 9,
+          "online_seconds": 2.355137072998332,
+          "online_sent_bytes": 5776125,
+          "local_preparation_seconds": 6.29605680199893,
+          "S_online_seconds": 2.355111365002813,
+          "R_online_seconds": 2.355137072998332
+        }
+      ],
+      "online_seconds_mean": 2.355137072998332,
+      "online_sent_bytes_mean": 5776125,
+      "local_preparation_seconds_mean": 6.29605680199893,
+      "S_online_seconds_mean": 2.355111365002813,
+      "R_online_seconds_mean": 2.355137072998332
+    },
+    {
+      "N": 262144,
+      "network": "LAN",
+      "kind": "delete",
+      "u_per_party": 64,
+      "samples": [
+        {
+          "state": 15,
+          "online_seconds": 4.846643880999181,
+          "online_sent_bytes": 11550472,
+          "local_preparation_seconds": 12.589606590001495,
+          "S_online_seconds": 4.846643880999181,
+          "R_online_seconds": 4.8466292600060115
+        }
+      ],
+      "online_seconds_mean": 4.846643880999181,
+      "online_sent_bytes_mean": 11550472,
+      "local_preparation_seconds_mean": 12.589606590001495,
+      "S_online_seconds_mean": 4.846643880999181,
+      "R_online_seconds_mean": 4.8466292600060115
+    },
+    {
+      "N": 262144,
+      "network": "LAN",
+      "kind": "mixed",
+      "u_per_party": 16,
+      "samples": [
+        {
+          "state": 5,
+          "online_seconds": 1.5416257719989517,
+          "online_sent_bytes": 3758068,
+          "local_preparation_seconds": 3.260559442998783,
+          "S_online_seconds": 1.5416094460015302,
+          "R_online_seconds": 1.5416257719989517
+        }
+      ],
+      "online_seconds_mean": 1.5416257719989517,
+      "online_sent_bytes_mean": 3758068,
+      "local_preparation_seconds_mean": 3.260559442998783,
+      "S_online_seconds_mean": 1.5416094460015302,
+      "R_online_seconds_mean": 1.5416257719989517
+    },
+    {
+      "N": 262144,
+      "network": "LAN",
+      "kind": "mixed",
+      "u_per_party": 32,
+      "samples": [
+        {
+          "state": 11,
+          "online_seconds": 3.2734952570026508,
+          "online_sent_bytes": 7510522,
+          "local_preparation_seconds": 6.193402420998609,
+          "S_online_seconds": 3.2734952570026508,
+          "R_online_seconds": 3.2734322489995975
+        }
+      ],
+      "online_seconds_mean": 3.2734952570026508,
+      "online_sent_bytes_mean": 7510522,
+      "local_preparation_seconds_mean": 6.193402420998609,
+      "S_online_seconds_mean": 3.2734952570026508,
+      "R_online_seconds_mean": 3.2734322489995975
+    },
+    {
+      "N": 262144,
+      "network": "LAN",
+      "kind": "mixed",
+      "u_per_party": 64,
+      "samples": [
+        {
+          "state": 17,
+          "online_seconds": 6.610140914999647,
+          "online_sent_bytes": 15015498,
+          "local_preparation_seconds": 12.926163100004487,
+          "S_online_seconds": 6.610140914999647,
+          "R_online_seconds": 6.610001654000371
+        }
+      ],
+      "online_seconds_mean": 6.610140914999647,
+      "online_sent_bytes_mean": 15015498,
+      "local_preparation_seconds_mean": 12.926163100004487,
+      "S_online_seconds_mean": 6.610140914999647,
+      "R_online_seconds_mean": 6.610001654000371
+    },
+    {
+      "N": 262144,
+      "network": "WAN200",
+      "kind": "insert",
+      "u_per_party": 16,
+      "samples": [
+        {
+          "state": 19,
+          "online_seconds": 2.9592874349982594,
+          "online_sent_bytes": 4621524,
+          "local_preparation_seconds": 3.17756528800237,
+          "S_online_seconds": 2.95921685200301,
+          "R_online_seconds": 2.9592874349982594
+        }
+      ],
+      "online_seconds_mean": 2.9592874349982594,
+      "online_sent_bytes_mean": 4621524,
+      "local_preparation_seconds_mean": 3.17756528800237,
+      "S_online_seconds_mean": 2.95921685200301,
+      "R_online_seconds_mean": 2.9592874349982594
+    },
+    {
+      "N": 262144,
+      "network": "WAN200",
+      "kind": "insert",
+      "u_per_party": 32,
+      "samples": [
+        {
+          "state": 25,
+          "online_seconds": 5.739865347000887,
+          "online_sent_bytes": 9239370,
+          "local_preparation_seconds": 6.568625385996711,
+          "S_online_seconds": 5.739859262001119,
+          "R_online_seconds": 5.739865347000887
+        }
+      ],
+      "online_seconds_mean": 5.739865347000887,
+      "online_sent_bytes_mean": 9239370,
+      "local_preparation_seconds_mean": 6.568625385996711,
+      "S_online_seconds_mean": 5.739859262001119,
+      "R_online_seconds_mean": 5.739865347000887
+    },
+    {
+      "N": 262144,
+      "network": "WAN200",
+      "kind": "insert",
+      "u_per_party": 64,
+      "samples": [
+        {
+          "state": 31,
+          "online_seconds": 10.919351513002766,
+          "online_sent_bytes": 18475003,
+          "local_preparation_seconds": 12.459673691999342,
+          "S_online_seconds": 10.91926585300098,
+          "R_online_seconds": 10.919351513002766
+        }
+      ],
+      "online_seconds_mean": 10.919351513002766,
+      "online_sent_bytes_mean": 18475003,
+      "local_preparation_seconds_mean": 12.459673691999342,
+      "S_online_seconds_mean": 10.91926585300098,
+      "R_online_seconds_mean": 10.919351513002766
+    },
+    {
+      "N": 262144,
+      "network": "WAN200",
+      "kind": "delete",
+      "u_per_party": 16,
+      "samples": [
+        {
+          "state": 21,
+          "online_seconds": 1.6731774639993091,
+          "online_sent_bytes": 2889128,
+          "local_preparation_seconds": 3.2926034919946687,
+          "S_online_seconds": 1.6731774639993091,
+          "R_online_seconds": 1.672426514000108
+        }
+      ],
+      "online_seconds_mean": 1.6731774639993091,
+      "online_sent_bytes_mean": 2889128,
+      "local_preparation_seconds_mean": 3.2926034919946687,
+      "S_online_seconds_mean": 1.6731774639993091,
+      "R_online_seconds_mean": 1.672426514000108
+    },
+    {
+      "N": 262144,
+      "network": "WAN200",
+      "kind": "delete",
+      "u_per_party": 32,
+      "samples": [
+        {
+          "state": 27,
+          "online_seconds": 3.2085823829984292,
+          "online_sent_bytes": 5776194,
+          "local_preparation_seconds": 6.400302794005256,
+          "S_online_seconds": 3.2085823829984292,
+          "R_online_seconds": 3.208326225001656
+        }
+      ],
+      "online_seconds_mean": 3.2085823829984292,
+      "online_sent_bytes_mean": 5776194,
+      "local_preparation_seconds_mean": 6.400302794005256,
+      "S_online_seconds_mean": 3.2085823829984292,
+      "R_online_seconds_mean": 3.208326225001656
+    },
+    {
+      "N": 262144,
+      "network": "WAN200",
+      "kind": "delete",
+      "u_per_party": 64,
+      "samples": [
+        {
+          "state": 33,
+          "online_seconds": 5.620683572997223,
+          "online_sent_bytes": 11550388,
+          "local_preparation_seconds": 12.828011487006734,
+          "S_online_seconds": 5.620634389997576,
+          "R_online_seconds": 5.620683572997223
+        }
+      ],
+      "online_seconds_mean": 5.620683572997223,
+      "online_sent_bytes_mean": 11550388,
+      "local_preparation_seconds_mean": 12.828011487006734,
+      "S_online_seconds_mean": 5.620634389997576,
+      "R_online_seconds_mean": 5.620683572997223
+    },
+    {
+      "N": 262144,
+      "network": "WAN200",
+      "kind": "mixed",
+      "u_per_party": 16,
+      "samples": [
+        {
+          "state": 23,
+          "online_seconds": 2.610300049993384,
+          "online_sent_bytes": 3758152,
+          "local_preparation_seconds": 3.141437862002931,
+          "S_online_seconds": 2.609948240002268,
+          "R_online_seconds": 2.610300049993384
+        }
+      ],
+      "online_seconds_mean": 2.610300049993384,
+      "online_sent_bytes_mean": 3758152,
+      "local_preparation_seconds_mean": 3.141437862002931,
+      "S_online_seconds_mean": 2.609948240002268,
+      "R_online_seconds_mean": 2.610300049993384
+    },
+    {
+      "N": 262144,
+      "network": "WAN200",
+      "kind": "mixed",
+      "u_per_party": 32,
+      "samples": [
+        {
+          "state": 29,
+          "online_seconds": 4.75429211500159,
+          "online_sent_bytes": 7510571,
+          "local_preparation_seconds": 6.316508935997263,
+          "S_online_seconds": 4.75429211500159,
+          "R_online_seconds": 4.753954413004976
+        }
+      ],
+      "online_seconds_mean": 4.75429211500159,
+      "online_sent_bytes_mean": 7510571,
+      "local_preparation_seconds_mean": 6.316508935997263,
+      "S_online_seconds_mean": 4.75429211500159,
+      "R_online_seconds_mean": 4.753954413004976
+    },
+    {
+      "N": 262144,
+      "network": "WAN200",
+      "kind": "mixed",
+      "u_per_party": 64,
+      "samples": [
+        {
+          "state": 35,
+          "online_seconds": 8.427302153999335,
+          "online_sent_bytes": 15015423,
+          "local_preparation_seconds": 12.528757235995727,
+          "S_online_seconds": 8.427302153999335,
+          "R_online_seconds": 8.427246710001782
+        }
+      ],
+      "online_seconds_mean": 8.427302153999335,
+      "online_sent_bytes_mean": 15015423,
+      "local_preparation_seconds_mean": 12.528757235995727,
+      "S_online_seconds_mean": 8.427302153999335,
+      "R_online_seconds_mean": 8.427246710001782
+    },
+    {
+      "N": 1048576,
+      "network": "LAN",
+      "kind": "insert",
+      "u_per_party": 16,
+      "samples": [
+        {
+          "state": 1,
+          "online_seconds": 2.572554749000119,
+          "online_sent_bytes": 4621569,
+          "local_preparation_seconds": 3.37278789300035,
+          "S_online_seconds": 2.5725474650025717,
+          "R_online_seconds": 2.572554749000119
+        }
+      ],
+      "online_seconds_mean": 2.572554749000119,
+      "online_sent_bytes_mean": 4621569,
+      "local_preparation_seconds_mean": 3.37278789300035,
+      "S_online_seconds_mean": 2.5725474650025717,
+      "R_online_seconds_mean": 2.572554749000119
+    },
+    {
+      "N": 1048576,
+      "network": "LAN",
+      "kind": "insert",
+      "u_per_party": 32,
+      "samples": [
+        {
+          "state": 7,
+          "online_seconds": 4.722435572002723,
+          "online_sent_bytes": 9239432,
+          "local_preparation_seconds": 6.1902836929948535,
+          "S_online_seconds": 4.722285620999173,
+          "R_online_seconds": 4.722435572002723
+        }
+      ],
+      "online_seconds_mean": 4.722435572002723,
+      "online_sent_bytes_mean": 9239432,
+      "local_preparation_seconds_mean": 6.1902836929948535,
+      "S_online_seconds_mean": 4.722285620999173,
+      "R_online_seconds_mean": 4.722435572002723
+    },
+    {
+      "N": 1048576,
+      "network": "LAN",
+      "kind": "insert",
+      "u_per_party": 64,
+      "samples": [
+        {
+          "state": 13,
+          "online_seconds": 9.904154485993786,
+          "online_sent_bytes": 18475150,
+          "local_preparation_seconds": 12.244673811997927,
+          "S_online_seconds": 9.904154485993786,
+          "R_online_seconds": 9.90404959800071
+        }
+      ],
+      "online_seconds_mean": 9.904154485993786,
+      "online_sent_bytes_mean": 18475150,
+      "local_preparation_seconds_mean": 12.244673811997927,
+      "S_online_seconds_mean": 9.904154485993786,
+      "R_online_seconds_mean": 9.90404959800071
+    },
+    {
+      "N": 1048576,
+      "network": "LAN",
+      "kind": "delete",
+      "u_per_party": 16,
+      "samples": [
+        {
+          "state": 3,
+          "online_seconds": 1.275391547998879,
+          "online_sent_bytes": 2889132,
+          "local_preparation_seconds": 3.171128710004268,
+          "S_online_seconds": 1.2753822279992164,
+          "R_online_seconds": 1.275391547998879
+        }
+      ],
+      "online_seconds_mean": 1.275391547998879,
+      "online_sent_bytes_mean": 2889132,
+      "local_preparation_seconds_mean": 3.171128710004268,
+      "S_online_seconds_mean": 1.2753822279992164,
+      "R_online_seconds_mean": 1.275391547998879
+    },
+    {
+      "N": 1048576,
+      "network": "LAN",
+      "kind": "delete",
+      "u_per_party": 32,
+      "samples": [
+        {
+          "state": 9,
+          "online_seconds": 2.26509306999651,
+          "online_sent_bytes": 5776298,
+          "local_preparation_seconds": 6.204194528996595,
+          "S_online_seconds": 2.2650827429970377,
+          "R_online_seconds": 2.26509306999651
+        }
+      ],
+      "online_seconds_mean": 2.26509306999651,
+      "online_sent_bytes_mean": 5776298,
+      "local_preparation_seconds_mean": 6.204194528996595,
+      "S_online_seconds_mean": 2.2650827429970377,
+      "R_online_seconds_mean": 2.26509306999651
+    },
+    {
+      "N": 1048576,
+      "network": "LAN",
+      "kind": "delete",
+      "u_per_party": 64,
+      "samples": [
+        {
+          "state": 15,
+          "online_seconds": 4.486040725001658,
+          "online_sent_bytes": 11550638,
+          "local_preparation_seconds": 12.967135448998306,
+          "S_online_seconds": 4.485943375999341,
+          "R_online_seconds": 4.486040725001658
+        }
+      ],
+      "online_seconds_mean": 4.486040725001658,
+      "online_sent_bytes_mean": 11550638,
+      "local_preparation_seconds_mean": 12.967135448998306,
+      "S_online_seconds_mean": 4.485943375999341,
+      "R_online_seconds_mean": 4.486040725001658
+    },
+    {
+      "N": 1048576,
+      "network": "LAN",
+      "kind": "mixed",
+      "u_per_party": 16,
+      "samples": [
+        {
+          "state": 5,
+          "online_seconds": 1.494319147997885,
+          "online_sent_bytes": 3758140,
+          "local_preparation_seconds": 3.456414596999821,
+          "S_online_seconds": 1.494319147997885,
+          "R_online_seconds": 1.4942300889961189
+        }
+      ],
+      "online_seconds_mean": 1.494319147997885,
+      "online_sent_bytes_mean": 3758140,
+      "local_preparation_seconds_mean": 3.456414596999821,
+      "S_online_seconds_mean": 1.494319147997885,
+      "R_online_seconds_mean": 1.4942300889961189
+    },
+    {
+      "N": 1048576,
+      "network": "LAN",
+      "kind": "mixed",
+      "u_per_party": 32,
+      "samples": [
+        {
+          "state": 11,
+          "online_seconds": 3.404713960000663,
+          "online_sent_bytes": 7510656,
+          "local_preparation_seconds": 6.728404651003075,
+          "S_online_seconds": 3.40457102900109,
+          "R_online_seconds": 3.404713960000663
+        }
+      ],
+      "online_seconds_mean": 3.404713960000663,
+      "online_sent_bytes_mean": 7510656,
+      "local_preparation_seconds_mean": 6.728404651003075,
+      "S_online_seconds_mean": 3.40457102900109,
+      "R_online_seconds_mean": 3.404713960000663
+    },
+    {
+      "N": 1048576,
+      "network": "LAN",
+      "kind": "mixed",
+      "u_per_party": 64,
+      "samples": [
+        {
+          "state": 17,
+          "online_seconds": 6.538578523002798,
+          "online_sent_bytes": 15015703,
+          "local_preparation_seconds": 13.358395219998783,
+          "S_online_seconds": 6.538578523002798,
+          "R_online_seconds": 6.536237533000531
+        }
+      ],
+      "online_seconds_mean": 6.538578523002798,
+      "online_sent_bytes_mean": 15015703,
+      "local_preparation_seconds_mean": 13.358395219998783,
+      "S_online_seconds_mean": 6.538578523002798,
+      "R_online_seconds_mean": 6.536237533000531
+    },
+    {
+      "N": 1048576,
+      "network": "WAN200",
+      "kind": "insert",
+      "u_per_party": 16,
+      "samples": [
+        {
+          "state": 19,
+          "online_seconds": 3.47759922700061,
+          "online_sent_bytes": 4621589,
+          "local_preparation_seconds": 3.508632183998998,
+          "S_online_seconds": 3.47759922700061,
+          "R_online_seconds": 3.477448682002432
+        }
+      ],
+      "online_seconds_mean": 3.47759922700061,
+      "online_sent_bytes_mean": 4621589,
+      "local_preparation_seconds_mean": 3.508632183998998,
+      "S_online_seconds_mean": 3.47759922700061,
+      "R_online_seconds_mean": 3.477448682002432
+    },
+    {
+      "N": 1048576,
+      "network": "WAN200",
+      "kind": "insert",
+      "u_per_party": 32,
+      "samples": [
+        {
+          "state": 25,
+          "online_seconds": 5.819550142005028,
+          "online_sent_bytes": 9239438,
+          "local_preparation_seconds": 6.369546091998927,
+          "S_online_seconds": 5.819295809997129,
+          "R_online_seconds": 5.819550142005028
+        }
+      ],
+      "online_seconds_mean": 5.819550142005028,
+      "online_sent_bytes_mean": 9239438,
+      "local_preparation_seconds_mean": 6.369546091998927,
+      "S_online_seconds_mean": 5.819295809997129,
+      "R_online_seconds_mean": 5.819550142005028
+    },
+    {
+      "N": 1048576,
+      "network": "WAN200",
+      "kind": "insert",
+      "u_per_party": 64,
+      "samples": [
+        {
+          "state": 31,
+          "online_seconds": 11.417843465998885,
+          "online_sent_bytes": 18475175,
+          "local_preparation_seconds": 12.61873675500101,
+          "S_online_seconds": 11.417843465998885,
+          "R_online_seconds": 11.417627081995306
+        }
+      ],
+      "online_seconds_mean": 11.417843465998885,
+      "online_sent_bytes_mean": 18475175,
+      "local_preparation_seconds_mean": 12.61873675500101,
+      "S_online_seconds_mean": 11.417843465998885,
+      "R_online_seconds_mean": 11.417627081995306
+    },
+    {
+      "N": 1048576,
+      "network": "WAN200",
+      "kind": "delete",
+      "u_per_party": 16,
+      "samples": [
+        {
+          "state": 21,
+          "online_seconds": 1.4974164480008767,
+          "online_sent_bytes": 2889107,
+          "local_preparation_seconds": 3.2963435179990483,
+          "S_online_seconds": 1.4973851859977003,
+          "R_online_seconds": 1.4974164480008767
+        }
+      ],
+      "online_seconds_mean": 1.4974164480008767,
+      "online_sent_bytes_mean": 2889107,
+      "local_preparation_seconds_mean": 3.2963435179990483,
+      "S_online_seconds_mean": 1.4973851859977003,
+      "R_online_seconds_mean": 1.4974164480008767
+    },
+    {
+      "N": 1048576,
+      "network": "WAN200",
+      "kind": "delete",
+      "u_per_party": 32,
+      "samples": [
+        {
+          "state": 27,
+          "online_seconds": 2.848266674001934,
+          "online_sent_bytes": 5776327,
+          "local_preparation_seconds": 6.330746491999889,
+          "S_online_seconds": 2.848266674001934,
+          "R_online_seconds": 2.8480885019962443
+        }
+      ],
+      "online_seconds_mean": 2.848266674001934,
+      "online_sent_bytes_mean": 5776327,
+      "local_preparation_seconds_mean": 6.330746491999889,
+      "S_online_seconds_mean": 2.848266674001934,
+      "R_online_seconds_mean": 2.8480885019962443
+    },
+    {
+      "N": 1048576,
+      "network": "WAN200",
+      "kind": "delete",
+      "u_per_party": 64,
+      "samples": [
+        {
+          "state": 33,
+          "online_seconds": 5.976007097997353,
+          "online_sent_bytes": 11550569,
+          "local_preparation_seconds": 13.388380750999204,
+          "S_online_seconds": 5.976007097997353,
+          "R_online_seconds": 5.97594902900164
+        }
+      ],
+      "online_seconds_mean": 5.976007097997353,
+      "online_sent_bytes_mean": 11550569,
+      "local_preparation_seconds_mean": 13.388380750999204,
+      "S_online_seconds_mean": 5.976007097997353,
+      "R_online_seconds_mean": 5.97594902900164
+    },
+    {
+      "N": 1048576,
+      "network": "WAN200",
+      "kind": "mixed",
+      "u_per_party": 16,
+      "samples": [
+        {
+          "state": 23,
+          "online_seconds": 2.8266539640026167,
+          "online_sent_bytes": 3758166,
+          "local_preparation_seconds": 3.233933300994977,
+          "S_online_seconds": 2.826620231004199,
+          "R_online_seconds": 2.8266539640026167
+        }
+      ],
+      "online_seconds_mean": 2.8266539640026167,
+      "online_sent_bytes_mean": 3758166,
+      "local_preparation_seconds_mean": 3.233933300994977,
+      "S_online_seconds_mean": 2.826620231004199,
+      "R_online_seconds_mean": 2.8266539640026167
+    },
+    {
+      "N": 1048576,
+      "network": "WAN200",
+      "kind": "mixed",
+      "u_per_party": 32,
+      "samples": [
+        {
+          "state": 29,
+          "online_seconds": 4.611502409999957,
+          "online_sent_bytes": 7510616,
+          "local_preparation_seconds": 6.438309287004813,
+          "S_online_seconds": 4.611502409999957,
+          "R_online_seconds": 4.611378383000556
+        }
+      ],
+      "online_seconds_mean": 4.611502409999957,
+      "online_sent_bytes_mean": 7510616,
+      "local_preparation_seconds_mean": 6.438309287004813,
+      "S_online_seconds_mean": 4.611502409999957,
+      "R_online_seconds_mean": 4.611378383000556
+    },
+    {
+      "N": 1048576,
+      "network": "WAN200",
+      "kind": "mixed",
+      "u_per_party": 64,
+      "samples": [
+        {
+          "state": 35,
+          "online_seconds": 9.210861684005067,
+          "online_sent_bytes": 15015683,
+          "local_preparation_seconds": 12.939242902997648,
+          "S_online_seconds": 9.210861684005067,
+          "R_online_seconds": 9.210747258999618
+        }
+      ],
+      "online_seconds_mean": 9.210861684005067,
+      "online_sent_bytes_mean": 15015683,
+      "local_preparation_seconds_mean": 12.939242902997648,
+      "S_online_seconds_mean": 9.210861684005067,
+      "R_online_seconds_mean": 9.210747258999618
+    },
+    {
+      "N": 4194304,
+      "network": "LAN",
+      "kind": "insert",
+      "u_per_party": 16,
+      "samples": [
+        {
+          "state": 1,
+          "online_seconds": 3.0555071710041375,
+          "online_sent_bytes": 4621573,
+          "local_preparation_seconds": 3.3341972330017597,
+          "S_online_seconds": 3.0555071710041375,
+          "R_online_seconds": 3.055384277002304
+        }
+      ],
+      "online_seconds_mean": 3.0555071710041375,
+      "online_sent_bytes_mean": 4621573,
+      "local_preparation_seconds_mean": 3.3341972330017597,
+      "S_online_seconds_mean": 3.0555071710041375,
+      "R_online_seconds_mean": 3.055384277002304
+    },
+    {
+      "N": 4194304,
+      "network": "LAN",
+      "kind": "insert",
+      "u_per_party": 32,
+      "samples": [
+        {
+          "state": 7,
+          "online_seconds": 5.65049313599593,
+          "online_sent_bytes": 9239444,
+          "local_preparation_seconds": 6.808121203997871,
+          "S_online_seconds": 5.650412530005269,
+          "R_online_seconds": 5.65049313599593
+        }
+      ],
+      "online_seconds_mean": 5.65049313599593,
+      "online_sent_bytes_mean": 9239444,
+      "local_preparation_seconds_mean": 6.808121203997871,
+      "S_online_seconds_mean": 5.650412530005269,
+      "R_online_seconds_mean": 5.65049313599593
+    },
+    {
+      "N": 4194304,
+      "network": "LAN",
+      "kind": "insert",
+      "u_per_party": 64,
+      "samples": [
+        {
+          "state": 13,
+          "online_seconds": 7.161965766994399,
+          "online_sent_bytes": 18475195,
+          "local_preparation_seconds": 6.0675599750029505,
+          "S_online_seconds": 7.161965766994399,
+          "R_online_seconds": 7.1619562589985435
+        }
+      ],
+      "online_seconds_mean": 7.161965766994399,
+      "online_sent_bytes_mean": 18475195,
+      "local_preparation_seconds_mean": 6.0675599750029505,
+      "S_online_seconds_mean": 7.161965766994399,
+      "R_online_seconds_mean": 7.1619562589985435
+    },
+    {
+      "N": 4194304,
+      "network": "LAN",
+      "kind": "delete",
+      "u_per_party": 16,
+      "samples": [
+        {
+          "state": 3,
+          "online_seconds": 2.645749863004312,
+          "online_sent_bytes": 2889154,
+          "local_preparation_seconds": 3.2914531779970275,
+          "S_online_seconds": 2.6457217300048796,
+          "R_online_seconds": 2.645749863004312
+        }
+      ],
+      "online_seconds_mean": 2.645749863004312,
+      "online_sent_bytes_mean": 2889154,
+      "local_preparation_seconds_mean": 3.2914531779970275,
+      "S_online_seconds_mean": 2.6457217300048796,
+      "R_online_seconds_mean": 2.645749863004312
+    },
+    {
+      "N": 4194304,
+      "network": "LAN",
+      "kind": "delete",
+      "u_per_party": 32,
+      "samples": [
+        {
+          "state": 9,
+          "online_seconds": 3.267317824997008,
+          "online_sent_bytes": 5776310,
+          "local_preparation_seconds": 6.616050232994894,
+          "S_online_seconds": 3.267317824997008,
+          "R_online_seconds": 3.267069684006856
+        }
+      ],
+      "online_seconds_mean": 3.267317824997008,
+      "online_sent_bytes_mean": 5776310,
+      "local_preparation_seconds_mean": 6.616050232994894,
+      "S_online_seconds_mean": 3.267317824997008,
+      "R_online_seconds_mean": 3.267069684006856
+    },
+    {
+      "N": 4194304,
+      "network": "LAN",
+      "kind": "delete",
+      "u_per_party": 64,
+      "samples": [
+        {
+          "state": 15,
+          "online_seconds": 4.961970931995893,
+          "online_sent_bytes": 11550572,
+          "local_preparation_seconds": 13.07048039399524,
+          "S_online_seconds": 4.961970931995893,
+          "R_online_seconds": 4.961964550995617
+        }
+      ],
+      "online_seconds_mean": 4.961970931995893,
+      "online_sent_bytes_mean": 11550572,
+      "local_preparation_seconds_mean": 13.07048039399524,
+      "S_online_seconds_mean": 4.961970931995893,
+      "R_online_seconds_mean": 4.961964550995617
+    },
+    {
+      "N": 4194304,
+      "network": "LAN",
+      "kind": "mixed",
+      "u_per_party": 16,
+      "samples": [
+        {
+          "state": 5,
+          "online_seconds": 1.5599702649997198,
+          "online_sent_bytes": 3758144,
+          "local_preparation_seconds": 3.2255141799978446,
+          "S_online_seconds": 1.5599612799996976,
+          "R_online_seconds": 1.5599702649997198
+        }
+      ],
+      "online_seconds_mean": 1.5599702649997198,
+      "online_sent_bytes_mean": 3758144,
+      "local_preparation_seconds_mean": 3.2255141799978446,
+      "S_online_seconds_mean": 1.5599612799996976,
+      "R_online_seconds_mean": 1.5599702649997198
+    },
+    {
+      "N": 4194304,
+      "network": "LAN",
+      "kind": "mixed",
+      "u_per_party": 32,
+      "samples": [
+        {
+          "state": 11,
+          "online_seconds": 2.894995705006295,
+          "online_sent_bytes": 7510652,
+          "local_preparation_seconds": 6.3615715709966025,
+          "S_online_seconds": 2.8948155179969035,
+          "R_online_seconds": 2.894995705006295
+        }
+      ],
+      "online_seconds_mean": 2.894995705006295,
+      "online_sent_bytes_mean": 7510652,
+      "local_preparation_seconds_mean": 6.3615715709966025,
+      "S_online_seconds_mean": 2.8948155179969035,
+      "R_online_seconds_mean": 2.894995705006295
+    },
+    {
+      "N": 4194304,
+      "network": "LAN",
+      "kind": "mixed",
+      "u_per_party": 64,
+      "samples": [
+        {
+          "state": 17,
+          "online_seconds": 7.99870381099754,
+          "online_sent_bytes": 15015685,
+          "local_preparation_seconds": 13.61878999700275,
+          "S_online_seconds": 7.998690230000648,
+          "R_online_seconds": 7.99870381099754
+        }
+      ],
+      "online_seconds_mean": 7.99870381099754,
+      "online_sent_bytes_mean": 15015685,
+      "local_preparation_seconds_mean": 13.61878999700275,
+      "S_online_seconds_mean": 7.998690230000648,
+      "R_online_seconds_mean": 7.99870381099754
+    },
+    {
+      "N": 4194304,
+      "network": "WAN200",
+      "kind": "insert",
+      "u_per_party": 16,
+      "samples": [
+        {
+          "state": 19,
+          "online_seconds": 2.1373537559993565,
+          "online_sent_bytes": 4621579,
+          "local_preparation_seconds": 1.5765023610001663,
+          "S_online_seconds": 2.1357892789965263,
+          "R_online_seconds": 2.1373537559993565
+        }
+      ],
+      "online_seconds_mean": 2.1373537559993565,
+      "online_sent_bytes_mean": 4621579,
+      "local_preparation_seconds_mean": 1.5765023610001663,
+      "S_online_seconds_mean": 2.1357892789965263,
+      "R_online_seconds_mean": 2.1373537559993565
+    },
+    {
+      "N": 4194304,
+      "network": "WAN200",
+      "kind": "insert",
+      "u_per_party": 32,
+      "samples": [
+        {
+          "state": 25,
+          "online_seconds": 7.265236282997648,
+          "online_sent_bytes": 9239463,
+          "local_preparation_seconds": 6.591349320995505,
+          "S_online_seconds": 7.265236282997648,
+          "R_online_seconds": 7.265037042001495
+        }
+      ],
+      "online_seconds_mean": 7.265236282997648,
+      "online_sent_bytes_mean": 9239463,
+      "local_preparation_seconds_mean": 6.591349320995505,
+      "S_online_seconds_mean": 7.265236282997648,
+      "R_online_seconds_mean": 7.265037042001495
+    },
+    {
+      "N": 4194304,
+      "network": "WAN200",
+      "kind": "insert",
+      "u_per_party": 64,
+      "samples": [
+        {
+          "state": 31,
+          "online_seconds": 14.127350922004553,
+          "online_sent_bytes": 18475214,
+          "local_preparation_seconds": 13.082462245001807,
+          "S_online_seconds": 14.127025358000537,
+          "R_online_seconds": 14.127350922004553
+        }
+      ],
+      "online_seconds_mean": 14.127350922004553,
+      "online_sent_bytes_mean": 18475214,
+      "local_preparation_seconds_mean": 13.082462245001807,
+      "S_online_seconds_mean": 14.127025358000537,
+      "R_online_seconds_mean": 14.127350922004553
+    },
+    {
+      "N": 4194304,
+      "network": "WAN200",
+      "kind": "delete",
+      "u_per_party": 16,
+      "samples": [
+        {
+          "state": 21,
+          "online_seconds": 0.9190651910030283,
+          "online_sent_bytes": 2889120,
+          "local_preparation_seconds": 1.6072978749944014,
+          "S_online_seconds": 0.9189618780001183,
+          "R_online_seconds": 0.9190651910030283
+        }
+      ],
+      "online_seconds_mean": 0.9190651910030283,
+      "online_sent_bytes_mean": 2889120,
+      "local_preparation_seconds_mean": 1.6072978749944014,
+      "S_online_seconds_mean": 0.9189618780001183,
+      "R_online_seconds_mean": 0.9190651910030283
+    },
+    {
+      "N": 4194304,
+      "network": "WAN200",
+      "kind": "delete",
+      "u_per_party": 32,
+      "samples": [
+        {
+          "state": 27,
+          "online_seconds": 3.0795539380051196,
+          "online_sent_bytes": 5776297,
+          "local_preparation_seconds": 7.0341301079970435,
+          "S_online_seconds": 3.0792754829963087,
+          "R_online_seconds": 3.0795539380051196
+        }
+      ],
+      "online_seconds_mean": 3.0795539380051196,
+      "online_sent_bytes_mean": 5776297,
+      "local_preparation_seconds_mean": 7.0341301079970435,
+      "S_online_seconds_mean": 3.0792754829963087,
+      "R_online_seconds_mean": 3.0795539380051196
+    },
+    {
+      "N": 4194304,
+      "network": "WAN200",
+      "kind": "delete",
+      "u_per_party": 64,
+      "samples": [
+        {
+          "state": 33,
+          "online_seconds": 7.127075823002087,
+          "online_sent_bytes": 11550586,
+          "local_preparation_seconds": 13.499407236005936,
+          "S_online_seconds": 7.127075823002087,
+          "R_online_seconds": 7.126733958997647
+        }
+      ],
+      "online_seconds_mean": 7.127075823002087,
+      "online_sent_bytes_mean": 11550586,
+      "local_preparation_seconds_mean": 13.499407236005936,
+      "S_online_seconds_mean": 7.127075823002087,
+      "R_online_seconds_mean": 7.126733958997647
+    },
+    {
+      "N": 4194304,
+      "network": "WAN200",
+      "kind": "mixed",
+      "u_per_party": 16,
+      "samples": [
+        {
+          "state": 23,
+          "online_seconds": 2.76795433100051,
+          "online_sent_bytes": 3758095,
+          "local_preparation_seconds": 3.194212555004924,
+          "S_online_seconds": 2.76795433100051,
+          "R_online_seconds": 2.7677742230007425
+        }
+      ],
+      "online_seconds_mean": 2.76795433100051,
+      "online_sent_bytes_mean": 3758095,
+      "local_preparation_seconds_mean": 3.194212555004924,
+      "S_online_seconds_mean": 2.76795433100051,
+      "R_online_seconds_mean": 2.7677742230007425
+    },
+    {
+      "N": 4194304,
+      "network": "WAN200",
+      "kind": "mixed",
+      "u_per_party": 32,
+      "samples": [
+        {
+          "state": 29,
+          "online_seconds": 5.259146402000624,
+          "online_sent_bytes": 7510697,
+          "local_preparation_seconds": 6.472349650000979,
+          "S_online_seconds": 5.259146402000624,
+          "R_online_seconds": 5.2580728480024845
+        }
+      ],
+      "online_seconds_mean": 5.259146402000624,
+      "online_sent_bytes_mean": 7510697,
+      "local_preparation_seconds_mean": 6.472349650000979,
+      "S_online_seconds_mean": 5.259146402000624,
+      "R_online_seconds_mean": 5.2580728480024845
+    },
+    {
+      "N": 4194304,
+      "network": "WAN200",
+      "kind": "mixed",
+      "u_per_party": 64,
+      "samples": [
+        {
+          "state": 35,
+          "online_seconds": 9.97655043299892,
+          "online_sent_bytes": 15015765,
+          "local_preparation_seconds": 13.570900995000557,
+          "S_online_seconds": 9.97655043299892,
+          "R_online_seconds": 9.97628147299838
+        }
+      ],
+      "online_seconds_mean": 9.97655043299892,
+      "online_sent_bytes_mean": 15015765,
+      "local_preparation_seconds_mean": 13.570900995000557,
+      "S_online_seconds_mean": 9.97655043299892,
+      "R_online_seconds_mean": 9.97628147299838
+    }
+  ],
+  "note": "Actual full-set RR22; only declared queried buckets materialized. No complete-cache memory or d=0 transfer claim. Online bytes are measured, not multiplied by 16."
+}

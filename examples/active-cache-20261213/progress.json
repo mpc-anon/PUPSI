@@ -1,0 +1,26 @@
+[
+  {
+    "N": 262144,
+    "states": 37,
+    "input_sha256": {
+      "S": "a0eb43f965c2aaca8534d47a94e65f822e40869b9857cb70579d9be0d5c815d0",
+      "R": "ca4f9a6b55699c06c9d8ea3e82f2137508906e11bd9a3533e35d2ba782a022a4"
+    }
+  },
+  {
+    "N": 1048576,
+    "states": 37,
+    "input_sha256": {
+      "S": "5bba59c0195e347c335046b9fc6a46f247f970120340beb1f63bfd6c517668cb",
+      "R": "1ed2a41e50ea646ae292fcf48146f1c9c0d6ff63c87ae38f0b76be17dab1c583"
+    }
+  },
+  {
+    "N": 4194304,
+    "states": 37,
+    "input_sha256": {
+      "S": "0de4f9477b963f0d63250979758e3710f588949ccf7f2764de608a7ca136d81f",
+      "R": "55501b4d4749d67387e8e43821ceb744cd9358d412b59f3bfe7cd72d6be58b16"
+    }
+  }
+]

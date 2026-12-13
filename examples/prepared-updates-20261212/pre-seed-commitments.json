@@ -1,0 +1,11 @@
+{
+  "initial_files_sha256": {
+    "N16384-S-initial.json": "129680facfd0877e76340fb50acced1d20002bc4f09a513f65c740df4ba31ea2",
+    "N16384-R-initial.json": "5caa86b2ebff52e5ecf852db8eb50e6dcb2f3a214dec12c3fa933c967b81bc3f",
+    "N65536-S-initial.json": "b59f7e71600eeec9eea3ac6d4663ac232b29eb77a81d4ca697bc789fcc1d9835",
+    "N65536-R-initial.json": "afc09d00f59528b99fc55c4046ac213a9d35166d46ec6cd948c54cb4681c4294",
+    "N262144-S-initial.json": "5a4488f69677431a7b1d25aff4574dccf48fddb440953dd5fc96a8aa11969433",
+    "N262144-R-initial.json": "09f888c6dfe318156dc16a8b55608e5ab7e7be36c297591d38bf4fbf2600e6dd"
+  },
+  "candidate_pools_sha256": "d5120517ca61b8922d7d04fb45ea8fa5c5c5bffb9785ebfd7d3a99fffa2060ea"
+}

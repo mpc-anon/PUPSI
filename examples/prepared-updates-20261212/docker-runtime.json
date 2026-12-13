@@ -1,0 +1,8 @@
+{
+  "NCPU": 16,
+  "MemTotal": 8185794560,
+  "KernelVersion": "6.18.40.1-microsoft-standard-WSL2",
+  "OperatingSystem": "Docker Desktop (containerized)",
+  "Architecture": "x86_64",
+  "ServerVersion": "28.5.1"
+}

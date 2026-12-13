@@ -1,0 +1,14 @@
+{
+  "run_id": "active-cache-20261213-run01",
+  "current_vs_measured_protocol_source_differences": {
+    "experiment.py": {
+      "measured": "ee77ae4c70a0564bc23057d74e55cc72fbe426d5b5d20e2dec962b0592a654c3",
+      "working_tree_before_git_normalization": "b035eba5ffb88c2f9523986d56427329e783c0d07c3ee211c5eb4636e861a255"
+    }
+  },
+  "difference_scope": "Harness-only expected-state fingerprint memoization and generic note clarification. Owner/crypto/OT/channel/worker/native code is unchanged from the measured snapshot. Script shared imports were extracted from retired runners; exact measured scripts remain in the archive.",
+  "hash_scope_note": "Working-tree hashes precede Git/OS newline normalization; the exact measured ZIP is authoritative.",
+  "audit_script_sha256": "96faee5c227ca81be2af17c69d326b892c739e627264571849017132966b86f4",
+  "current_source_unit_tests": 45,
+  "native_binary_sha256": "7576cecf8b999dc5b59136b02e9258de4d833ee65239b05d154d4c47c5e065eb"
+}

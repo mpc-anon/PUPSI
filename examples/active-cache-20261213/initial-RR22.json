@@ -1,0 +1,44 @@
+[
+  {
+    "N": 262144,
+    "O0_size": 131072,
+    "global_initial_maximum_bucket_occupancy_by_party": {
+      "S": 30,
+      "R": 28
+    },
+    "RR22_wrapper_seconds": 2.017388665000908,
+    "RR22_core_seconds": 0.696055668,
+    "RR22_sent_bytes": 8675682,
+    "materialized_buckets_per_party": 192,
+    "partial_cache_d0_seconds": 2.437650593004946,
+    "partial_cache_d0_sent_bytes": 22523724
+  },
+  {
+    "N": 1048576,
+    "O0_size": 524288,
+    "global_initial_maximum_bucket_occupancy_by_party": {
+      "S": 35,
+      "R": 29
+    },
+    "RR22_wrapper_seconds": 8.543805658002384,
+    "RR22_core_seconds": 2.428365248,
+    "RR22_sent_bytes": 34744930,
+    "materialized_buckets_per_party": 192,
+    "partial_cache_d0_seconds": 9.184810733000631,
+    "partial_cache_d0_sent_bytes": 48593466
+  },
+  {
+    "N": 4194304,
+    "O0_size": 2097152,
+    "global_initial_maximum_bucket_occupancy_by_party": {
+      "S": 31,
+      "R": 32
+    },
+    "RR22_wrapper_seconds": 48.42118533200119,
+    "RR22_core_seconds": 13.010908731,
+    "RR22_sent_bytes": 138021474,
+    "materialized_buckets_per_party": 192,
+    "partial_cache_d0_seconds": 50.67984279400116,
+    "partial_cache_d0_sent_bytes": 151870064
+  }
+]

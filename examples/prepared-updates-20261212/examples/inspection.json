@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "fixture_modulus_bits": 1024,
+  "samples": [
+    {
+      "bucket": 242,
+      "real_items": 19,
+      "polynomial_degree": 100,
+      "encrypted_coefficients": 101,
+      "polynomial_coefficients_preview": [
+        "19213296798243733344029583369048332961585436706724882571477734913960667585666",
+        "5788138066347292525943677285576814498995357735129715328302180549457333410225"
+      ],
+      "leading_coefficient": 1,
+      "real_root_evaluations": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "encrypted_coefficients_preview": [
+        "115336700734345826861667...",
+        "494212014705704013530924..."
+      ]
+    }
+  ],
+  "protocol_executed": false,
+  "scope": "Saved public synthetic fixture shape/range/real-root inspection; encryption correspondence comes from its original protocol run. No secret key or one-time masks are loaded.",
+  "example_sha256": "9ebb99b8cd91d0b6a98949936889588aad2c9140eb7e45066fa02ec21b5d6b28"
+}

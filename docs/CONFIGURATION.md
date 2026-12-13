@@ -1,7 +1,20 @@
 # Configuration reference
 
-There are three different experiment entry points. They do not expose the
+The experiment entry points do not expose the
 same options. Get their exact help from the built image:
+
+For the new full-input/reduced-cache runner, see the
+[active-cache experiment](ACTIVE_PARTITION_EXPERIMENT.md). Its CLI accepts
+`--sizes`, `--networks LAN WAN200`, `--repetitions`, `--seed-file`,
+`--rr22-binary` and required `--output`. Defaults are N=2^18/20/22, one
+within-session repetition, u=16/32/64 and both network profiles.
+It does not expose an option to report unexecuted work as measured traffic.
+
+The public internal fields `benchmark_active_buckets` and
+`benchmark_compact_outputs` are enabled only by this explicit profile. The
+former declares future query coverage; it is an additional benchmark disclosure.
+The latter retains complete-intersection size/SHA256 evidence outside timers.
+Normal runners retain full caches and ordinary element-list output by default.
 
 ```powershell
 docker run --rm pupsi:rr22 scripts/single_partition_demo.py --help

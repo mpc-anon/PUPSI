@@ -1,0 +1,19 @@
+test_encoded_routing_and_canonical_evidence (test_active_cache.ActiveCacheTests.test_encoded_routing_and_canonical_evidence) ... ok
+test_keeps_all_real_colliders_and_rejects_uncovered_access (test_active_cache.ActiveCacheTests.test_keeps_all_real_colliders_and_rejects_uncovered_access) ... ok
+test_large_workload_has_equal_coverage_without_generating_large_inputs (test_active_cache.ActiveCacheTests.test_large_workload_has_equal_coverage_without_generating_large_inputs) ... ok
+PASS /tmp/tmpev1v5ych/full: every state verified; all launched roles exit 0
+  state=0 time=0.1350s comm=1.389522MB intersection=64
+  state=1 time=1.1410s comm=0.873259MB intersection=64
+  state=2 time=1.1866s comm=0.945401MB intersection=63
+  state=3 time=1.2093s comm=0.945380MB intersection=64
+PASS /tmp/tmpev1v5ych/reduced: every state verified; all launched roles exit 0
+  state=0 time=0.1100s comm=1.029002MB intersection=64
+  state=1 time=1.2580s comm=0.873276MB intersection=64
+  state=2 time=1.1931s comm=0.945376MB intersection=63
+  state=3 time=1.2749s comm=0.945394MB intersection=64
+test_real_full_and_reduced_caches_produce_same_complete_intersections (test_active_cache.ActiveCacheTests.test_real_full_and_reduced_caches_produce_same_complete_intersections) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 16.862s
+
+OK

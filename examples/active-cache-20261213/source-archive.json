@@ -1,0 +1,6 @@
+{
+  "file": "measured-source.zip",
+  "sha256": "9383c71e3faacd4fd2d2ef2564472e0fe29809c3d81910c2f5641ff3cc6016f0",
+  "bytes": 115956,
+  "contains": "Exact measured Python modules, scripts and tests; no keys or OT tapes. Native dependencies use the pinned current bridge/vendor manifest."
+}

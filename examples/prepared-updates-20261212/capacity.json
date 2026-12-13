@@ -1,0 +1,1970 @@
+{
+  "16384": [
+    {
+      "state": 0,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 0,
+      "overlapping_touched_buckets": 0
+    },
+    {
+      "state": 1,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 2,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 3,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 4,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 5,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 6,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 7,
+      "maximum_bucket_occupancy": 26,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 8,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 9,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 10,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 11,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 12,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 13,
+      "maximum_bucket_occupancy": 26,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 14,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 15,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 16,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 17,
+      "maximum_bucket_occupancy": 26,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 18,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 19,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 20,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 21,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 22,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 23,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 24,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 25,
+      "maximum_bucket_occupancy": 26,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 26,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 27,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 28,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 29,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 30,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 31,
+      "maximum_bucket_occupancy": 26,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 32,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 33,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 34,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 35,
+      "maximum_bucket_occupancy": 26,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 36,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 37,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 38,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 39,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 40,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 41,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 42,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 43,
+      "maximum_bucket_occupancy": 26,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 44,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 45,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 46,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 47,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 48,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 49,
+      "maximum_bucket_occupancy": 26,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 50,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 51,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 52,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 53,
+      "maximum_bucket_occupancy": 26,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 54,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 55,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 56,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 57,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 58,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 59,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 60,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 61,
+      "maximum_bucket_occupancy": 26,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 62,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 63,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 64,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 65,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 66,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 67,
+      "maximum_bucket_occupancy": 26,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 68,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 69,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 70,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 71,
+      "maximum_bucket_occupancy": 26,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 72,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 73,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 74,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 75,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 76,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 77,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 78,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 79,
+      "maximum_bucket_occupancy": 26,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 80,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 81,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 82,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 83,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 84,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 85,
+      "maximum_bucket_occupancy": 26,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 86,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 87,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 88,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 89,
+      "maximum_bucket_occupancy": 26,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 90,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 91,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 92,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 93,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 94,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 95,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 96,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 97,
+      "maximum_bucket_occupancy": 26,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 98,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 99,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 100,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 101,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 102,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 103,
+      "maximum_bucket_occupancy": 26,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 104,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 105,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 106,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 107,
+      "maximum_bucket_occupancy": 26,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 108,
+      "maximum_bucket_occupancy": 25,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    }
+  ],
+  "65536": [
+    {
+      "state": 0,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 0,
+      "overlapping_touched_buckets": 0
+    },
+    {
+      "state": 1,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 2,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 3,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 4,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 5,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 6,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 7,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 8,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 9,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 10,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 11,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 12,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 13,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 14,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 15,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 16,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 17,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 18,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 19,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 20,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 21,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 22,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 23,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 24,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 25,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 26,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 27,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 28,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 29,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 30,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 31,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 32,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 33,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 34,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 35,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 36,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 37,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 38,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 39,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 40,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 41,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 42,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 43,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 44,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 45,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 46,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 47,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 48,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 49,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 50,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 51,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 52,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 53,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 54,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 55,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 56,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 57,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 58,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 59,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 60,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 61,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 62,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 63,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 64,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 65,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 66,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 67,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 68,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 69,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 70,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 71,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 72,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 73,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 74,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 75,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 76,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 77,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 78,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 79,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 80,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 81,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 82,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 83,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 84,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 85,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 86,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 87,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 88,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 89,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 90,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 91,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 92,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 93,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 94,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 95,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 96,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 97,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 98,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 99,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 100,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 101,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 102,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 103,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 104,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 105,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 106,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 107,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 108,
+      "maximum_bucket_occupancy": 28,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    }
+  ],
+  "262144": [
+    {
+      "state": 0,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 0,
+      "overlapping_touched_buckets": 0
+    },
+    {
+      "state": 1,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 2,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 3,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 4,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 5,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 6,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 7,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 8,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 9,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 10,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 11,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 12,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 13,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 14,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 15,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 16,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 17,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 18,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 19,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 20,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 21,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 22,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 23,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 24,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 25,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 26,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 27,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 28,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 29,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 30,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 31,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 32,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 33,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 34,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 35,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 36,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 37,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 38,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 39,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 40,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 41,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 42,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 43,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 44,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 45,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 46,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 47,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 48,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 49,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 50,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 51,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 52,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 53,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 54,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 55,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 56,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 57,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 58,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 59,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 60,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 61,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 62,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 63,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 64,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 65,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 66,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 67,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 68,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 69,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 70,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 71,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 72,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 73,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 74,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 75,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 76,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 77,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 78,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 79,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 80,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 81,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 82,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 83,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 84,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 85,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 86,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 87,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 88,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 89,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 90,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 91,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 92,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 93,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 94,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 95,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 96,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 97,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 98,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 99,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 100,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 101,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 102,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 103,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 104,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 105,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 106,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 107,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 108,
+      "maximum_bucket_occupancy": 30,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    }
+  ]
+}

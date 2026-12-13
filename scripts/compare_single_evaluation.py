@@ -1,7 +1,7 @@
 """Compare two real local suites without promoting them to global results."""
 import argparse,json
 from pathlib import Path
-from analyze_same_buckets import read
+from evidence_helpers import read
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--before',required=True);p.add_argument('--after',required=True)

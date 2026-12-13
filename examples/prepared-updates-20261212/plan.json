@@ -1,0 +1,1161 @@
+{
+  "scope": "Actual one-partition experiments only; no global projections.",
+  "sizes": [
+    16384,
+    65536,
+    262144
+  ],
+  "networks": [
+    "LAN",
+    "WAN200"
+  ],
+  "update_sizes": [
+    16,
+    32,
+    64
+  ],
+  "kinds": [
+    "insert",
+    "delete",
+    "mixed"
+  ],
+  "repetitions": 3,
+  "labels": [
+    {
+      "rep": 0,
+      "kind": "insert",
+      "u": 16,
+      "delete": 0,
+      "insert": 16,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 0,
+      "kind": "insert",
+      "u": 16,
+      "delete": 16,
+      "insert": 0,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 0,
+      "kind": "delete",
+      "u": 16,
+      "delete": 16,
+      "insert": 0,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 0,
+      "kind": "delete",
+      "u": 16,
+      "delete": 0,
+      "insert": 16,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 0,
+      "kind": "mixed",
+      "u": 16,
+      "delete": 8,
+      "insert": 8,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 0,
+      "kind": "mixed",
+      "u": 16,
+      "delete": 8,
+      "insert": 8,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 0,
+      "kind": "insert",
+      "u": 32,
+      "delete": 0,
+      "insert": 32,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 0,
+      "kind": "insert",
+      "u": 32,
+      "delete": 32,
+      "insert": 0,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 0,
+      "kind": "delete",
+      "u": 32,
+      "delete": 32,
+      "insert": 0,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 0,
+      "kind": "delete",
+      "u": 32,
+      "delete": 0,
+      "insert": 32,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 0,
+      "kind": "mixed",
+      "u": 32,
+      "delete": 16,
+      "insert": 16,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 0,
+      "kind": "mixed",
+      "u": 32,
+      "delete": 16,
+      "insert": 16,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 0,
+      "kind": "insert",
+      "u": 64,
+      "delete": 0,
+      "insert": 64,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 0,
+      "kind": "insert",
+      "u": 64,
+      "delete": 64,
+      "insert": 0,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 0,
+      "kind": "delete",
+      "u": 64,
+      "delete": 64,
+      "insert": 0,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 0,
+      "kind": "delete",
+      "u": 64,
+      "delete": 0,
+      "insert": 64,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 0,
+      "kind": "mixed",
+      "u": 64,
+      "delete": 32,
+      "insert": 32,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 0,
+      "kind": "mixed",
+      "u": 64,
+      "delete": 32,
+      "insert": 32,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 1,
+      "kind": "insert",
+      "u": 16,
+      "delete": 0,
+      "insert": 16,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 1,
+      "kind": "insert",
+      "u": 16,
+      "delete": 16,
+      "insert": 0,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 1,
+      "kind": "delete",
+      "u": 16,
+      "delete": 16,
+      "insert": 0,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 1,
+      "kind": "delete",
+      "u": 16,
+      "delete": 0,
+      "insert": 16,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 1,
+      "kind": "mixed",
+      "u": 16,
+      "delete": 8,
+      "insert": 8,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 1,
+      "kind": "mixed",
+      "u": 16,
+      "delete": 8,
+      "insert": 8,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 1,
+      "kind": "insert",
+      "u": 32,
+      "delete": 0,
+      "insert": 32,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 1,
+      "kind": "insert",
+      "u": 32,
+      "delete": 32,
+      "insert": 0,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 1,
+      "kind": "delete",
+      "u": 32,
+      "delete": 32,
+      "insert": 0,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 1,
+      "kind": "delete",
+      "u": 32,
+      "delete": 0,
+      "insert": 32,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 1,
+      "kind": "mixed",
+      "u": 32,
+      "delete": 16,
+      "insert": 16,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 1,
+      "kind": "mixed",
+      "u": 32,
+      "delete": 16,
+      "insert": 16,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 1,
+      "kind": "insert",
+      "u": 64,
+      "delete": 0,
+      "insert": 64,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 1,
+      "kind": "insert",
+      "u": 64,
+      "delete": 64,
+      "insert": 0,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 1,
+      "kind": "delete",
+      "u": 64,
+      "delete": 64,
+      "insert": 0,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 1,
+      "kind": "delete",
+      "u": 64,
+      "delete": 0,
+      "insert": 64,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 1,
+      "kind": "mixed",
+      "u": 64,
+      "delete": 32,
+      "insert": 32,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 1,
+      "kind": "mixed",
+      "u": 64,
+      "delete": 32,
+      "insert": 32,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 2,
+      "kind": "insert",
+      "u": 16,
+      "delete": 0,
+      "insert": 16,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 2,
+      "kind": "insert",
+      "u": 16,
+      "delete": 16,
+      "insert": 0,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 2,
+      "kind": "delete",
+      "u": 16,
+      "delete": 16,
+      "insert": 0,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 2,
+      "kind": "delete",
+      "u": 16,
+      "delete": 0,
+      "insert": 16,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 2,
+      "kind": "mixed",
+      "u": 16,
+      "delete": 8,
+      "insert": 8,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 2,
+      "kind": "mixed",
+      "u": 16,
+      "delete": 8,
+      "insert": 8,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 2,
+      "kind": "insert",
+      "u": 32,
+      "delete": 0,
+      "insert": 32,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 2,
+      "kind": "insert",
+      "u": 32,
+      "delete": 32,
+      "insert": 0,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 2,
+      "kind": "delete",
+      "u": 32,
+      "delete": 32,
+      "insert": 0,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 2,
+      "kind": "delete",
+      "u": 32,
+      "delete": 0,
+      "insert": 32,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 2,
+      "kind": "mixed",
+      "u": 32,
+      "delete": 16,
+      "insert": 16,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 2,
+      "kind": "mixed",
+      "u": 32,
+      "delete": 16,
+      "insert": 16,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 2,
+      "kind": "insert",
+      "u": 64,
+      "delete": 0,
+      "insert": 64,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 2,
+      "kind": "insert",
+      "u": 64,
+      "delete": 64,
+      "insert": 0,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 2,
+      "kind": "delete",
+      "u": 64,
+      "delete": 64,
+      "insert": 0,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 2,
+      "kind": "delete",
+      "u": 64,
+      "delete": 0,
+      "insert": 64,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 2,
+      "kind": "mixed",
+      "u": 64,
+      "delete": 32,
+      "insert": 32,
+      "measured": true,
+      "network": "LAN"
+    },
+    {
+      "rep": 2,
+      "kind": "mixed",
+      "u": 64,
+      "delete": 32,
+      "insert": 32,
+      "measured": false,
+      "network": "LAN"
+    },
+    {
+      "rep": 0,
+      "kind": "insert",
+      "u": 16,
+      "delete": 0,
+      "insert": 16,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 0,
+      "kind": "insert",
+      "u": 16,
+      "delete": 16,
+      "insert": 0,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 0,
+      "kind": "delete",
+      "u": 16,
+      "delete": 16,
+      "insert": 0,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 0,
+      "kind": "delete",
+      "u": 16,
+      "delete": 0,
+      "insert": 16,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 0,
+      "kind": "mixed",
+      "u": 16,
+      "delete": 8,
+      "insert": 8,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 0,
+      "kind": "mixed",
+      "u": 16,
+      "delete": 8,
+      "insert": 8,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 0,
+      "kind": "insert",
+      "u": 32,
+      "delete": 0,
+      "insert": 32,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 0,
+      "kind": "insert",
+      "u": 32,
+      "delete": 32,
+      "insert": 0,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 0,
+      "kind": "delete",
+      "u": 32,
+      "delete": 32,
+      "insert": 0,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 0,
+      "kind": "delete",
+      "u": 32,
+      "delete": 0,
+      "insert": 32,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 0,
+      "kind": "mixed",
+      "u": 32,
+      "delete": 16,
+      "insert": 16,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 0,
+      "kind": "mixed",
+      "u": 32,
+      "delete": 16,
+      "insert": 16,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 0,
+      "kind": "insert",
+      "u": 64,
+      "delete": 0,
+      "insert": 64,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 0,
+      "kind": "insert",
+      "u": 64,
+      "delete": 64,
+      "insert": 0,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 0,
+      "kind": "delete",
+      "u": 64,
+      "delete": 64,
+      "insert": 0,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 0,
+      "kind": "delete",
+      "u": 64,
+      "delete": 0,
+      "insert": 64,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 0,
+      "kind": "mixed",
+      "u": 64,
+      "delete": 32,
+      "insert": 32,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 0,
+      "kind": "mixed",
+      "u": 64,
+      "delete": 32,
+      "insert": 32,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 1,
+      "kind": "insert",
+      "u": 16,
+      "delete": 0,
+      "insert": 16,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 1,
+      "kind": "insert",
+      "u": 16,
+      "delete": 16,
+      "insert": 0,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 1,
+      "kind": "delete",
+      "u": 16,
+      "delete": 16,
+      "insert": 0,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 1,
+      "kind": "delete",
+      "u": 16,
+      "delete": 0,
+      "insert": 16,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 1,
+      "kind": "mixed",
+      "u": 16,
+      "delete": 8,
+      "insert": 8,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 1,
+      "kind": "mixed",
+      "u": 16,
+      "delete": 8,
+      "insert": 8,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 1,
+      "kind": "insert",
+      "u": 32,
+      "delete": 0,
+      "insert": 32,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 1,
+      "kind": "insert",
+      "u": 32,
+      "delete": 32,
+      "insert": 0,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 1,
+      "kind": "delete",
+      "u": 32,
+      "delete": 32,
+      "insert": 0,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 1,
+      "kind": "delete",
+      "u": 32,
+      "delete": 0,
+      "insert": 32,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 1,
+      "kind": "mixed",
+      "u": 32,
+      "delete": 16,
+      "insert": 16,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 1,
+      "kind": "mixed",
+      "u": 32,
+      "delete": 16,
+      "insert": 16,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 1,
+      "kind": "insert",
+      "u": 64,
+      "delete": 0,
+      "insert": 64,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 1,
+      "kind": "insert",
+      "u": 64,
+      "delete": 64,
+      "insert": 0,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 1,
+      "kind": "delete",
+      "u": 64,
+      "delete": 64,
+      "insert": 0,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 1,
+      "kind": "delete",
+      "u": 64,
+      "delete": 0,
+      "insert": 64,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 1,
+      "kind": "mixed",
+      "u": 64,
+      "delete": 32,
+      "insert": 32,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 1,
+      "kind": "mixed",
+      "u": 64,
+      "delete": 32,
+      "insert": 32,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 2,
+      "kind": "insert",
+      "u": 16,
+      "delete": 0,
+      "insert": 16,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 2,
+      "kind": "insert",
+      "u": 16,
+      "delete": 16,
+      "insert": 0,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 2,
+      "kind": "delete",
+      "u": 16,
+      "delete": 16,
+      "insert": 0,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 2,
+      "kind": "delete",
+      "u": 16,
+      "delete": 0,
+      "insert": 16,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 2,
+      "kind": "mixed",
+      "u": 16,
+      "delete": 8,
+      "insert": 8,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 2,
+      "kind": "mixed",
+      "u": 16,
+      "delete": 8,
+      "insert": 8,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 2,
+      "kind": "insert",
+      "u": 32,
+      "delete": 0,
+      "insert": 32,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 2,
+      "kind": "insert",
+      "u": 32,
+      "delete": 32,
+      "insert": 0,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 2,
+      "kind": "delete",
+      "u": 32,
+      "delete": 32,
+      "insert": 0,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 2,
+      "kind": "delete",
+      "u": 32,
+      "delete": 0,
+      "insert": 32,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 2,
+      "kind": "mixed",
+      "u": 32,
+      "delete": 16,
+      "insert": 16,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 2,
+      "kind": "mixed",
+      "u": 32,
+      "delete": 16,
+      "insert": 16,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 2,
+      "kind": "insert",
+      "u": 64,
+      "delete": 0,
+      "insert": 64,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 2,
+      "kind": "insert",
+      "u": 64,
+      "delete": 64,
+      "insert": 0,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 2,
+      "kind": "delete",
+      "u": 64,
+      "delete": 64,
+      "insert": 0,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 2,
+      "kind": "delete",
+      "u": 64,
+      "delete": 0,
+      "insert": 64,
+      "measured": false,
+      "network": "WAN200"
+    },
+    {
+      "rep": 2,
+      "kind": "mixed",
+      "u": 64,
+      "delete": 32,
+      "insert": 32,
+      "measured": true,
+      "network": "WAN200"
+    },
+    {
+      "rep": 2,
+      "kind": "mixed",
+      "u": 64,
+      "delete": 32,
+      "insert": 32,
+      "measured": false,
+      "network": "WAN200"
+    }
+  ],
+  "config": {
+    "security_bits": 128,
+    "paillier_bits": 1024,
+    "experimental_legacy_paillier": true,
+    "initial_psi": "rr22",
+    "rr22_binary": "/opt/rr22-visa-build/pupsi_rr22",
+    "rr22_ssp": 44,
+    "rr22_threads": 1,
+    "preset_initial_state": false,
+    "initial_cache_offline": true,
+    "parallel_initial_buckets": true,
+    "initial_cache_batch": 256,
+    "days": 108,
+    "delta": 100,
+    "bucket_expansion": 8,
+    "workers": 1,
+    "resident_keys": true,
+    "encrypt_chunk": 16,
+    "evaluate_chunk": 16,
+    "inline_decrypt_limit": 1,
+    "precompute_updates": true,
+    "pipeline_updates": true,
+    "randomizer_cache_buckets": 0,
+    "hash_seed": "fabde823df8ea6e99a23508a02429c9b65e7fdf272b0d5171528d18033b9d4d3",
+    "offline_update_preparation": true,
+    "backend": "actual-single-partition-large-updates-one-process-per-owner",
+    "benchmark_update_networks": [
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "LAN",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200",
+      "WAN200"
+    ]
+  },
+  "input_sha256": {
+    "N16384-S.json": "2303453756b6d72a3629112f84eb3f45b6c53b307cdb897f35bc83269dd5b51c",
+    "N16384-R.json": "317a75b9e2d5bba491cf3007743017ba93c03c406981b01fb8374cd5aa4dd946",
+    "N65536-S.json": "4b1abcc291a6eb396a3bd97b8440df634871e2328bd9aafa19a900a952eb32f1",
+    "N65536-R.json": "1faa1023f65f254024872c7bbcd2b9ee7842aac62b0c61a778155ff6c11985bd",
+    "N262144-S.json": "0cebd757fe916e5904c52e6fa18780969725358d17e767bbd7c49d5618365576",
+    "N262144-R.json": "8aafcd5094cf6fb9f6bad1588efaf0ab3c6aaffebe3ed5e95175a7084632c38f"
+  },
+  "reuse_network_session": true,
+  "offline_update_preparation": true,
+  "routing_note": "Controlled, seed-adaptive workload selected deterministically from precommitted pools. Same histories and public routing seed across profiles; fresh keys/OT/masks per session.",
+  "overlap_note": "Half of initial sets and half of each deletion/insertion component are shared; affected-bucket sets overlap by u/2 across owners.",
+  "headroom_note": "nmax=N+64, m=floor(8*nmax/100), supporting a real pure insertion of 64 elements.",
+  "source_sha256": {
+    "channel.py": "ef920f0a3e151159a1a6452abdcace461fd7f825ffd4ab51cca5d057699645e1",
+    "crypto.py": "6df2a61c04c5af24e1a95acd3aa32009ba3e70cd1b8d9802e428cf1dda3d44ef",
+    "experiment.py": "21a0ca12209ca691e4027e0bdcfea948650b100035d09fa8de00121b8947e6e2",
+    "network.py": "30b8afcb827f5c38dc0f09c39f73ff40183bea1b2b215eaa41020fbb52581668",
+    "paperbench.py": "0b875c5fbc5c981054442ff68efa4196eedd10ff4cf42d4afc531a9ffadb15f0",
+    "parallel.py": "f0f77ca1ef863fdc0ddb9fdb6d8a052ba395609b6c5a26da308395e431ac4e7d",
+    "private.py": "8fbe2506abe861d68c185a84896a37da630fcd41d299d00ad8f5f7fcf138b4ea",
+    "randomizers.py": "991a1f495ed89ae7fec375a11b2d01cb5a739142076ff267e2ee593ee5a873f9",
+    "role.py": "f786cbeda9d7ceb1ab8d81c69b2572ae1c3fe35781cdfba831e6489ed0f703d9",
+    "rr22.py": "1401ad16402f4ade91e1b8ecc6f7061410a69f6bc3c3d1ca77d170b6eab9b3fc",
+    "__init__.py": "e057a2b057900e7535b469eba041f4d1a7668a21852e47ac3d03418540589816"
+  },
+  "runner_sha256": "b0bcd0711b99a1e63331cc74dcd1e0582b8b3057d5c61b8a4c77954bcf7a563e"
+}

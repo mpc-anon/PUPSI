@@ -32,7 +32,9 @@ mindmap
 | Reproduce | [Setup walkthrough](SETUP.md) | WSL/Docker readiness, clone, build and first run |
 | Reproduce | [Configuration](CONFIGURATION.md) | Actual CLI options, fixed values and network profiles |
 | Protocol | [Stage accounting and experiment plan](EXPERIMENT_PLAN.md) | Separate preparation, online initialization and update costs |
+| Protocol | [Active-cache controlled experiment](ACTIVE_PARTITION_EXPERIMENT.md) | Genuine full-set RR22, only queried caches prepared, real online updates |
 | Evidence | [Latest LAN/WAN report](../examples/latest-network-20261212/report.md) | Real local measurements and explicitly ideal global projections |
+| Evidence | [Full-input active-cache pilot](../examples/active-cache-20261213/comparison.md) | Real N=2^18/20/22 RR22 with only queried caches prepared; separate online updates |
 | Evidence | [Catalog](../examples/catalog.json) and [verification scope](RESULTS.md) | Original data, fingerprints and exactly what the checker verifies |
 
 ## 2. Reproduction path

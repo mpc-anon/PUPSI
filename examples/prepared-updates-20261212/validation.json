@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "states_verified": 327,
+  "instances": 3,
+  "measured_target_rounds": 162,
+  "actual_inverse_rounds": 162,
+  "unit_tests_passed": 40,
+  "measured_source_prelaunch_unit_tests": 39,
+  "bootstrap_reset_regression_passed": true,
+  "bootstrap_profile_bookkeeping_corrected": true,
+  "update_cells_unchanged_by_metadata_correction": true,
+  "host_and_docker_analysis_identical": true,
+  "actual_initial_sizes_per_party": [
+    16384,
+    65536,
+    262144
+  ],
+  "actual_changes_per_party": [
+    16,
+    32,
+    64
+  ],
+  "kinds": [
+    "insert",
+    "delete",
+    "mixed"
+  ],
+  "arithmetic_processes_per_party": 1,
+  "RR22_threads_per_party": 1,
+  "offline_update_preparation": true,
+  "initializations_reused_across_networks": true,
+  "fresh_one_use_prepared_material_per_update": true,
+  "OT_state_rollback": false,
+  "global_execution_measured": false,
+  "global_projection_plotted": false,
+  "full_raw_intersection_arrays_in_local_export_not_repository": true
+}

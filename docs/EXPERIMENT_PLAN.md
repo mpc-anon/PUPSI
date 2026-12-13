@@ -1,5 +1,12 @@
 # Experiment plan and protocol implementation boundary
 
+This page retains the complete-cache measurements and their explicitly ideal
+sixteen-partition model. For the separately implemented full-input RR22 with
+only queried caches prepared, read [the active-cache experiment](ACTIVE_PARTITION_EXPERIMENT.md).
+For known-next-batch local work outside online timing, read the
+[prepared-update boundary](PREPARED_UPDATES.md). Do not combine those profiles'
+initialization or timing scopes into one unqualified number.
+
 ## Research question and units
 
 After genuine initial PSI and complete encrypted cache exchange, how does

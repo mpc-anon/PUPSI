@@ -1,0 +1,3630 @@
+{
+  "complete": true,
+  "scope": "Actual one-partition measurements; no global projections.",
+  "raw_elementwise_states_rechecked": 327,
+  "instances": [
+    {
+      "network": "resident",
+      "N": 16384,
+      "states": 109
+    },
+    {
+      "network": "resident",
+      "N": 65536,
+      "states": 109
+    },
+    {
+      "network": "resident",
+      "N": 262144,
+      "states": 109
+    }
+  ],
+  "network_evidence": {
+    "LAN": {
+      "profile": "LAN",
+      "target_rtt_ms": 0.2,
+      "target_mbps": 1000,
+      "observed_rtt_ms_median": 0.29951450051157735,
+      "observed_rtt_ms_samples": [
+        0.29366400121944025,
+        0.29255200206534937,
+        0.3003570018336177,
+        0.3449180003372021,
+        0.30515599792124704,
+        0.3213789968867786,
+        0.26616399554768577,
+        0.31463000050280243,
+        0.298671999189537,
+        0.30625600629718974,
+        0.27584799681790173,
+        0.2659379970282316
+      ],
+      "payload_probe_bytes": 1048576,
+      "payload_probe_seconds": 0.010294417996192351,
+      "effective_payload_mbps_including_startup_and_ack": 814.869573306887,
+      "tc_qdisc": [
+        {
+          "kind": "netem",
+          "handle": "8031:",
+          "root": true,
+          "refcnt": 2,
+          "options": {
+            "limit": 100000,
+            "delay": {
+              "delay": 9.9e-05,
+              "jitter": 0,
+              "correlation": 0
+            },
+            "rate": {
+              "rate": 125000000,
+              "packetoverhead": 0,
+              "cellsize": 0,
+              "celloverhead": 0
+            },
+            "ecn": false,
+            "gap": 0
+          }
+        }
+      ],
+      "note": "Probe excluded from protocol timing. Effective throughput includes TCP startup and final RTT."
+    },
+    "WAN200": {
+      "profile": "WAN200",
+      "target_rtt_ms": 80,
+      "target_mbps": 200,
+      "observed_rtt_ms_median": 80.9255204985675,
+      "observed_rtt_ms_samples": [
+        80.86857299349504,
+        81.48553899809485,
+        80.82446199841797,
+        80.87741400231607,
+        81.07076700252946,
+        81.09611499821767,
+        81.03861199924722,
+        80.67047700023977,
+        80.39965799980564,
+        80.48826300364453,
+        80.97362699481891,
+        81.10342500003753
+      ],
+      "payload_probe_bytes": 1048576,
+      "payload_probe_seconds": 0.5124287849976099,
+      "effective_payload_mbps_including_startup_and_ack": 16.370290361497016,
+      "tc_qdisc": [
+        {
+          "kind": "netem",
+          "handle": "8031:",
+          "root": true,
+          "refcnt": 2,
+          "options": {
+            "limit": 100000,
+            "delay": {
+              "delay": 0.04,
+              "jitter": 0,
+              "correlation": 0
+            },
+            "rate": {
+              "rate": 25000000,
+              "packetoverhead": 0,
+              "cellsize": 0,
+              "celloverhead": 0
+            },
+            "ecn": false,
+            "gap": 0
+          }
+        }
+      ],
+      "note": "Probe excluded from protocol timing. Effective throughput includes TCP startup and final RTT."
+    }
+  },
+  "network_phase_probes": [
+    {
+      "N_per_party": 16384,
+      "state": 1,
+      "profile": "LAN",
+      "evidence": {
+        "profile": "LAN",
+        "target_rtt_ms": 0.2,
+        "target_mbps": 1000,
+        "observed_rtt_ms_median": 0.31941949782776646,
+        "observed_rtt_ms_samples": [
+          0.27973699616268277,
+          0.3444379981374368,
+          0.3710309974849224,
+          0.3466970010777004,
+          0.3397770051378757,
+          0.3478110011201352,
+          0.2953000002889894,
+          0.26214100216748193,
+          0.3217169942217879,
+          0.27481500001158565,
+          0.2559770000516437,
+          0.317122001433745
+        ],
+        "payload_probe_bytes": 1048576,
+        "payload_probe_seconds": 0.010603651993733365,
+        "effective_payload_mbps_including_startup_and_ack": 791.1055554216198,
+        "tc_qdisc": [
+          {
+            "kind": "netem",
+            "handle": "8031:",
+            "root": true,
+            "refcnt": 2,
+            "options": {
+              "limit": 100000,
+              "delay": {
+                "delay": 9.9e-05,
+                "jitter": 0,
+                "correlation": 0
+              },
+              "rate": {
+                "rate": 125000000,
+                "packetoverhead": 0,
+                "cellsize": 0,
+                "celloverhead": 0
+              },
+              "ecn": false,
+              "gap": 0
+            }
+          }
+        ],
+        "note": "Probe excluded from protocol timing. Effective throughput includes TCP startup and final RTT."
+      }
+    },
+    {
+      "N_per_party": 16384,
+      "state": 55,
+      "profile": "WAN200",
+      "evidence": {
+        "profile": "WAN200",
+        "target_rtt_ms": 80,
+        "target_mbps": 200,
+        "observed_rtt_ms_median": 80.83014099975117,
+        "observed_rtt_ms_samples": [
+          80.91637100005755,
+          80.5503969968413,
+          80.74802200280828,
+          80.90493300551316,
+          80.84915600193199,
+          80.82799700059695,
+          80.77070000581443,
+          80.83228499890538,
+          80.6383180024568,
+          80.94422099384246,
+          80.715310999949,
+          80.99441099329852
+        ],
+        "payload_probe_bytes": 1048576,
+        "payload_probe_seconds": 0.510936111000774,
+        "effective_payload_mbps_including_startup_and_ack": 16.418115336512773,
+        "tc_qdisc": [
+          {
+            "kind": "netem",
+            "handle": "8031:",
+            "root": true,
+            "refcnt": 2,
+            "options": {
+              "limit": 100000,
+              "delay": {
+                "delay": 0.04,
+                "jitter": 0,
+                "correlation": 0
+              },
+              "rate": {
+                "rate": 25000000,
+                "packetoverhead": 0,
+                "cellsize": 0,
+                "celloverhead": 0
+              },
+              "ecn": false,
+              "gap": 0
+            }
+          }
+        ],
+        "note": "Probe excluded from protocol timing. Effective throughput includes TCP startup and final RTT."
+      }
+    },
+    {
+      "N_per_party": 65536,
+      "state": 1,
+      "profile": "LAN",
+      "evidence": {
+        "profile": "LAN",
+        "target_rtt_ms": 0.2,
+        "target_mbps": 1000,
+        "observed_rtt_ms_median": 0.268718500592513,
+        "observed_rtt_ms_samples": [
+          0.2677650045370683,
+          0.26680799783207476,
+          0.26947400328936055,
+          0.26758799504023045,
+          0.26711399550549686,
+          0.2710519984248094,
+          0.27024000155506656,
+          0.26796299789566547,
+          0.26784700457938015,
+          0.2700280019780621,
+          0.28259499958949164,
+          0.29604299925267696
+        ],
+        "payload_probe_bytes": 1048576,
+        "payload_probe_seconds": 0.010017248001531698,
+        "effective_payload_mbps_including_startup_and_ack": 837.4164240235772,
+        "tc_qdisc": [
+          {
+            "kind": "netem",
+            "handle": "8031:",
+            "root": true,
+            "refcnt": 2,
+            "options": {
+              "limit": 100000,
+              "delay": {
+                "delay": 9.9e-05,
+                "jitter": 0,
+                "correlation": 0
+              },
+              "rate": {
+                "rate": 125000000,
+                "packetoverhead": 0,
+                "cellsize": 0,
+                "celloverhead": 0
+              },
+              "ecn": false,
+              "gap": 0
+            }
+          }
+        ],
+        "note": "Probe excluded from protocol timing. Effective throughput includes TCP startup and final RTT."
+      }
+    },
+    {
+      "N_per_party": 65536,
+      "state": 55,
+      "profile": "WAN200",
+      "evidence": {
+        "profile": "WAN200",
+        "target_rtt_ms": 80,
+        "target_mbps": 200,
+        "observed_rtt_ms_median": 80.90901150353602,
+        "observed_rtt_ms_samples": [
+          81.19521300250199,
+          80.69616000284441,
+          80.62197399704019,
+          81.20806399529101,
+          81.18519499839749,
+          80.86894900043262,
+          80.85027799825184,
+          81.5789229964139,
+          80.9073080017697,
+          80.75196700519882,
+          81.0398880057619,
+          80.91071500530234
+        ],
+        "payload_probe_bytes": 1048576,
+        "payload_probe_seconds": 0.5142212960054167,
+        "effective_payload_mbps_including_startup_and_ack": 16.313225580435,
+        "tc_qdisc": [
+          {
+            "kind": "netem",
+            "handle": "8031:",
+            "root": true,
+            "refcnt": 2,
+            "options": {
+              "limit": 100000,
+              "delay": {
+                "delay": 0.04,
+                "jitter": 0,
+                "correlation": 0
+              },
+              "rate": {
+                "rate": 25000000,
+                "packetoverhead": 0,
+                "cellsize": 0,
+                "celloverhead": 0
+              },
+              "ecn": false,
+              "gap": 0
+            }
+          }
+        ],
+        "note": "Probe excluded from protocol timing. Effective throughput includes TCP startup and final RTT."
+      }
+    },
+    {
+      "N_per_party": 262144,
+      "state": 1,
+      "profile": "LAN",
+      "evidence": {
+        "profile": "LAN",
+        "target_rtt_ms": 0.2,
+        "target_mbps": 1000,
+        "observed_rtt_ms_median": 0.29951450051157735,
+        "observed_rtt_ms_samples": [
+          0.29366400121944025,
+          0.29255200206534937,
+          0.3003570018336177,
+          0.3449180003372021,
+          0.30515599792124704,
+          0.3213789968867786,
+          0.26616399554768577,
+          0.31463000050280243,
+          0.298671999189537,
+          0.30625600629718974,
+          0.27584799681790173,
+          0.2659379970282316
+        ],
+        "payload_probe_bytes": 1048576,
+        "payload_probe_seconds": 0.010294417996192351,
+        "effective_payload_mbps_including_startup_and_ack": 814.869573306887,
+        "tc_qdisc": [
+          {
+            "kind": "netem",
+            "handle": "8031:",
+            "root": true,
+            "refcnt": 2,
+            "options": {
+              "limit": 100000,
+              "delay": {
+                "delay": 9.9e-05,
+                "jitter": 0,
+                "correlation": 0
+              },
+              "rate": {
+                "rate": 125000000,
+                "packetoverhead": 0,
+                "cellsize": 0,
+                "celloverhead": 0
+              },
+              "ecn": false,
+              "gap": 0
+            }
+          }
+        ],
+        "note": "Probe excluded from protocol timing. Effective throughput includes TCP startup and final RTT."
+      }
+    },
+    {
+      "N_per_party": 262144,
+      "state": 55,
+      "profile": "WAN200",
+      "evidence": {
+        "profile": "WAN200",
+        "target_rtt_ms": 80,
+        "target_mbps": 200,
+        "observed_rtt_ms_median": 80.9255204985675,
+        "observed_rtt_ms_samples": [
+          80.86857299349504,
+          81.48553899809485,
+          80.82446199841797,
+          80.87741400231607,
+          81.07076700252946,
+          81.09611499821767,
+          81.03861199924722,
+          80.67047700023977,
+          80.39965799980564,
+          80.48826300364453,
+          80.97362699481891,
+          81.10342500003753
+        ],
+        "payload_probe_bytes": 1048576,
+        "payload_probe_seconds": 0.5124287849976099,
+        "effective_payload_mbps_including_startup_and_ack": 16.370290361497016,
+        "tc_qdisc": [
+          {
+            "kind": "netem",
+            "handle": "8031:",
+            "root": true,
+            "refcnt": 2,
+            "options": {
+              "limit": 100000,
+              "delay": {
+                "delay": 0.04,
+                "jitter": 0,
+                "correlation": 0
+              },
+              "rate": {
+                "rate": 25000000,
+                "packetoverhead": 0,
+                "cellsize": 0,
+                "celloverhead": 0
+              },
+              "ecn": false,
+              "gap": 0
+            }
+          }
+        ],
+        "note": "Probe excluded from protocol timing. Effective throughput includes TCP startup and final RTT."
+      }
+    }
+  ],
+  "preparation_and_initialization": [
+    {
+      "group": "resident",
+      "configured_initial_network_label": "LAN",
+      "effective_bootstrap_network": "LAN",
+      "bootstrap_network_evidence": "inferred from the recorded public qdisc schedule; not a new per-size bootstrap probe",
+      "N_per_party": 16384,
+      "buckets": 1315,
+      "precomputation_seconds": 98.13776171900099,
+      "online_d0_seconds": 1.8081536430036067,
+      "online_d0_MB": 95.660488
+    },
+    {
+      "group": "resident",
+      "configured_initial_network_label": "LAN",
+      "effective_bootstrap_network": "WAN200",
+      "bootstrap_network_evidence": "inferred from the recorded public qdisc schedule; not a new per-size bootstrap probe",
+      "N_per_party": 65536,
+      "buckets": 5248,
+      "precomputation_seconds": 384.5906400770036,
+      "online_d0_seconds": 28.8890020789986,
+      "online_d0_MB": 380.934634
+    },
+    {
+      "group": "resident",
+      "configured_initial_network_label": "LAN",
+      "effective_bootstrap_network": "WAN200",
+      "bootstrap_network_evidence": "inferred from the recorded public qdisc schedule; not a new per-size bootstrap probe",
+      "N_per_party": 262144,
+      "buckets": 20976,
+      "precomputation_seconds": 1511.8725789720047,
+      "online_d0_seconds": 107.14435615600087,
+      "online_d0_MB": 1521.535212
+    }
+  ],
+  "measured_updates": [
+    {
+      "network": "LAN",
+      "N_per_party": 16384,
+      "kind": "insert",
+      "u_per_party": 16,
+      "deletions_per_party": 0,
+      "insertions_per_party": 16,
+      "touched_buckets_per_party": 16,
+      "samples": 3,
+      "target_days": [
+        1,
+        19,
+        37
+      ],
+      "samples_elapsed_seconds": [
+        1.8525765779995709,
+        1.828084802000376,
+        1.8431735550038866
+      ],
+      "mean_elapsed_seconds": 1.8412783116679445,
+      "min_elapsed_seconds": 1.828084802000376,
+      "max_elapsed_seconds": 1.8525765779995709,
+      "samples_total_MB": [
+        4.621571,
+        4.621513,
+        4.621549
+      ],
+      "mean_total_MB": 4.6215443333333335,
+      "mean_S_seconds": 1.8412641183337353,
+      "mean_R_seconds": 1.841243066332633,
+      "mean_S_sent_MB": 3.8606113333333334,
+      "mean_R_sent_MB": 0.760933,
+      "samples_online_seconds": [
+        0.7723763489993871,
+        0.7504039259947604,
+        0.7461151200041058
+      ],
+      "mean_online_seconds": 0.7562984649994178,
+      "min_online_seconds": 0.7461151200041058,
+      "max_online_seconds": 0.7723763489993871,
+      "samples_local_preparation_seconds": [
+        1.0800436979989172,
+        1.0775670549992356,
+        1.0964264419963001
+      ],
+      "mean_local_preparation_seconds": 1.084679064998151,
+      "min_local_preparation_seconds": 1.0775670549992356,
+      "max_local_preparation_seconds": 1.0964264419963001,
+      "mean_S_online_seconds": 0.7562392403342528,
+      "mean_R_online_seconds": 0.7562984649994178,
+      "mean_S_preparation_seconds": 1.0810724249992443,
+      "mean_R_preparation_seconds": 1.0801592420005666,
+      "mean_S_online_MB": 3.8605943333333332,
+      "mean_R_online_MB": 0.760916,
+      "mean_readiness_sync_seconds": 0.008472808998097511,
+      "mean_online_MB": 4.621510333333333,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 16384,
+      "kind": "insert",
+      "u_per_party": 32,
+      "deletions_per_party": 0,
+      "insertions_per_party": 32,
+      "touched_buckets_per_party": 32,
+      "samples": 3,
+      "target_days": [
+        7,
+        25,
+        43
+      ],
+      "samples_elapsed_seconds": [
+        3.8411332949981443,
+        3.9869062009966,
+        3.731180595998012
+      ],
+      "mean_elapsed_seconds": 3.8530733639975856,
+      "min_elapsed_seconds": 3.731180595998012,
+      "max_elapsed_seconds": 3.9869062009966,
+      "samples_total_MB": [
+        9.239278,
+        9.239369,
+        9.239281
+      ],
+      "mean_total_MB": 9.239309333333333,
+      "mean_S_seconds": 3.853030657664931,
+      "mean_R_seconds": 3.8530581916638766,
+      "mean_S_sent_MB": 7.720985333333333,
+      "mean_R_sent_MB": 1.518324,
+      "samples_online_seconds": [
+        1.6166458740044618,
+        1.5870399739942513,
+        1.550263265002286
+      ],
+      "mean_online_seconds": 1.5846497043336665,
+      "min_online_seconds": 1.550263265002286,
+      "max_online_seconds": 1.6166458740044618,
+      "samples_local_preparation_seconds": [
+        2.2243661079992307,
+        2.3997242499972344,
+        2.180818057000579
+      ],
+      "mean_local_preparation_seconds": 2.268302804999015,
+      "min_local_preparation_seconds": 2.180818057000579,
+      "max_local_preparation_seconds": 2.3997242499972344,
+      "mean_S_online_seconds": 1.5844335273310814,
+      "mean_R_online_seconds": 1.5846497043336665,
+      "mean_S_preparation_seconds": 2.2513249479986066,
+      "mean_R_preparation_seconds": 2.268302804999015,
+      "mean_S_online_MB": 7.720968333333333,
+      "mean_R_online_MB": 1.518307,
+      "mean_readiness_sync_seconds": 0.017272182335242785,
+      "mean_online_MB": 9.239275333333334,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 16384,
+      "kind": "insert",
+      "u_per_party": 64,
+      "deletions_per_party": 0,
+      "insertions_per_party": 64,
+      "touched_buckets_per_party": 64,
+      "samples": 3,
+      "target_days": [
+        13,
+        31,
+        49
+      ],
+      "samples_elapsed_seconds": [
+        8.04737961000501,
+        7.915230258004158,
+        7.57758846499928
+      ],
+      "mean_elapsed_seconds": 7.846732777669483,
+      "min_elapsed_seconds": 7.57758846499928,
+      "max_elapsed_seconds": 8.04737961000501,
+      "samples_total_MB": [
+        18.474875,
+        18.474875,
+        18.474856
+      ],
+      "mean_total_MB": 18.474868666666666,
+      "mean_S_seconds": 7.84668533866837,
+      "mean_R_seconds": 7.846708057998815,
+      "mean_S_sent_MB": 15.441796333333333,
+      "mean_R_sent_MB": 3.033072333333333,
+      "samples_online_seconds": [
+        3.3362587579977117,
+        3.3242953550070524,
+        3.174272372001724
+      ],
+      "mean_online_seconds": 3.2782754950021626,
+      "min_online_seconds": 3.174272372001724,
+      "max_online_seconds": 3.3362587579977117,
+      "samples_local_preparation_seconds": [
+        4.710984942998039,
+        4.590769360002014,
+        4.4032108659957885
+      ],
+      "mean_local_preparation_seconds": 4.568321722998614,
+      "min_local_preparation_seconds": 4.4032108659957885,
+      "max_local_preparation_seconds": 4.710984942998039,
+      "mean_S_online_seconds": 3.2781086823330647,
+      "mean_R_online_seconds": 3.2782754950021626,
+      "mean_S_preparation_seconds": 4.55759803300316,
+      "mean_R_preparation_seconds": 4.568321722998614,
+      "mean_S_online_MB": 15.441779333333333,
+      "mean_R_online_MB": 3.0330553333333334,
+      "mean_readiness_sync_seconds": 0.010978623332145313,
+      "mean_online_MB": 18.474834666666666,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 16384,
+      "kind": "delete",
+      "u_per_party": 16,
+      "deletions_per_party": 16,
+      "insertions_per_party": 0,
+      "touched_buckets_per_party": 16,
+      "samples": 3,
+      "target_days": [
+        3,
+        21,
+        39
+      ],
+      "samples_elapsed_seconds": [
+        1.4940417090037954,
+        1.4688463650018093,
+        1.7303857200022321
+      ],
+      "mean_elapsed_seconds": 1.5644245980026124,
+      "min_elapsed_seconds": 1.4688463650018093,
+      "max_elapsed_seconds": 1.7303857200022321,
+      "samples_total_MB": [
+        2.889059,
+        2.889086,
+        2.889086
+      ],
+      "mean_total_MB": 2.889077,
+      "mean_S_seconds": 1.5643669896671781,
+      "mean_R_seconds": 1.5644177163364172,
+      "mean_S_sent_MB": 2.222576,
+      "mean_R_sent_MB": 0.666501,
+      "samples_online_seconds": [
+        0.38343390600493876,
+        0.38610259700362803,
+        0.46115131300030043
+      ],
+      "mean_online_seconds": 0.4102292720029557,
+      "min_online_seconds": 0.38343390600493876,
+      "max_online_seconds": 0.46115131300030043,
+      "samples_local_preparation_seconds": [
+        1.1100521400003345,
+        1.0820991770015098,
+        1.2686020620021736
+      ],
+      "mean_local_preparation_seconds": 1.153584459668006,
+      "min_local_preparation_seconds": 1.0820991770015098,
+      "max_local_preparation_seconds": 1.2686020620021736,
+      "mean_S_online_seconds": 0.4101719593333352,
+      "mean_R_online_seconds": 0.4102292720029557,
+      "mean_S_preparation_seconds": 1.153584459668006,
+      "mean_R_preparation_seconds": 1.1408129896663013,
+      "mean_S_online_MB": 2.222559,
+      "mean_R_online_MB": 0.666484,
+      "mean_readiness_sync_seconds": 0.013375454667160133,
+      "mean_online_MB": 2.889043,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 16384,
+      "kind": "delete",
+      "u_per_party": 32,
+      "deletions_per_party": 32,
+      "insertions_per_party": 0,
+      "touched_buckets_per_party": 32,
+      "samples": 3,
+      "target_days": [
+        9,
+        27,
+        45
+      ],
+      "samples_elapsed_seconds": [
+        2.9185372780048056,
+        3.1184521640025196,
+        2.9242602070007706
+      ],
+      "mean_elapsed_seconds": 2.987083216336032,
+      "min_elapsed_seconds": 2.9185372780048056,
+      "max_elapsed_seconds": 3.1184521640025196,
+      "samples_total_MB": [
+        5.776166,
+        5.776186,
+        5.776062
+      ],
+      "mean_total_MB": 5.7761379999999996,
+      "mean_S_seconds": 2.98700648300049,
+      "mean_R_seconds": 2.9870667780026756,
+      "mean_S_sent_MB": 4.445017333333333,
+      "mean_R_sent_MB": 1.3311206666666666,
+      "samples_online_seconds": [
+        0.7627525460047764,
+        0.7601948130031815,
+        0.7533593900006963
+      ],
+      "mean_online_seconds": 0.758768916336218,
+      "min_online_seconds": 0.7533593900006963,
+      "max_online_seconds": 0.7627525460047764,
+      "samples_local_preparation_seconds": [
+        2.155056395000429,
+        2.357593767999788,
+        2.170317106996663
+      ],
+      "mean_local_preparation_seconds": 2.2276557566656265,
+      "min_local_preparation_seconds": 2.155056395000429,
+      "max_local_preparation_seconds": 2.357593767999788,
+      "mean_S_online_seconds": 0.7587084873327209,
+      "mean_R_online_seconds": 0.758768916336218,
+      "mean_S_preparation_seconds": 2.2276557566656265,
+      "mean_R_preparation_seconds": 2.2028273083366607,
+      "mean_S_online_MB": 4.445000333333334,
+      "mean_R_online_MB": 1.3311036666666667,
+      "mean_readiness_sync_seconds": 0.02547055332979653,
+      "mean_online_MB": 5.776104,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 16384,
+      "kind": "delete",
+      "u_per_party": 64,
+      "deletions_per_party": 64,
+      "insertions_per_party": 0,
+      "touched_buckets_per_party": 64,
+      "samples": 3,
+      "target_days": [
+        15,
+        33,
+        51
+      ],
+      "samples_elapsed_seconds": [
+        6.804473602998769,
+        6.30135051599791,
+        6.140425657002197
+      ],
+      "mean_elapsed_seconds": 6.415416591999626,
+      "min_elapsed_seconds": 6.140425657002197,
+      "max_elapsed_seconds": 6.804473602998769,
+      "samples_total_MB": [
+        11.55022,
+        11.550315,
+        11.550309
+      ],
+      "mean_total_MB": 11.550281333333333,
+      "mean_S_seconds": 6.415345597333119,
+      "mean_R_seconds": 6.415416591999626,
+      "mean_S_sent_MB": 8.889906,
+      "mean_R_sent_MB": 2.6603753333333335,
+      "samples_online_seconds": [
+        1.7243206040002406,
+        1.6362078739985009,
+        1.659238241998537
+      ],
+      "mean_online_seconds": 1.6732555733324261,
+      "min_online_seconds": 1.6362078739985009,
+      "max_online_seconds": 1.7243206040002406,
+      "samples_local_preparation_seconds": [
+        5.079482225002721,
+        4.664471324998885,
+        4.480493609000405
+      ],
+      "mean_local_preparation_seconds": 4.741482386334003,
+      "min_local_preparation_seconds": 4.480493609000405,
+      "max_local_preparation_seconds": 5.079482225002721,
+      "mean_S_online_seconds": 1.6731380956650053,
+      "mean_R_online_seconds": 1.6732555733324261,
+      "mean_S_preparation_seconds": 4.741482386334003,
+      "mean_R_preparation_seconds": 4.671333416001289,
+      "mean_S_online_MB": 8.889889,
+      "mean_R_online_MB": 2.6603583333333334,
+      "mean_readiness_sync_seconds": 0.07082760266591019,
+      "mean_online_MB": 11.550247333333333,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 16384,
+      "kind": "mixed",
+      "u_per_party": 16,
+      "deletions_per_party": 8,
+      "insertions_per_party": 8,
+      "touched_buckets_per_party": 16,
+      "samples": 3,
+      "target_days": [
+        5,
+        23,
+        41
+      ],
+      "samples_elapsed_seconds": [
+        1.7644530399993528,
+        1.6185459599946626,
+        1.6735637800011318
+      ],
+      "mean_elapsed_seconds": 1.685520926665049,
+      "min_elapsed_seconds": 1.6185459599946626,
+      "max_elapsed_seconds": 1.7644530399993528,
+      "samples_total_MB": [
+        3.758113,
+        3.758134,
+        3.758073
+      ],
+      "mean_total_MB": 3.7581066666666665,
+      "mean_S_seconds": 1.685498217996307,
+      "mean_R_seconds": 1.6855025613331236,
+      "mean_S_sent_MB": 3.041706,
+      "mean_R_sent_MB": 0.7164006666666667,
+      "samples_online_seconds": [
+        0.5834216629955336,
+        0.5659200429945486,
+        0.5855260519965668
+      ],
+      "mean_online_seconds": 0.5782892526622163,
+      "min_online_seconds": 0.5659200429945486,
+      "max_online_seconds": 0.5855260519965668,
+      "samples_local_preparation_seconds": [
+        1.1809441520017572,
+        1.052158138998493,
+        1.0874274740053806
+      ],
+      "mean_local_preparation_seconds": 1.106843255001877,
+      "min_local_preparation_seconds": 1.052158138998493,
+      "max_local_preparation_seconds": 1.1809441520017572,
+      "mean_S_online_seconds": 0.578254912662184,
+      "mean_R_online_seconds": 0.578245645663022,
+      "mean_S_preparation_seconds": 1.106127914667013,
+      "mean_R_preparation_seconds": 1.104663941669666,
+      "mean_S_online_MB": 3.041689,
+      "mean_R_online_MB": 0.7163836666666666,
+      "mean_readiness_sync_seconds": 0.003319945666589774,
+      "mean_online_MB": 3.7580726666666666,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 16384,
+      "kind": "mixed",
+      "u_per_party": 32,
+      "deletions_per_party": 16,
+      "insertions_per_party": 16,
+      "touched_buckets_per_party": 32,
+      "samples": 3,
+      "target_days": [
+        11,
+        29,
+        47
+      ],
+      "samples_elapsed_seconds": [
+        3.622792517999187,
+        3.325420921006298,
+        3.3372644419941935
+      ],
+      "mean_elapsed_seconds": 3.4284926269998928,
+      "min_elapsed_seconds": 3.325420921006298,
+      "max_elapsed_seconds": 3.622792517999187,
+      "samples_total_MB": [
+        7.510519,
+        7.510509,
+        7.510506
+      ],
+      "mean_total_MB": 7.5105113333333335,
+      "mean_S_seconds": 3.4284432860004017,
+      "mean_R_seconds": 3.4284582746671126,
+      "mean_S_sent_MB": 6.0831376666666666,
+      "mean_R_sent_MB": 1.4273736666666665,
+      "samples_online_seconds": [
+        1.1907325880019926,
+        1.1232325989985839,
+        1.1404240189949633
+      ],
+      "mean_online_seconds": 1.15146306866518,
+      "min_online_seconds": 1.1232325989985839,
+      "max_online_seconds": 1.1907325880019926,
+      "samples_local_preparation_seconds": [
+        2.431553714995971,
+        2.201501172996359,
+        2.196827896994364
+      ],
+      "mean_local_preparation_seconds": 2.2766275949955648,
+      "min_local_preparation_seconds": 2.196827896994364,
+      "max_local_preparation_seconds": 2.431553714995971,
+      "mean_S_online_seconds": 1.15146306866518,
+      "mean_R_online_seconds": 1.1514102340006502,
+      "mean_S_preparation_seconds": 2.2761924703324135,
+      "mean_R_preparation_seconds": 2.271105453000928,
+      "mean_S_online_MB": 6.083120666666667,
+      "mean_R_online_MB": 1.4273566666666666,
+      "mean_readiness_sync_seconds": 0.006349155999487266,
+      "mean_online_MB": 7.510477333333333,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 16384,
+      "kind": "mixed",
+      "u_per_party": 64,
+      "deletions_per_party": 32,
+      "insertions_per_party": 32,
+      "touched_buckets_per_party": 64,
+      "samples": 3,
+      "target_days": [
+        17,
+        35,
+        53
+      ],
+      "samples_elapsed_seconds": [
+        7.1297863949948805,
+        6.962257217004662,
+        6.728669176001858
+      ],
+      "mean_elapsed_seconds": 6.940237596000467,
+      "min_elapsed_seconds": 6.728669176001858,
+      "max_elapsed_seconds": 7.1297863949948805,
+      "samples_total_MB": [
+        15.015373,
+        15.015374,
+        15.015325
+      ],
+      "mean_total_MB": 15.015357333333334,
+      "mean_S_seconds": 6.9402281103321,
+      "mean_R_seconds": 6.940209160668019,
+      "mean_S_sent_MB": 12.165946333333334,
+      "mean_R_sent_MB": 2.849411,
+      "samples_online_seconds": [
+        2.311454677997972,
+        2.321748574002413,
+        2.314875882002525
+      ],
+      "mean_online_seconds": 2.31602637800097,
+      "min_online_seconds": 2.311454677997972,
+      "max_online_seconds": 2.321748574002413,
+      "samples_local_preparation_seconds": [
+        4.817594571999507,
+        4.639857772999676,
+        4.41305761699914
+      ],
+      "mean_local_preparation_seconds": 4.623503320666107,
+      "min_local_preparation_seconds": 4.41305761699914,
+      "max_local_preparation_seconds": 4.817594571999507,
+      "mean_S_online_seconds": 2.31600766099776,
+      "mean_R_online_seconds": 2.3160193566654925,
+      "mean_S_preparation_seconds": 4.623503320666107,
+      "mean_R_preparation_seconds": 4.60242470666708,
+      "mean_S_online_MB": 12.165929333333333,
+      "mean_R_online_MB": 2.849394,
+      "mean_readiness_sync_seconds": 0.021765097335446626,
+      "mean_online_MB": 15.015323333333333,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 16384,
+      "kind": "insert",
+      "u_per_party": 16,
+      "deletions_per_party": 0,
+      "insertions_per_party": 16,
+      "touched_buckets_per_party": 16,
+      "samples": 3,
+      "target_days": [
+        55,
+        73,
+        91
+      ],
+      "samples_elapsed_seconds": [
+        2.5780086610029684,
+        2.5081848299960257,
+        2.4985842360038077
+      ],
+      "mean_elapsed_seconds": 2.528259242334267,
+      "min_elapsed_seconds": 2.4985842360038077,
+      "max_elapsed_seconds": 2.5780086610029684,
+      "samples_total_MB": [
+        4.62155,
+        4.62152,
+        4.621537
+      ],
+      "mean_total_MB": 4.6215356666666665,
+      "mean_S_seconds": 2.528259242334267,
+      "mean_R_seconds": 2.528051689332642,
+      "mean_S_sent_MB": 3.860602,
+      "mean_R_sent_MB": 0.7609336666666666,
+      "samples_online_seconds": [
+        1.4552581679963623,
+        1.378070309998293,
+        1.3708059030032018
+      ],
+      "mean_online_seconds": 1.4013781269992858,
+      "min_online_seconds": 1.3708059030032018,
+      "max_online_seconds": 1.4552581679963623,
+      "samples_local_preparation_seconds": [
+        1.0551776069987682,
+        1.055302988999756,
+        1.0638500160057447
+      ],
+      "mean_local_preparation_seconds": 1.058110204001423,
+      "min_local_preparation_seconds": 1.0551776069987682,
+      "max_local_preparation_seconds": 1.0638500160057447,
+      "mean_S_online_seconds": 1.40122577999864,
+      "mean_R_online_seconds": 1.4013781269992858,
+      "mean_S_preparation_seconds": 1.0460398170010496,
+      "mean_R_preparation_seconds": 1.058110204001423,
+      "mean_S_online_MB": 3.860585,
+      "mean_R_online_MB": 0.7609166666666667,
+      "mean_readiness_sync_seconds": 0.0809936453345775,
+      "mean_online_MB": 4.621501666666666,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 16384,
+      "kind": "insert",
+      "u_per_party": 32,
+      "deletions_per_party": 0,
+      "insertions_per_party": 32,
+      "touched_buckets_per_party": 32,
+      "samples": 3,
+      "target_days": [
+        61,
+        79,
+        97
+      ],
+      "samples_elapsed_seconds": [
+        4.599553953004943,
+        4.730778579003527,
+        4.662138388004678
+      ],
+      "mean_elapsed_seconds": 4.6641569733377155,
+      "min_elapsed_seconds": 4.599553953004943,
+      "max_elapsed_seconds": 4.730778579003527,
+      "samples_total_MB": [
+        9.239278,
+        9.239356,
+        9.239337
+      ],
+      "mean_total_MB": 9.239323666666667,
+      "mean_S_seconds": 4.6641569733377155,
+      "mean_R_seconds": 4.66371451933325,
+      "mean_S_sent_MB": 7.721009333333333,
+      "mean_R_sent_MB": 1.5183143333333333,
+      "samples_online_seconds": [
+        2.43647553500341,
+        2.415406637999695,
+        2.4350889550041757
+      ],
+      "mean_online_seconds": 2.4289903760024267,
+      "min_online_seconds": 2.415406637999695,
+      "max_online_seconds": 2.43647553500341,
+      "samples_local_preparation_seconds": [
+        2.082331076999253,
+        2.2528490589975263,
+        2.1476287039986346
+      ],
+      "mean_local_preparation_seconds": 2.1609362799984715,
+      "min_local_preparation_seconds": 2.082331076999253,
+      "max_local_preparation_seconds": 2.2528490589975263,
+      "mean_S_online_seconds": 2.428737534668471,
+      "mean_R_online_seconds": 2.4289387073367834,
+      "mean_S_preparation_seconds": 2.154233609001191,
+      "mean_R_preparation_seconds": 2.1609362799984715,
+      "mean_S_online_MB": 7.720992333333333,
+      "mean_R_online_MB": 1.5182973333333334,
+      "mean_readiness_sync_seconds": 0.08118582966805359,
+      "mean_online_MB": 9.239289666666666,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 16384,
+      "kind": "insert",
+      "u_per_party": 64,
+      "deletions_per_party": 0,
+      "insertions_per_party": 64,
+      "touched_buckets_per_party": 64,
+      "samples": 3,
+      "target_days": [
+        67,
+        85,
+        103
+      ],
+      "samples_elapsed_seconds": [
+        8.943748981997487,
+        8.818477764005365,
+        8.789340201001323
+      ],
+      "mean_elapsed_seconds": 8.850522315668059,
+      "min_elapsed_seconds": 8.789340201001323,
+      "max_elapsed_seconds": 8.943748981997487,
+      "samples_total_MB": [
+        18.474856,
+        18.474892,
+        18.474953
+      ],
+      "mean_total_MB": 18.474900333333334,
+      "mean_S_seconds": 8.850493572334623,
+      "mean_R_seconds": 8.850418631001958,
+      "mean_S_sent_MB": 15.441811,
+      "mean_R_sent_MB": 3.0330893333333333,
+      "samples_online_seconds": [
+        4.506100279999373,
+        4.510585748001176,
+        4.516428337003163
+      ],
+      "mean_online_seconds": 4.511038121667904,
+      "min_online_seconds": 4.506100279999373,
+      "max_online_seconds": 4.516428337003163,
+      "samples_local_preparation_seconds": [
+        4.356223882001359,
+        4.260917036001047,
+        4.19497667599353
+      ],
+      "mean_local_preparation_seconds": 4.270705864665312,
+      "min_local_preparation_seconds": 4.19497667599353,
+      "max_local_preparation_seconds": 4.356223882001359,
+      "mean_S_online_seconds": 4.510795494667643,
+      "mean_R_online_seconds": 4.511038121667904,
+      "mean_S_preparation_seconds": 4.2584104083362035,
+      "mean_R_preparation_seconds": 4.268580290333678,
+      "mean_S_online_MB": 15.441794,
+      "mean_R_online_MB": 3.033072333333333,
+      "mean_readiness_sync_seconds": 0.0833420106646372,
+      "mean_online_MB": 18.474866333333335,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 16384,
+      "kind": "delete",
+      "u_per_party": 16,
+      "deletions_per_party": 16,
+      "insertions_per_party": 0,
+      "touched_buckets_per_party": 16,
+      "samples": 3,
+      "target_days": [
+        57,
+        75,
+        93
+      ],
+      "samples_elapsed_seconds": [
+        1.9456321540055797,
+        2.023320270003751,
+        1.9480103129972122
+      ],
+      "mean_elapsed_seconds": 1.9723209123355143,
+      "min_elapsed_seconds": 1.9456321540055797,
+      "max_elapsed_seconds": 2.023320270003751,
+      "samples_total_MB": [
+        2.889061,
+        2.88908,
+        2.889113
+      ],
+      "mean_total_MB": 2.8890846666666667,
+      "mean_S_seconds": 1.9721471166679596,
+      "mean_R_seconds": 1.9721926113343216,
+      "mean_S_sent_MB": 2.222592,
+      "mean_R_sent_MB": 0.6664926666666666,
+      "samples_online_seconds": [
+        0.8151142930000788,
+        0.82788498300215,
+        0.8232783339990419
+      ],
+      "mean_online_seconds": 0.8220925366670903,
+      "min_online_seconds": 0.8151142930000788,
+      "max_online_seconds": 0.82788498300215,
+      "samples_local_preparation_seconds": [
+        1.0555956809985219,
+        1.113949386002787,
+        1.0435119549947558
+      ],
+      "mean_local_preparation_seconds": 1.0710190073320216,
+      "min_local_preparation_seconds": 1.0435119549947558,
+      "max_local_preparation_seconds": 1.113949386002787,
+      "mean_S_online_seconds": 0.8218788086645267,
+      "mean_R_online_seconds": 0.8220925366670903,
+      "mean_S_preparation_seconds": 1.069088675333963,
+      "mean_R_preparation_seconds": 1.0603335736668669,
+      "mean_S_online_MB": 2.222575,
+      "mean_R_online_MB": 0.6664756666666667,
+      "mean_readiness_sync_seconds": 0.0917449706660894,
+      "mean_online_MB": 2.889050666666667,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 16384,
+      "kind": "delete",
+      "u_per_party": 32,
+      "deletions_per_party": 32,
+      "insertions_per_party": 0,
+      "touched_buckets_per_party": 32,
+      "samples": 3,
+      "target_days": [
+        63,
+        81,
+        99
+      ],
+      "samples_elapsed_seconds": [
+        3.528833360003773,
+        3.5514116939957603,
+        3.5210306299995864
+      ],
+      "mean_elapsed_seconds": 3.53375856133304,
+      "min_elapsed_seconds": 3.5210306299995864,
+      "max_elapsed_seconds": 3.5514116939957603,
+      "samples_total_MB": [
+        5.776199,
+        5.776132,
+        5.776114
+      ],
+      "mean_total_MB": 5.776148333333333,
+      "mean_S_seconds": 3.53375856133304,
+      "mean_R_seconds": 3.533423960667278,
+      "mean_S_sent_MB": 4.445010666666667,
+      "mean_R_sent_MB": 1.3311376666666668,
+      "samples_online_seconds": [
+        1.3604667820036411,
+        1.379837618995225,
+        1.353276325004117
+      ],
+      "mean_online_seconds": 1.364526908667661,
+      "min_online_seconds": 1.353276325004117,
+      "max_online_seconds": 1.379837618995225,
+      "samples_local_preparation_seconds": [
+        2.08762142300111,
+        2.0907989269981044,
+        2.0865301239973633
+      ],
+      "mean_local_preparation_seconds": 2.088316824665526,
+      "min_local_preparation_seconds": 2.0865301239973633,
+      "max_local_preparation_seconds": 2.0907989269981044,
+      "mean_S_online_seconds": 1.3643776630002928,
+      "mean_R_online_seconds": 1.3644429373307503,
+      "mean_S_preparation_seconds": 2.088316824665526,
+      "mean_R_preparation_seconds": 2.066266057336179,
+      "mean_S_online_MB": 4.444993666666667,
+      "mean_R_online_MB": 1.3311206666666666,
+      "mean_readiness_sync_seconds": 0.1027149660003488,
+      "mean_online_MB": 5.776114333333333,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 16384,
+      "kind": "delete",
+      "u_per_party": 64,
+      "deletions_per_party": 64,
+      "insertions_per_party": 0,
+      "touched_buckets_per_party": 64,
+      "samples": 3,
+      "target_days": [
+        69,
+        87,
+        105
+      ],
+      "samples_elapsed_seconds": [
+        6.7339811509955325,
+        6.765329156994994,
+        6.95118873300089
+      ],
+      "mean_elapsed_seconds": 6.816833013663806,
+      "min_elapsed_seconds": 6.7339811509955325,
+      "max_elapsed_seconds": 6.95118873300089,
+      "samples_total_MB": [
+        11.550299,
+        11.550341,
+        11.550347
+      ],
+      "mean_total_MB": 11.550329,
+      "mean_S_seconds": 6.816833013663806,
+      "mean_R_seconds": 6.816528359001192,
+      "mean_S_sent_MB": 8.889923333333334,
+      "mean_R_sent_MB": 2.6604056666666667,
+      "samples_online_seconds": [
+        2.4200002860015957,
+        2.427730806004547,
+        2.4686350809934083
+      ],
+      "mean_online_seconds": 2.438788724333184,
+      "min_online_seconds": 2.4200002860015957,
+      "max_online_seconds": 2.4686350809934083,
+      "samples_local_preparation_seconds": [
+        4.232710557000246,
+        4.256516486995679,
+        4.401602334000927
+      ],
+      "mean_local_preparation_seconds": 4.296943125998951,
+      "min_local_preparation_seconds": 4.232710557000246,
+      "max_local_preparation_seconds": 4.401602334000927,
+      "mean_S_online_seconds": 2.438641563998923,
+      "mean_R_online_seconds": 2.438788724333184,
+      "mean_S_preparation_seconds": 4.296943125998951,
+      "mean_R_preparation_seconds": 4.244614626669015,
+      "mean_S_online_MB": 8.889906333333334,
+      "mean_R_online_MB": 2.6603886666666665,
+      "mean_readiness_sync_seconds": 0.13312500799899377,
+      "mean_online_MB": 11.550295,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 16384,
+      "kind": "mixed",
+      "u_per_party": 16,
+      "deletions_per_party": 8,
+      "insertions_per_party": 8,
+      "touched_buckets_per_party": 16,
+      "samples": 3,
+      "target_days": [
+        59,
+        77,
+        95
+      ],
+      "samples_elapsed_seconds": [
+        2.473680439994496,
+        2.4721045999976923,
+        2.467407579999417
+      ],
+      "mean_elapsed_seconds": 2.4710642066638684,
+      "min_elapsed_seconds": 2.467407579999417,
+      "max_elapsed_seconds": 2.473680439994496,
+      "samples_total_MB": [
+        3.758105,
+        3.758073,
+        3.758084
+      ],
+      "mean_total_MB": 3.7580873333333336,
+      "mean_S_seconds": 2.4710642066638684,
+      "mean_R_seconds": 2.47072073599702,
+      "mean_S_sent_MB": 3.041695333333333,
+      "mean_R_sent_MB": 0.716392,
+      "samples_online_seconds": [
+        1.3434458179981448,
+        1.3413645010004984,
+        1.3568024429987418
+      ],
+      "mean_online_seconds": 1.3472042539991282,
+      "min_online_seconds": 1.3413645010004984,
+      "max_online_seconds": 1.3568024429987418,
+      "samples_local_preparation_seconds": [
+        1.0497750399954384,
+        1.0493079329971806,
+        1.040888780997193
+      ],
+      "mean_local_preparation_seconds": 1.0466572513299373,
+      "min_local_preparation_seconds": 1.040888780997193,
+      "max_local_preparation_seconds": 1.0497750399954384,
+      "mean_S_online_seconds": 1.3470829796642647,
+      "mean_R_online_seconds": 1.3471035163311171,
+      "mean_S_preparation_seconds": 1.0429126249994927,
+      "mean_R_preparation_seconds": 1.0416535566667637,
+      "mean_S_online_MB": 3.0416783333333335,
+      "mean_R_online_MB": 0.716375,
+      "mean_readiness_sync_seconds": 0.0859540106660764,
+      "mean_online_MB": 3.7580533333333332,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 16384,
+      "kind": "mixed",
+      "u_per_party": 32,
+      "deletions_per_party": 16,
+      "insertions_per_party": 16,
+      "touched_buckets_per_party": 32,
+      "samples": 3,
+      "target_days": [
+        65,
+        83,
+        101
+      ],
+      "samples_elapsed_seconds": [
+        4.229934869996214,
+        4.186179644995718,
+        4.201857538006152
+      ],
+      "mean_elapsed_seconds": 4.205990684332694,
+      "min_elapsed_seconds": 4.186179644995718,
+      "max_elapsed_seconds": 4.229934869996214,
+      "samples_total_MB": [
+        7.510478,
+        7.510446,
+        7.510532
+      ],
+      "mean_total_MB": 7.5104853333333335,
+      "mean_S_seconds": 4.205990684332694,
+      "mean_R_seconds": 4.20563254566999,
+      "mean_S_sent_MB": 6.083107,
+      "mean_R_sent_MB": 1.4273783333333332,
+      "samples_online_seconds": [
+        2.0138152059953427,
+        2.0202872200025013,
+        2.042814175998501
+      ],
+      "mean_online_seconds": 2.025638867332115,
+      "min_online_seconds": 2.0138152059953427,
+      "max_online_seconds": 2.042814175998501,
+      "samples_local_preparation_seconds": [
+        2.1380749820018536,
+        2.0850738779990934,
+        2.096188792005705
+      ],
+      "mean_local_preparation_seconds": 2.1064458840022176,
+      "min_local_preparation_seconds": 2.0850738779990934,
+      "max_local_preparation_seconds": 2.1380749820018536,
+      "mean_S_online_seconds": 2.025471124332398,
+      "mean_R_online_seconds": 2.0255185250013406,
+      "mean_S_preparation_seconds": 2.099481258667462,
+      "mean_R_preparation_seconds": 2.1040607603354147,
+      "mean_S_online_MB": 6.08309,
+      "mean_R_online_MB": 1.4273613333333333,
+      "mean_readiness_sync_seconds": 0.0832221183348641,
+      "mean_online_MB": 7.510451333333333,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 16384,
+      "kind": "mixed",
+      "u_per_party": 64,
+      "deletions_per_party": 32,
+      "insertions_per_party": 32,
+      "touched_buckets_per_party": 64,
+      "samples": 3,
+      "target_days": [
+        71,
+        89,
+        107
+      ],
+      "samples_elapsed_seconds": [
+        7.837094905000413,
+        7.871114273002604,
+        7.92074004800088
+      ],
+      "mean_elapsed_seconds": 7.876316408667965,
+      "min_elapsed_seconds": 7.837094905000413,
+      "max_elapsed_seconds": 7.92074004800088,
+      "samples_total_MB": [
+        15.015363,
+        15.015383,
+        15.015369
+      ],
+      "mean_total_MB": 15.015371666666667,
+      "mean_S_seconds": 7.876302702999965,
+      "mean_R_seconds": 7.876281832667398,
+      "mean_S_sent_MB": 12.165978333333333,
+      "mean_R_sent_MB": 2.8493933333333334,
+      "samples_online_seconds": [
+        3.531161840997811,
+        3.5281637879961636,
+        3.5608276929997373
+      ],
+      "mean_online_seconds": 3.5400511073312373,
+      "min_online_seconds": 3.5281637879961636,
+      "max_online_seconds": 3.5608276929997373,
+      "samples_local_preparation_seconds": [
+        4.225126760000421,
+        4.262204944003315,
+        4.279286452001543
+      ],
+      "mean_local_preparation_seconds": 4.255539385335093,
+      "min_local_preparation_seconds": 4.225126760000421,
+      "max_local_preparation_seconds": 4.279286452001543,
+      "mean_S_online_seconds": 3.539766895667223,
+      "mean_R_online_seconds": 3.5400511073312373,
+      "mean_S_preparation_seconds": 4.255539385335093,
+      "mean_R_preparation_seconds": 4.2373481136673945,
+      "mean_S_online_MB": 12.165961333333334,
+      "mean_R_online_MB": 2.8493763333333333,
+      "mean_readiness_sync_seconds": 0.0988826116687657,
+      "mean_online_MB": 15.015337666666667,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 65536,
+      "kind": "insert",
+      "u_per_party": 16,
+      "deletions_per_party": 0,
+      "insertions_per_party": 16,
+      "touched_buckets_per_party": 16,
+      "samples": 3,
+      "target_days": [
+        1,
+        19,
+        37
+      ],
+      "samples_elapsed_seconds": [
+        1.9102252390002832,
+        1.8771993570044287,
+        1.8028250400020625
+      ],
+      "mean_elapsed_seconds": 1.8634165453355915,
+      "min_elapsed_seconds": 1.8028250400020625,
+      "max_elapsed_seconds": 1.9102252390002832,
+      "samples_total_MB": [
+        4.621626,
+        4.621575,
+        4.621573
+      ],
+      "mean_total_MB": 4.621591333333333,
+      "mean_S_seconds": 1.8634165453355915,
+      "mean_R_seconds": 1.8633707266684116,
+      "mean_S_sent_MB": 3.860622,
+      "mean_R_sent_MB": 0.7609693333333334,
+      "samples_online_seconds": [
+        0.8460563260014169,
+        0.7831176280014915,
+        0.7372547569975723
+      ],
+      "mean_online_seconds": 0.7888095703334935,
+      "min_online_seconds": 0.7372547569975723,
+      "max_online_seconds": 0.8460563260014169,
+      "samples_local_preparation_seconds": [
+        1.0635866680022446,
+        1.0939696060013375,
+        1.064968411999871
+      ],
+      "mean_local_preparation_seconds": 1.0741748953344843,
+      "min_local_preparation_seconds": 1.0635866680022446,
+      "max_local_preparation_seconds": 1.0939696060013375,
+      "mean_S_online_seconds": 0.7887137226668225,
+      "mean_R_online_seconds": 0.7888095703334935,
+      "mean_S_preparation_seconds": 1.0722800500006997,
+      "mean_R_preparation_seconds": 1.0711962369993369,
+      "mean_S_online_MB": 3.860605,
+      "mean_R_online_MB": 0.7609523333333333,
+      "mean_readiness_sync_seconds": 0.005327448003905981,
+      "mean_online_MB": 4.6215573333333335,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 65536,
+      "kind": "insert",
+      "u_per_party": 32,
+      "deletions_per_party": 0,
+      "insertions_per_party": 32,
+      "touched_buckets_per_party": 32,
+      "samples": 3,
+      "target_days": [
+        7,
+        25,
+        43
+      ],
+      "samples_elapsed_seconds": [
+        3.6052499069992336,
+        3.793400800001109,
+        4.044225376004761
+      ],
+      "mean_elapsed_seconds": 3.8142920276683676,
+      "min_elapsed_seconds": 3.6052499069992336,
+      "max_elapsed_seconds": 4.044225376004761,
+      "samples_total_MB": [
+        9.23945,
+        9.239461,
+        9.239454
+      ],
+      "mean_total_MB": 9.239455,
+      "mean_S_seconds": 3.814242615000694,
+      "mean_R_seconds": 3.8142920276683676,
+      "mean_S_sent_MB": 7.7210106666666665,
+      "mean_R_sent_MB": 1.5184443333333333,
+      "samples_online_seconds": [
+        1.53560136899614,
+        1.5886955090027186,
+        1.6719463160043233
+      ],
+      "mean_online_seconds": 1.598747731334394,
+      "min_online_seconds": 1.53560136899614,
+      "max_online_seconds": 1.6719463160043233,
+      "samples_local_preparation_seconds": [
+        2.069548997998936,
+        2.2046236079986556,
+        2.3721760230037034
+      ],
+      "mean_local_preparation_seconds": 2.2154495430004317,
+      "min_local_preparation_seconds": 2.069548997998936,
+      "max_local_preparation_seconds": 2.3721760230037034,
+      "mean_S_online_seconds": 1.5986734603332782,
+      "mean_R_online_seconds": 1.598747731334394,
+      "mean_S_preparation_seconds": 2.1997659909999734,
+      "mean_R_preparation_seconds": 2.2154495430004317,
+      "mean_S_online_MB": 7.720993666666667,
+      "mean_R_online_MB": 1.5184273333333334,
+      "mean_readiness_sync_seconds": 0.015803163667442277,
+      "mean_online_MB": 9.239421,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 65536,
+      "kind": "insert",
+      "u_per_party": 64,
+      "deletions_per_party": 0,
+      "insertions_per_party": 64,
+      "touched_buckets_per_party": 64,
+      "samples": 3,
+      "target_days": [
+        13,
+        31,
+        49
+      ],
+      "samples_elapsed_seconds": [
+        7.592999915999826,
+        7.799389519001124,
+        7.708267909001734
+      ],
+      "mean_elapsed_seconds": 7.700219114667561,
+      "min_elapsed_seconds": 7.592999915999826,
+      "max_elapsed_seconds": 7.799389519001124,
+      "samples_total_MB": [
+        18.475128,
+        18.475096,
+        18.475063
+      ],
+      "mean_total_MB": 18.475095666666668,
+      "mean_S_seconds": 7.700183700668276,
+      "mean_R_seconds": 7.700038922002325,
+      "mean_S_sent_MB": 15.441799666666666,
+      "mean_R_sent_MB": 3.033296,
+      "samples_online_seconds": [
+        3.294559470996319,
+        3.2381862350011943,
+        3.184729425003752
+      ],
+      "mean_online_seconds": 3.2391583770004218,
+      "min_online_seconds": 3.184729425003752,
+      "max_online_seconds": 3.294559470996319,
+      "samples_local_preparation_seconds": [
+        4.297773710000911,
+        4.560379582006135,
+        4.522919053000805
+      ],
+      "mean_local_preparation_seconds": 4.460357448335951,
+      "min_local_preparation_seconds": 4.297773710000911,
+      "max_local_preparation_seconds": 4.560379582006135,
+      "mean_S_online_seconds": 3.239083421001851,
+      "mean_R_online_seconds": 3.2390136213337732,
+      "mean_S_preparation_seconds": 4.460357448335951,
+      "mean_R_preparation_seconds": 4.426427677669078,
+      "mean_S_online_MB": 15.441782666666667,
+      "mean_R_online_MB": 3.033279,
+      "mean_readiness_sync_seconds": 0.034597622999475185,
+      "mean_online_MB": 18.475061666666665,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 65536,
+      "kind": "delete",
+      "u_per_party": 16,
+      "deletions_per_party": 16,
+      "insertions_per_party": 0,
+      "touched_buckets_per_party": 16,
+      "samples": 3,
+      "target_days": [
+        3,
+        21,
+        39
+      ],
+      "samples_elapsed_seconds": [
+        1.4819953379992512,
+        1.5302462330000708,
+        1.4515649669992854
+      ],
+      "mean_elapsed_seconds": 1.4879355126662024,
+      "min_elapsed_seconds": 1.4515649669992854,
+      "max_elapsed_seconds": 1.5302462330000708,
+      "samples_total_MB": [
+        2.889134,
+        2.889167,
+        2.889144
+      ],
+      "mean_total_MB": 2.8891483333333334,
+      "mean_S_seconds": 1.4878897716650197,
+      "mean_R_seconds": 1.4879355126662024,
+      "mean_S_sent_MB": 2.2225943333333333,
+      "mean_R_sent_MB": 0.666554,
+      "samples_online_seconds": [
+        0.45396972399612423,
+        0.41605942100432003,
+        0.36874020299728727
+      ],
+      "mean_online_seconds": 0.41292311599924386,
+      "min_online_seconds": 0.36874020299728727,
+      "max_online_seconds": 0.45396972399612423,
+      "samples_local_preparation_seconds": [
+        1.027209932995902,
+        1.1135707069988712,
+        1.0821547890009242
+      ],
+      "mean_local_preparation_seconds": 1.0743118096652324,
+      "min_local_preparation_seconds": 1.027209932995902,
+      "max_local_preparation_seconds": 1.1135707069988712,
+      "mean_S_online_seconds": 0.41288237066813355,
+      "mean_R_online_seconds": 0.41292311599924386,
+      "mean_S_preparation_seconds": 1.0743118096652324,
+      "mean_R_preparation_seconds": 1.057050015333516,
+      "mean_S_online_MB": 2.222577333333333,
+      "mean_R_online_MB": 0.6665369999999999,
+      "mean_readiness_sync_seconds": 0.01796238133344256,
+      "mean_online_MB": 2.8891143333333336,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 65536,
+      "kind": "delete",
+      "u_per_party": 32,
+      "deletions_per_party": 32,
+      "insertions_per_party": 0,
+      "touched_buckets_per_party": 32,
+      "samples": 3,
+      "target_days": [
+        9,
+        27,
+        45
+      ],
+      "samples_elapsed_seconds": [
+        2.8142312679992756,
+        2.9587188820005395,
+        2.995269767001446
+      ],
+      "mean_elapsed_seconds": 2.9227399723337535,
+      "min_elapsed_seconds": 2.8142312679992756,
+      "max_elapsed_seconds": 2.995269767001446,
+      "samples_total_MB": [
+        5.77627,
+        5.776288,
+        5.776262
+      ],
+      "mean_total_MB": 5.776273333333333,
+      "mean_S_seconds": 2.922651697997935,
+      "mean_R_seconds": 2.9227399723337535,
+      "mean_S_sent_MB": 4.4450346666666665,
+      "mean_R_sent_MB": 1.3312386666666667,
+      "samples_online_seconds": [
+        0.7416540159974829,
+        0.793631494998408,
+        0.8027045940034441
+      ],
+      "mean_online_seconds": 0.7793300349997784,
+      "min_online_seconds": 0.7416540159974829,
+      "max_online_seconds": 0.8027045940034441,
+      "samples_local_preparation_seconds": [
+        2.072505285999796,
+        2.164332871994702,
+        2.1919240559946047
+      ],
+      "mean_local_preparation_seconds": 2.1429207379963677,
+      "min_local_preparation_seconds": 2.072505285999796,
+      "max_local_preparation_seconds": 2.1919240559946047,
+      "mean_S_online_seconds": 0.7792464740001984,
+      "mean_R_online_seconds": 0.7793300349997784,
+      "mean_S_preparation_seconds": 2.140981321662063,
+      "mean_R_preparation_seconds": 2.1129102400009288,
+      "mean_S_online_MB": 4.445017666666667,
+      "mean_R_online_MB": 1.3312216666666667,
+      "mean_readiness_sync_seconds": 0.03246260000014445,
+      "mean_online_MB": 5.776239333333333,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 65536,
+      "kind": "delete",
+      "u_per_party": 64,
+      "deletions_per_party": 64,
+      "insertions_per_party": 0,
+      "touched_buckets_per_party": 64,
+      "samples": 3,
+      "target_days": [
+        15,
+        33,
+        51
+      ],
+      "samples_elapsed_seconds": [
+        6.02266514999792,
+        6.036221025002305,
+        6.410296907000884
+      ],
+      "mean_elapsed_seconds": 6.156394360667036,
+      "min_elapsed_seconds": 6.02266514999792,
+      "max_elapsed_seconds": 6.410296907000884,
+      "samples_total_MB": [
+        11.550524,
+        11.550533,
+        11.55054
+      ],
+      "mean_total_MB": 11.550532333333333,
+      "mean_S_seconds": 6.156271223665196,
+      "mean_R_seconds": 6.156394360667036,
+      "mean_S_sent_MB": 8.889940666666666,
+      "mean_R_sent_MB": 2.6605916666666665,
+      "samples_online_seconds": [
+        1.628756362995773,
+        1.637364690999675,
+        1.6455313870028476
+      ],
+      "mean_online_seconds": 1.6372174803327653,
+      "min_online_seconds": 1.628756362995773,
+      "max_online_seconds": 1.6455313870028476,
+      "samples_local_preparation_seconds": [
+        4.393249699001899,
+        4.3981610240007285,
+        4.763985526995384
+      ],
+      "mean_local_preparation_seconds": 4.518465416666004,
+      "min_local_preparation_seconds": 4.393249699001899,
+      "max_local_preparation_seconds": 4.763985526995384,
+      "mean_S_online_seconds": 1.6371807893325847,
+      "mean_R_online_seconds": 1.6372174803327653,
+      "mean_S_preparation_seconds": 4.518465416666004,
+      "mean_R_preparation_seconds": 4.429728082999645,
+      "mean_S_online_MB": 8.889923666666666,
+      "mean_R_online_MB": 2.6605746666666668,
+      "mean_readiness_sync_seconds": 0.08944879733462585,
+      "mean_online_MB": 11.550498333333334,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 65536,
+      "kind": "mixed",
+      "u_per_party": 16,
+      "deletions_per_party": 8,
+      "insertions_per_party": 8,
+      "touched_buckets_per_party": 16,
+      "samples": 3,
+      "target_days": [
+        5,
+        23,
+        41
+      ],
+      "samples_elapsed_seconds": [
+        1.6166160459979437,
+        1.678767875993799,
+        1.6750757419940783
+      ],
+      "mean_elapsed_seconds": 1.6568198879952736,
+      "min_elapsed_seconds": 1.6166160459979437,
+      "max_elapsed_seconds": 1.678767875993799,
+      "samples_total_MB": [
+        3.758152,
+        3.758134,
+        3.758144
+      ],
+      "mean_total_MB": 3.7581433333333334,
+      "mean_S_seconds": 1.656754740998925,
+      "mean_R_seconds": 1.656817208994956,
+      "mean_S_sent_MB": 3.0417003333333335,
+      "mean_R_sent_MB": 0.716443,
+      "samples_online_seconds": [
+        0.5931289269938134,
+        0.6065942069981247,
+        0.5969867379972129
+      ],
+      "mean_online_seconds": 0.5989032906630504,
+      "min_online_seconds": 0.5931289269938134,
+      "max_online_seconds": 0.6065942069981247,
+      "samples_local_preparation_seconds": [
+        1.0228808559986646,
+        1.0721139799934463,
+        1.0773772160027875
+      ],
+      "mean_local_preparation_seconds": 1.057457350664966,
+      "min_local_preparation_seconds": 1.0228808559986646,
+      "max_local_preparation_seconds": 1.0773772160027875,
+      "mean_S_online_seconds": 0.598848112662381,
+      "mean_R_online_seconds": 0.5988954296650869,
+      "mean_S_preparation_seconds": 1.0572640549992987,
+      "mean_R_preparation_seconds": 1.0521772326610517,
+      "mean_S_online_MB": 3.0416833333333333,
+      "mean_R_online_MB": 0.716426,
+      "mean_readiness_sync_seconds": 0.005903442336906058,
+      "mean_online_MB": 3.7581093333333335,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 65536,
+      "kind": "mixed",
+      "u_per_party": 32,
+      "deletions_per_party": 16,
+      "insertions_per_party": 16,
+      "touched_buckets_per_party": 32,
+      "samples": 3,
+      "target_days": [
+        11,
+        29,
+        47
+      ],
+      "samples_elapsed_seconds": [
+        3.2812447790056467,
+        3.4288691529945936,
+        3.3800173470008303
+      ],
+      "mean_elapsed_seconds": 3.363377093000357,
+      "min_elapsed_seconds": 3.2812447790056467,
+      "max_elapsed_seconds": 3.4288691529945936,
+      "samples_total_MB": [
+        7.510614,
+        7.51062,
+        7.510568
+      ],
+      "mean_total_MB": 7.510600666666667,
+      "mean_S_seconds": 3.363377093000357,
+      "mean_R_seconds": 3.363268568997834,
+      "mean_S_sent_MB": 6.0831333333333335,
+      "mean_R_sent_MB": 1.4274673333333334,
+      "samples_online_seconds": [
+        1.179484673004481,
+        1.2100749620003626,
+        1.1500347800028976
+      ],
+      "mean_online_seconds": 1.1798648050025804,
+      "min_online_seconds": 1.1500347800028976,
+      "max_online_seconds": 1.2100749620003626,
+      "samples_local_preparation_seconds": [
+        2.101230663000024,
+        2.2179639429959934,
+        2.2293115490028867
+      ],
+      "mean_local_preparation_seconds": 2.1828353849996347,
+      "min_local_preparation_seconds": 2.101230663000024,
+      "max_local_preparation_seconds": 2.2293115490028867,
+      "mean_S_online_seconds": 1.1798648050025804,
+      "mean_R_online_seconds": 1.179741831998399,
+      "mean_S_preparation_seconds": 2.1828353849996347,
+      "mean_R_preparation_seconds": 2.1538176756657776,
+      "mean_S_online_MB": 6.083116333333334,
+      "mean_R_online_MB": 1.4274503333333333,
+      "mean_readiness_sync_seconds": 0.0297090613336574,
+      "mean_online_MB": 7.510566666666667,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 65536,
+      "kind": "mixed",
+      "u_per_party": 64,
+      "deletions_per_party": 32,
+      "insertions_per_party": 32,
+      "touched_buckets_per_party": 64,
+      "samples": 3,
+      "target_days": [
+        17,
+        35,
+        53
+      ],
+      "samples_elapsed_seconds": [
+        7.301948537002318,
+        6.861745686997892,
+        6.750537877996976
+      ],
+      "mean_elapsed_seconds": 6.971410700665729,
+      "min_elapsed_seconds": 6.750537877996976,
+      "max_elapsed_seconds": 7.301948537002318,
+      "samples_total_MB": [
+        15.015582,
+        15.015551,
+        15.015521
+      ],
+      "mean_total_MB": 15.015551333333333,
+      "mean_S_seconds": 6.971280631000506,
+      "mean_R_seconds": 6.9713987849997165,
+      "mean_S_sent_MB": 12.165959666666666,
+      "mean_R_sent_MB": 2.849591666666667,
+      "samples_online_seconds": [
+        2.5850589289984782,
+        2.3699204720032867,
+        2.3902102440042654
+      ],
+      "mean_online_seconds": 2.4483965483353436,
+      "min_online_seconds": 2.3699204720032867,
+      "max_online_seconds": 2.5850589289984782,
+      "samples_local_preparation_seconds": [
+        4.716085244996066,
+        4.491303472001164,
+        4.359415468003135
+      ],
+      "mean_local_preparation_seconds": 4.5222680616667885,
+      "min_local_preparation_seconds": 4.359415468003135,
+      "max_local_preparation_seconds": 4.716085244996066,
+      "mean_S_online_seconds": 2.448374062999695,
+      "mean_R_online_seconds": 2.448373729668674,
+      "mean_S_preparation_seconds": 4.5222680616667885,
+      "mean_R_preparation_seconds": 4.476483744668561,
+      "mean_S_online_MB": 12.165942666666666,
+      "mean_R_online_MB": 2.849574666666667,
+      "mean_readiness_sync_seconds": 0.046541310662481315,
+      "mean_online_MB": 15.015517333333333,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 65536,
+      "kind": "insert",
+      "u_per_party": 16,
+      "deletions_per_party": 0,
+      "insertions_per_party": 16,
+      "touched_buckets_per_party": 16,
+      "samples": 3,
+      "target_days": [
+        55,
+        73,
+        91
+      ],
+      "samples_elapsed_seconds": [
+        2.5876939070003573,
+        2.5223277500044787,
+        2.5588310590028414
+      ],
+      "mean_elapsed_seconds": 2.556284238669226,
+      "min_elapsed_seconds": 2.5223277500044787,
+      "max_elapsed_seconds": 2.5876939070003573,
+      "samples_total_MB": [
+        4.621578,
+        4.621599,
+        4.621586
+      ],
+      "mean_total_MB": 4.621587666666667,
+      "mean_S_seconds": 2.5562551976690884,
+      "mean_R_seconds": 2.5561992276658807,
+      "mean_S_sent_MB": 3.8606100000000003,
+      "mean_R_sent_MB": 0.7609776666666667,
+      "samples_online_seconds": [
+        1.4625456709982245,
+        1.3664387659955537,
+        1.4365615540009458
+      ],
+      "mean_online_seconds": 1.421848663664908,
+      "min_online_seconds": 1.3664387659955537,
+      "max_online_seconds": 1.4625456709982245,
+      "samples_local_preparation_seconds": [
+        1.0605496849966585,
+        1.0751701219996903,
+        1.041491768999549
+      ],
+      "mean_local_preparation_seconds": 1.0590705253319659,
+      "min_local_preparation_seconds": 1.041491768999549,
+      "max_local_preparation_seconds": 1.0751701219996903,
+      "mean_S_online_seconds": 1.4214459810003366,
+      "mean_R_online_seconds": 1.421848663664908,
+      "mean_S_preparation_seconds": 1.0536264499993802,
+      "mean_R_preparation_seconds": 1.0558184606634313,
+      "mean_S_online_MB": 3.860593,
+      "mean_R_online_MB": 0.7609606666666666,
+      "mean_readiness_sync_seconds": 0.08421400833807031,
+      "mean_online_MB": 4.621553666666667,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 65536,
+      "kind": "insert",
+      "u_per_party": 32,
+      "deletions_per_party": 0,
+      "insertions_per_party": 32,
+      "touched_buckets_per_party": 32,
+      "samples": 3,
+      "target_days": [
+        61,
+        79,
+        97
+      ],
+      "samples_elapsed_seconds": [
+        4.670746969997708,
+        4.701447495994216,
+        4.623406968996278
+      ],
+      "mean_elapsed_seconds": 4.6652004783294005,
+      "min_elapsed_seconds": 4.623406968996278,
+      "max_elapsed_seconds": 4.701447495994216,
+      "samples_total_MB": [
+        9.239478,
+        9.239436,
+        9.239424
+      ],
+      "mean_total_MB": 9.239446,
+      "mean_S_seconds": 4.66517696466326,
+      "mean_R_seconds": 4.66511357199973,
+      "mean_S_sent_MB": 7.721018666666667,
+      "mean_R_sent_MB": 1.5184273333333334,
+      "samples_online_seconds": [
+        2.507525208995503,
+        2.5354964649959584,
+        2.464650881003763
+      ],
+      "mean_online_seconds": 2.5025575183317414,
+      "min_online_seconds": 2.464650881003763,
+      "max_online_seconds": 2.5354964649959584,
+      "samples_local_preparation_seconds": [
+        2.082631796001806,
+        2.1025011870005983,
+        2.077765014997567
+      ],
+      "mean_local_preparation_seconds": 2.0876326659999904,
+      "min_local_preparation_seconds": 2.077765014997567,
+      "max_local_preparation_seconds": 2.1025011870005983,
+      "mean_S_online_seconds": 2.5024060029997295,
+      "mean_R_online_seconds": 2.5025575183317414,
+      "mean_S_preparation_seconds": 2.0818952259990815,
+      "mean_R_preparation_seconds": 2.08423369666707,
+      "mean_S_online_MB": 7.721001666666667,
+      "mean_R_online_MB": 1.5184103333333334,
+      "mean_readiness_sync_seconds": 0.08415274066646816,
+      "mean_online_MB": 9.239412,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 65536,
+      "kind": "insert",
+      "u_per_party": 64,
+      "deletions_per_party": 0,
+      "insertions_per_party": 64,
+      "touched_buckets_per_party": 64,
+      "samples": 3,
+      "target_days": [
+        67,
+        85,
+        103
+      ],
+      "samples_elapsed_seconds": [
+        8.9102662410005,
+        8.851858905996778,
+        8.911258624997572
+      ],
+      "mean_elapsed_seconds": 8.891127923998283,
+      "min_elapsed_seconds": 8.851858905996778,
+      "max_elapsed_seconds": 8.911258624997572,
+      "samples_total_MB": [
+        18.475117,
+        18.475059,
+        18.475148
+      ],
+      "mean_total_MB": 18.475108000000002,
+      "mean_S_seconds": 8.891069691999292,
+      "mean_R_seconds": 8.89104725333406,
+      "mean_S_sent_MB": 15.441814333333333,
+      "mean_R_sent_MB": 3.0332936666666668,
+      "samples_online_seconds": [
+        4.592474045995914,
+        4.573528779998014,
+        4.590758993996133
+      ],
+      "mean_online_seconds": 4.58558727333002,
+      "min_online_seconds": 4.573528779998014,
+      "max_online_seconds": 4.592474045995914,
+      "samples_local_preparation_seconds": [
+        4.236937120003859,
+        4.198117257998092,
+        4.295927790997666
+      ],
+      "mean_local_preparation_seconds": 4.243660722999873,
+      "min_local_preparation_seconds": 4.198117257998092,
+      "max_local_preparation_seconds": 4.295927790997666,
+      "mean_S_online_seconds": 4.585436556997593,
+      "mean_R_online_seconds": 4.585537091666386,
+      "mean_S_preparation_seconds": 4.2246996163376025,
+      "mean_R_preparation_seconds": 4.240249955665301,
+      "mean_S_online_MB": 15.441797333333334,
+      "mean_R_online_MB": 3.0332766666666666,
+      "mean_readiness_sync_seconds": 0.08430787233131316,
+      "mean_online_MB": 18.475074,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 65536,
+      "kind": "delete",
+      "u_per_party": 16,
+      "deletions_per_party": 16,
+      "insertions_per_party": 0,
+      "touched_buckets_per_party": 16,
+      "samples": 3,
+      "target_days": [
+        57,
+        75,
+        93
+      ],
+      "samples_elapsed_seconds": [
+        1.988282746002369,
+        1.9353265449972241,
+        1.9494869990012376
+      ],
+      "mean_elapsed_seconds": 1.9576987633336103,
+      "min_elapsed_seconds": 1.9353265449972241,
+      "max_elapsed_seconds": 1.988282746002369,
+      "samples_total_MB": [
+        2.889142,
+        2.88918,
+        2.88911
+      ],
+      "mean_total_MB": 2.889144,
+      "mean_S_seconds": 1.9576987633336103,
+      "mean_R_seconds": 1.9574190553297133,
+      "mean_S_sent_MB": 2.2225956666666664,
+      "mean_R_sent_MB": 0.6665483333333333,
+      "samples_online_seconds": [
+        0.8688112210002146,
+        0.8172245000023395,
+        0.8259097979971557
+      ],
+      "mean_online_seconds": 0.8373151729999032,
+      "min_online_seconds": 0.8172245000023395,
+      "max_online_seconds": 0.8688112210002146,
+      "samples_local_preparation_seconds": [
+        1.0386914409973542,
+        1.0372107549992506,
+        1.0427447760012
+      ],
+      "mean_local_preparation_seconds": 1.039548990665935,
+      "min_local_preparation_seconds": 1.0372107549992506,
+      "max_local_preparation_seconds": 1.0427447760012,
+      "mean_S_online_seconds": 0.8371869503340955,
+      "mean_R_online_seconds": 0.8371592159989328,
+      "mean_S_preparation_seconds": 1.039548990665935,
+      "mean_R_preparation_seconds": 1.0260276940001252,
+      "mean_S_online_MB": 2.2225786666666667,
+      "mean_R_online_MB": 0.6665313333333334,
+      "mean_readiness_sync_seconds": 0.09423214533065523,
+      "mean_online_MB": 2.88911,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 65536,
+      "kind": "delete",
+      "u_per_party": 32,
+      "deletions_per_party": 32,
+      "insertions_per_party": 0,
+      "touched_buckets_per_party": 32,
+      "samples": 3,
+      "target_days": [
+        63,
+        81,
+        99
+      ],
+      "samples_elapsed_seconds": [
+        3.5488350250016083,
+        3.5283438749975176,
+        3.550755696000124
+      ],
+      "mean_elapsed_seconds": 3.542644865333083,
+      "min_elapsed_seconds": 3.5283438749975176,
+      "max_elapsed_seconds": 3.550755696000124,
+      "samples_total_MB": [
+        5.776234,
+        5.776288,
+        5.776265
+      ],
+      "mean_total_MB": 5.776262333333333,
+      "mean_S_seconds": 3.542644865333083,
+      "mean_R_seconds": 3.542363451999942,
+      "mean_S_sent_MB": 4.445016,
+      "mean_R_sent_MB": 1.3312463333333333,
+      "samples_online_seconds": [
+        1.3713171809940832,
+        1.3590960840010666,
+        1.3612722489997395
+      ],
+      "mean_online_seconds": 1.3638951713316299,
+      "min_online_seconds": 1.3590960840010666,
+      "max_online_seconds": 1.3713171809940832,
+      "samples_local_preparation_seconds": [
+        2.096289239001635,
+        2.088410157994076,
+        2.1082813699977123
+      ],
+      "mean_local_preparation_seconds": 2.0976602556644743,
+      "min_local_preparation_seconds": 2.088410157994076,
+      "max_local_preparation_seconds": 2.1082813699977123,
+      "mean_S_online_seconds": 1.3638605193336844,
+      "mean_R_online_seconds": 1.3638032416638453,
+      "mean_S_preparation_seconds": 2.0976602556644743,
+      "mean_R_preparation_seconds": 2.070255119998668,
+      "mean_S_online_MB": 4.444999,
+      "mean_R_online_MB": 1.3312293333333334,
+      "mean_readiness_sync_seconds": 0.10830509033742904,
+      "mean_online_MB": 5.776228333333333,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 65536,
+      "kind": "delete",
+      "u_per_party": 64,
+      "deletions_per_party": 64,
+      "insertions_per_party": 0,
+      "touched_buckets_per_party": 64,
+      "samples": 3,
+      "target_days": [
+        69,
+        87,
+        105
+      ],
+      "samples_elapsed_seconds": [
+        6.794807115998992,
+        6.764454585994827,
+        6.837366815001587
+      ],
+      "mean_elapsed_seconds": 6.798876172331802,
+      "min_elapsed_seconds": 6.764454585994827,
+      "max_elapsed_seconds": 6.837366815001587,
+      "samples_total_MB": [
+        11.550603,
+        11.550479,
+        11.550598
+      ],
+      "mean_total_MB": 11.55056,
+      "mean_S_seconds": 6.7988002716665505,
+      "mean_R_seconds": 6.7986814679995105,
+      "mean_S_sent_MB": 8.88993,
+      "mean_R_sent_MB": 2.66063,
+      "samples_online_seconds": [
+        2.4076300359956804,
+        2.5070115479975357,
+        2.508866071002558
+      ],
+      "mean_online_seconds": 2.474502551665258,
+      "min_online_seconds": 2.4076300359956804,
+      "max_online_seconds": 2.508866071002558,
+      "samples_local_preparation_seconds": [
+        4.306122419999156,
+        4.1766075439954875,
+        4.246883774001617
+      ],
+      "mean_local_preparation_seconds": 4.243204579332087,
+      "min_local_preparation_seconds": 4.1766075439954875,
+      "max_local_preparation_seconds": 4.306122419999156,
+      "mean_S_online_seconds": 2.474360362997686,
+      "mean_R_online_seconds": 2.474502551665258,
+      "mean_S_preparation_seconds": 4.243204579332087,
+      "mean_R_preparation_seconds": 4.188228682333526,
+      "mean_S_online_MB": 8.889913,
+      "mean_R_online_MB": 2.660613,
+      "mean_readiness_sync_seconds": 0.13595023400072628,
+      "mean_online_MB": 11.550526,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 65536,
+      "kind": "mixed",
+      "u_per_party": 16,
+      "deletions_per_party": 8,
+      "insertions_per_party": 8,
+      "touched_buckets_per_party": 16,
+      "samples": 3,
+      "target_days": [
+        59,
+        77,
+        95
+      ],
+      "samples_elapsed_seconds": [
+        2.455022330999782,
+        2.515135190995352,
+        2.4715908369980752
+      ],
+      "mean_elapsed_seconds": 2.4805827863310697,
+      "min_elapsed_seconds": 2.455022330999782,
+      "max_elapsed_seconds": 2.515135190995352,
+      "samples_total_MB": [
+        3.758191,
+        3.758154,
+        3.758165
+      ],
+      "mean_total_MB": 3.7581700000000002,
+      "mean_S_seconds": 2.4805827863310697,
+      "mean_R_seconds": 2.480308744001377,
+      "mean_S_sent_MB": 3.0417216666666667,
+      "mean_R_sent_MB": 0.7164483333333334,
+      "samples_online_seconds": [
+        1.3352109449988347,
+        1.357457398000406,
+        1.3461049730030936
+      ],
+      "mean_online_seconds": 1.3462577720007782,
+      "min_online_seconds": 1.3352109449988347,
+      "max_online_seconds": 1.357457398000406,
+      "samples_local_preparation_seconds": [
+        1.038746751997678,
+        1.0770827199958148,
+        1.0444352729973616
+      ],
+      "mean_local_preparation_seconds": 1.053421581663618,
+      "min_local_preparation_seconds": 1.038746751997678,
+      "max_local_preparation_seconds": 1.0770827199958148,
+      "mean_S_online_seconds": 1.3459529176689102,
+      "mean_R_online_seconds": 1.346215310334325,
+      "mean_S_preparation_seconds": 1.053421581663618,
+      "mean_R_preparation_seconds": 1.044919822003673,
+      "mean_S_online_MB": 3.0417046666666665,
+      "mean_R_online_MB": 0.7164313333333333,
+      "mean_readiness_sync_seconds": 0.08917361166337893,
+      "mean_online_MB": 3.758136,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 65536,
+      "kind": "mixed",
+      "u_per_party": 32,
+      "deletions_per_party": 16,
+      "insertions_per_party": 16,
+      "touched_buckets_per_party": 32,
+      "samples": 3,
+      "target_days": [
+        65,
+        83,
+        101
+      ],
+      "samples_elapsed_seconds": [
+        4.200747816998046,
+        4.197528520999185,
+        4.23965460099862
+      ],
+      "mean_elapsed_seconds": 4.2126436463319505,
+      "min_elapsed_seconds": 4.197528520999185,
+      "max_elapsed_seconds": 4.23965460099862,
+      "samples_total_MB": [
+        7.510633,
+        7.510642,
+        7.510619
+      ],
+      "mean_total_MB": 7.510631333333333,
+      "mean_S_seconds": 4.212638282665769,
+      "mean_R_seconds": 4.212474092666525,
+      "mean_S_sent_MB": 6.083142666666666,
+      "mean_R_sent_MB": 1.4274886666666666,
+      "samples_online_seconds": [
+        2.0399690470003407,
+        2.0234152769990033,
+        2.037808025997947
+      ],
+      "mean_online_seconds": 2.0337307833324303,
+      "min_online_seconds": 2.0234152769990033,
+      "max_online_seconds": 2.0399690470003407,
+      "samples_local_preparation_seconds": [
+        2.079810245006229,
+        2.093283758003963,
+        2.1209000349990674
+      ],
+      "mean_local_preparation_seconds": 2.0979980126697533,
+      "min_local_preparation_seconds": 2.079810245006229,
+      "max_local_preparation_seconds": 2.1209000349990674,
+      "mean_S_online_seconds": 2.0335092919970825,
+      "mean_R_online_seconds": 2.033654847999666,
+      "mean_S_preparation_seconds": 2.0979980126697533,
+      "mean_R_preparation_seconds": 2.0837224416682147,
+      "mean_S_online_MB": 6.083125666666667,
+      "mean_R_online_MB": 1.4274716666666667,
+      "mean_readiness_sync_seconds": 0.0950968029986446,
+      "mean_online_MB": 7.510597333333333,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 65536,
+      "kind": "mixed",
+      "u_per_party": 64,
+      "deletions_per_party": 32,
+      "insertions_per_party": 32,
+      "touched_buckets_per_party": 64,
+      "samples": 3,
+      "target_days": [
+        71,
+        89,
+        107
+      ],
+      "samples_elapsed_seconds": [
+        7.92377809699974,
+        8.174961647004238,
+        7.903620591001527
+      ],
+      "mean_elapsed_seconds": 8.000786778335168,
+      "min_elapsed_seconds": 7.903620591001527,
+      "max_elapsed_seconds": 8.174961647004238,
+      "samples_total_MB": [
+        15.015568,
+        15.015667,
+        15.015581
+      ],
+      "mean_total_MB": 15.015605333333333,
+      "mean_S_seconds": 8.000782851668191,
+      "mean_R_seconds": 8.000705402667032,
+      "mean_S_sent_MB": 12.165987666666666,
+      "mean_R_sent_MB": 2.8496176666666666,
+      "samples_online_seconds": [
+        3.6063930519958376,
+        3.6223443650014815,
+        3.5952695950036286
+      ],
+      "mean_online_seconds": 3.6080023373336494,
+      "min_online_seconds": 3.5952695950036286,
+      "max_online_seconds": 3.6223443650014815,
+      "samples_local_preparation_seconds": [
+        4.236502507003024,
+        4.471889772001305,
+        4.227670626001782
+      ],
+      "mean_local_preparation_seconds": 4.3120209683353705,
+      "min_local_preparation_seconds": 4.227670626001782,
+      "max_local_preparation_seconds": 4.471889772001305,
+      "mean_S_online_seconds": 3.6077860176665126,
+      "mean_R_online_seconds": 3.6080023373336494,
+      "mean_S_preparation_seconds": 4.3120209683353705,
+      "mean_R_preparation_seconds": 4.261067228665827,
+      "mean_S_online_MB": 12.165970666666666,
+      "mean_R_online_MB": 2.8496006666666664,
+      "mean_readiness_sync_seconds": 0.13163583666755585,
+      "mean_online_MB": 15.015571333333334,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 262144,
+      "kind": "insert",
+      "u_per_party": 16,
+      "deletions_per_party": 0,
+      "insertions_per_party": 16,
+      "touched_buckets_per_party": 16,
+      "samples": 3,
+      "target_days": [
+        1,
+        19,
+        37
+      ],
+      "samples_elapsed_seconds": [
+        2.1003914600005373,
+        1.9998648839973612,
+        1.821753037002054
+      ],
+      "mean_elapsed_seconds": 1.9740031269999843,
+      "min_elapsed_seconds": 1.821753037002054,
+      "max_elapsed_seconds": 2.1003914600005373,
+      "samples_total_MB": [
+        4.621582,
+        4.621572,
+        4.621566
+      ],
+      "mean_total_MB": 4.621573333333333,
+      "mean_S_seconds": 1.9739045509995776,
+      "mean_R_seconds": 1.973990695332759,
+      "mean_S_sent_MB": 3.86062,
+      "mean_R_sent_MB": 0.7609533333333334,
+      "samples_online_seconds": [
+        1.0713735099998303,
+        0.9039778450023732,
+        0.7387992079966352
+      ],
+      "mean_online_seconds": 0.9047168543329462,
+      "min_online_seconds": 0.7387992079966352,
+      "max_online_seconds": 1.0713735099998303,
+      "samples_local_preparation_seconds": [
+        1.0289154759957455,
+        1.0957945760019356,
+        1.0828457640018314
+      ],
+      "mean_local_preparation_seconds": 1.0691852719998376,
+      "min_local_preparation_seconds": 1.0289154759957455,
+      "max_local_preparation_seconds": 1.0957945760019356,
+      "mean_S_online_seconds": 0.9046091233321931,
+      "mean_R_online_seconds": 0.9047168543329462,
+      "mean_S_preparation_seconds": 1.0605833123311943,
+      "mean_R_preparation_seconds": 1.0691852719998376,
+      "mean_S_online_MB": 3.8606030000000002,
+      "mean_R_online_MB": 0.7609363333333333,
+      "mean_readiness_sync_seconds": 0.008712115336190132,
+      "mean_online_MB": 4.621539333333334,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 262144,
+      "kind": "insert",
+      "u_per_party": 32,
+      "deletions_per_party": 0,
+      "insertions_per_party": 32,
+      "touched_buckets_per_party": 32,
+      "samples": 3,
+      "target_days": [
+        7,
+        25,
+        43
+      ],
+      "samples_elapsed_seconds": [
+        3.8967182869964745,
+        4.078360100000282,
+        4.055279560998315
+      ],
+      "mean_elapsed_seconds": 4.010119315998357,
+      "min_elapsed_seconds": 3.8967182869964745,
+      "max_elapsed_seconds": 4.078360100000282,
+      "samples_total_MB": [
+        9.239384,
+        9.239355,
+        9.239265
+      ],
+      "mean_total_MB": 9.239334666666666,
+      "mean_S_seconds": 4.010090706001695,
+      "mean_R_seconds": 4.010101448999194,
+      "mean_S_sent_MB": 7.721001333333333,
+      "mean_R_sent_MB": 1.5183333333333333,
+      "samples_online_seconds": [
+        1.640629004999937,
+        1.844694289000472,
+        1.8612006160037708
+      ],
+      "mean_online_seconds": 1.78217463666806,
+      "min_online_seconds": 1.640629004999937,
+      "max_online_seconds": 1.8612006160037708,
+      "samples_local_preparation_seconds": [
+        2.256005985997035,
+        2.233516382999369,
+        2.193249415002356
+      ],
+      "mean_local_preparation_seconds": 2.2275905946662533,
+      "min_local_preparation_seconds": 2.193249415002356,
+      "max_local_preparation_seconds": 2.256005985997035,
+      "mean_S_online_seconds": 1.7821073609981493,
+      "mean_R_online_seconds": 1.78217463666806,
+      "mean_S_preparation_seconds": 2.1675516396668777,
+      "mean_R_preparation_seconds": 2.2228753396654306,
+      "mean_S_online_MB": 7.720984333333333,
+      "mean_R_online_MB": 1.5183163333333334,
+      "mean_readiness_sync_seconds": 0.065163810000134,
+      "mean_online_MB": 9.239300666666667,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 262144,
+      "kind": "insert",
+      "u_per_party": 64,
+      "deletions_per_party": 0,
+      "insertions_per_party": 64,
+      "touched_buckets_per_party": 64,
+      "samples": 3,
+      "target_days": [
+        13,
+        31,
+        49
+      ],
+      "samples_elapsed_seconds": [
+        7.9682243060015026,
+        8.29524931400374,
+        8.18640581699583
+      ],
+      "mean_elapsed_seconds": 8.149959812333691,
+      "min_elapsed_seconds": 7.9682243060015026,
+      "max_elapsed_seconds": 8.29524931400374,
+      "samples_total_MB": [
+        18.475013,
+        18.474884,
+        18.474844
+      ],
+      "mean_total_MB": 18.474913666666666,
+      "mean_S_seconds": 8.149863523666378,
+      "mean_R_seconds": 8.149959812333691,
+      "mean_S_sent_MB": 15.441796666666667,
+      "mean_R_sent_MB": 3.033117,
+      "samples_online_seconds": [
+        3.7927089919976424,
+        3.8078366789995926,
+        3.5995371749959304
+      ],
+      "mean_online_seconds": 3.7333609486643886,
+      "min_online_seconds": 3.5995371749959304,
+      "max_online_seconds": 3.8078366789995926,
+      "samples_local_preparation_seconds": [
+        4.174805392001872,
+        4.486838185002853,
+        4.58618953700352
+      ],
+      "mean_local_preparation_seconds": 4.4159443713360815,
+      "min_local_preparation_seconds": 4.174805392001872,
+      "max_local_preparation_seconds": 4.58618953700352,
+      "mean_S_online_seconds": 3.7333354929990796,
+      "mean_R_online_seconds": 3.7333524756662277,
+      "mean_S_preparation_seconds": 4.4159443713360815,
+      "mean_R_preparation_seconds": 4.357020370667063,
+      "mean_S_online_MB": 15.441779666666667,
+      "mean_R_online_MB": 3.0331,
+      "mean_readiness_sync_seconds": 0.05958696600040033,
+      "mean_online_MB": 18.474879666666666,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 262144,
+      "kind": "delete",
+      "u_per_party": 16,
+      "deletions_per_party": 16,
+      "insertions_per_party": 0,
+      "touched_buckets_per_party": 16,
+      "samples": 3,
+      "target_days": [
+        3,
+        21,
+        39
+      ],
+      "samples_elapsed_seconds": [
+        1.4134913379966747,
+        1.616337518004002,
+        1.7857312120031565
+      ],
+      "mean_elapsed_seconds": 1.6051866893346112,
+      "min_elapsed_seconds": 1.4134913379966747,
+      "max_elapsed_seconds": 1.7857312120031565,
+      "samples_total_MB": [
+        2.889084,
+        2.889114,
+        2.889108
+      ],
+      "mean_total_MB": 2.889102,
+      "mean_S_seconds": 1.6050419849998434,
+      "mean_R_seconds": 1.6051866893346112,
+      "mean_S_sent_MB": 2.2225873333333332,
+      "mean_R_sent_MB": 0.6665146666666667,
+      "samples_online_seconds": [
+        0.37017754599946784,
+        0.5351781409990508,
+        0.7292344529996626
+      ],
+      "mean_online_seconds": 0.5448633799993937,
+      "min_online_seconds": 0.37017754599946784,
+      "max_online_seconds": 0.7292344529996626,
+      "samples_local_preparation_seconds": [
+        1.0426364080049098,
+        1.0804529499946511,
+        1.0558263240018277
+      ],
+      "mean_local_preparation_seconds": 1.0596385606671295,
+      "min_local_preparation_seconds": 1.0426364080049098,
+      "max_local_preparation_seconds": 1.0804529499946511,
+      "mean_S_online_seconds": 0.544848852000238,
+      "mean_R_online_seconds": 0.5448488896678706,
+      "mean_S_preparation_seconds": 1.0596385606671295,
+      "mean_R_preparation_seconds": 1.0419181800001145,
+      "mean_S_online_MB": 2.222570333333333,
+      "mean_R_online_MB": 0.6664976666666667,
+      "mean_readiness_sync_seconds": 0.018419619666625902,
+      "mean_online_MB": 2.889068,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 262144,
+      "kind": "delete",
+      "u_per_party": 32,
+      "deletions_per_party": 32,
+      "insertions_per_party": 0,
+      "touched_buckets_per_party": 32,
+      "samples": 3,
+      "target_days": [
+        9,
+        27,
+        45
+      ],
+      "samples_elapsed_seconds": [
+        3.0090182020067004,
+        3.1180380020014127,
+        3.129645093998988
+      ],
+      "mean_elapsed_seconds": 3.0855670993357003,
+      "min_elapsed_seconds": 3.0090182020067004,
+      "max_elapsed_seconds": 3.129645093998988,
+      "samples_total_MB": [
+        5.77617,
+        5.776203,
+        5.776194
+      ],
+      "mean_total_MB": 5.776189,
+      "mean_S_seconds": 3.085527772336112,
+      "mean_R_seconds": 3.0855670993357003,
+      "mean_S_sent_MB": 4.4450096666666665,
+      "mean_R_sent_MB": 1.3311793333333333,
+      "samples_online_seconds": [
+        0.9341713650064776,
+        0.9387299049994908,
+        0.7593716960036545
+      ],
+      "mean_online_seconds": 0.8774243220032076,
+      "min_online_seconds": 0.7593716960036545,
+      "max_online_seconds": 0.9387299049994908,
+      "samples_local_preparation_seconds": [
+        2.074243868002668,
+        2.1786138030001894,
+        2.3696645770032774
+      ],
+      "mean_local_preparation_seconds": 2.207507416002045,
+      "min_local_preparation_seconds": 2.074243868002668,
+      "max_local_preparation_seconds": 2.3696645770032774,
+      "mean_S_online_seconds": 0.8774213596673993,
+      "mean_R_online_seconds": 0.8773804883336803,
+      "mean_S_preparation_seconds": 2.207507416002045,
+      "mean_R_preparation_seconds": 2.1723250726693855,
+      "mean_S_online_MB": 4.444992666666667,
+      "mean_R_online_MB": 1.3311623333333333,
+      "mean_readiness_sync_seconds": 0.03586153833263476,
+      "mean_online_MB": 5.776155,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 262144,
+      "kind": "delete",
+      "u_per_party": 64,
+      "deletions_per_party": 64,
+      "insertions_per_party": 0,
+      "touched_buckets_per_party": 64,
+      "samples": 3,
+      "target_days": [
+        15,
+        33,
+        51
+      ],
+      "samples_elapsed_seconds": [
+        6.202259225006856,
+        6.295396057001199,
+        6.544516433998069
+      ],
+      "mean_elapsed_seconds": 6.347390572002041,
+      "min_elapsed_seconds": 6.202259225006856,
+      "max_elapsed_seconds": 6.544516433998069,
+      "samples_total_MB": [
+        11.550247,
+        11.550436,
+        11.550345
+      ],
+      "mean_total_MB": 11.550342666666667,
+      "mean_S_seconds": 6.347280515665868,
+      "mean_R_seconds": 6.347390572002041,
+      "mean_S_sent_MB": 8.889877,
+      "mean_R_sent_MB": 2.6604656666666666,
+      "samples_online_seconds": [
+        1.7536907580069965,
+        1.9371231139957672,
+        1.8912924050018773
+      ],
+      "mean_online_seconds": 1.8607020923348803,
+      "min_online_seconds": 1.7536907580069965,
+      "max_online_seconds": 1.9371231139957672,
+      "samples_local_preparation_seconds": [
+        4.447820758003218,
+        4.357508114000666,
+        4.6531342519956524
+      ],
+      "mean_local_preparation_seconds": 4.486154374666512,
+      "min_local_preparation_seconds": 4.357508114000666,
+      "max_local_preparation_seconds": 4.6531342519956524,
+      "mean_S_online_seconds": 1.8605722080004246,
+      "mean_R_online_seconds": 1.8607020923348803,
+      "mean_S_preparation_seconds": 4.440157680667956,
+      "mean_R_preparation_seconds": 4.442180735000875,
+      "mean_S_online_MB": 8.88986,
+      "mean_R_online_MB": 2.660448666666667,
+      "mean_readiness_sync_seconds": 0.09051422166521661,
+      "mean_online_MB": 11.550308666666666,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 262144,
+      "kind": "mixed",
+      "u_per_party": 16,
+      "deletions_per_party": 8,
+      "insertions_per_party": 8,
+      "touched_buckets_per_party": 16,
+      "samples": 3,
+      "target_days": [
+        5,
+        23,
+        41
+      ],
+      "samples_elapsed_seconds": [
+        1.5783021980023477,
+        1.8385770079985377,
+        1.7984912769970833
+      ],
+      "mean_elapsed_seconds": 1.7384568276659895,
+      "min_elapsed_seconds": 1.5783021980023477,
+      "max_elapsed_seconds": 1.8385770079985377,
+      "samples_total_MB": [
+        3.758122,
+        3.758153,
+        3.758105
+      ],
+      "mean_total_MB": 3.7581266666666666,
+      "mean_S_seconds": 1.7383889449993148,
+      "mean_R_seconds": 1.7384568276659895,
+      "mean_S_sent_MB": 3.0417086666666666,
+      "mean_R_sent_MB": 0.716418,
+      "samples_online_seconds": [
+        0.5481212439990486,
+        0.7252312619966688,
+        0.726703941996675
+      ],
+      "mean_online_seconds": 0.6666854826641307,
+      "min_online_seconds": 0.5481212439990486,
+      "max_online_seconds": 0.726703941996675,
+      "samples_local_preparation_seconds": [
+        1.0294318879969069,
+        1.1127496320041246,
+        1.0711018559959484
+      ],
+      "mean_local_preparation_seconds": 1.0710944586656599,
+      "min_local_preparation_seconds": 1.0294318879969069,
+      "max_local_preparation_seconds": 1.1127496320041246,
+      "mean_S_online_seconds": 0.6666488313324711,
+      "mean_R_online_seconds": 0.6666604133303432,
+      "mean_S_preparation_seconds": 1.0710944586656599,
+      "mean_R_preparation_seconds": 1.0666453013351809,
+      "mean_S_online_MB": 3.041691666666667,
+      "mean_R_online_MB": 0.716401,
+      "mean_readiness_sync_seconds": 0.005151113000465557,
+      "mean_online_MB": 3.7580926666666667,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 262144,
+      "kind": "mixed",
+      "u_per_party": 32,
+      "deletions_per_party": 16,
+      "insertions_per_party": 16,
+      "touched_buckets_per_party": 32,
+      "samples": 3,
+      "target_days": [
+        11,
+        29,
+        47
+      ],
+      "samples_elapsed_seconds": [
+        3.540699651995965,
+        3.386501558001328,
+        3.4489856729996973
+      ],
+      "mean_elapsed_seconds": 3.4587289609989966,
+      "min_elapsed_seconds": 3.386501558001328,
+      "max_elapsed_seconds": 3.540699651995965,
+      "samples_total_MB": [
+        7.510536,
+        7.510501,
+        7.510566
+      ],
+      "mean_total_MB": 7.510534333333333,
+      "mean_S_seconds": 3.4586105623311596,
+      "mean_R_seconds": 3.4587289609989966,
+      "mean_S_sent_MB": 6.083131,
+      "mean_R_sent_MB": 1.4274033333333334,
+      "samples_online_seconds": [
+        1.4561888009993709,
+        1.1350677800000994,
+        1.2708972249965882
+      ],
+      "mean_online_seconds": 1.287384601998686,
+      "min_online_seconds": 1.1350677800000994,
+      "max_online_seconds": 1.4561888009993709,
+      "samples_local_preparation_seconds": [
+        2.0838924719937495,
+        2.2507712750011706,
+        2.177343028000905
+      ],
+      "mean_local_preparation_seconds": 2.1706689249986084,
+      "min_local_preparation_seconds": 2.0838924719937495,
+      "max_local_preparation_seconds": 2.2507712750011706,
+      "mean_S_online_seconds": 1.2873559880002479,
+      "mean_R_online_seconds": 1.2873734653330757,
+      "mean_S_preparation_seconds": 2.1706689249986084,
+      "mean_R_preparation_seconds": 2.1552695489978455,
+      "mean_S_online_MB": 6.083114,
+      "mean_R_online_MB": 1.4273863333333334,
+      "mean_readiness_sync_seconds": 0.01608594666807524,
+      "mean_online_MB": 7.510500333333334,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "LAN",
+      "N_per_party": 262144,
+      "kind": "mixed",
+      "u_per_party": 64,
+      "deletions_per_party": 32,
+      "insertions_per_party": 32,
+      "touched_buckets_per_party": 64,
+      "samples": 3,
+      "target_days": [
+        17,
+        35,
+        53
+      ],
+      "samples_elapsed_seconds": [
+        7.083366726001259,
+        7.136104004996014,
+        7.137801714001398
+      ],
+      "mean_elapsed_seconds": 7.119090814999557,
+      "min_elapsed_seconds": 7.083366726001259,
+      "max_elapsed_seconds": 7.137801714001398,
+      "samples_total_MB": [
+        15.015494,
+        15.015309,
+        15.015537
+      ],
+      "mean_total_MB": 15.015446666666667,
+      "mean_S_seconds": 7.118983235333872,
+      "mean_R_seconds": 7.119084424331959,
+      "mean_S_sent_MB": 12.165973333333334,
+      "mean_R_sent_MB": 2.8494733333333335,
+      "samples_online_seconds": [
+        2.5625849810021464,
+        2.7932820389978588,
+        2.8479773520011804
+      ],
+      "mean_online_seconds": 2.7346147906670617,
+      "min_online_seconds": 2.5625849810021464,
+      "max_online_seconds": 2.8479773520011804,
+      "samples_local_preparation_seconds": [
+        4.52068988600513,
+        4.342164727997442,
+        4.289156462000392
+      ],
+      "mean_local_preparation_seconds": 4.384003692000988,
+      "min_local_preparation_seconds": 4.289156462000392,
+      "max_local_preparation_seconds": 4.52068988600513,
+      "mean_S_online_seconds": 2.734550227333481,
+      "mean_R_online_seconds": 2.7345948756677294,
+      "mean_S_preparation_seconds": 4.329730791667923,
+      "mean_R_preparation_seconds": 4.362337003668169,
+      "mean_S_online_MB": 12.165956333333334,
+      "mean_R_online_MB": 2.8494563333333334,
+      "mean_readiness_sync_seconds": 0.07642247899639187,
+      "mean_online_MB": 15.015412666666666,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 262144,
+      "kind": "insert",
+      "u_per_party": 16,
+      "deletions_per_party": 0,
+      "insertions_per_party": 16,
+      "touched_buckets_per_party": 16,
+      "samples": 3,
+      "target_days": [
+        55,
+        73,
+        91
+      ],
+      "samples_elapsed_seconds": [
+        2.600122622003255,
+        2.536024411005201,
+        2.496787128999131
+      ],
+      "mean_elapsed_seconds": 2.544311387335862,
+      "min_elapsed_seconds": 2.496787128999131,
+      "max_elapsed_seconds": 2.600122622003255,
+      "samples_total_MB": [
+        4.621564,
+        4.621539,
+        4.621618
+      ],
+      "mean_total_MB": 4.6215736666666665,
+      "mean_S_seconds": 2.544311387335862,
+      "mean_R_seconds": 2.5441589253338557,
+      "mean_S_sent_MB": 3.860625333333333,
+      "mean_R_sent_MB": 0.7609483333333333,
+      "samples_online_seconds": [
+        1.4697768059995724,
+        1.4027019560016925,
+        1.3762447560002329
+      ],
+      "mean_online_seconds": 1.416241172667166,
+      "min_online_seconds": 1.3762447560002329,
+      "max_online_seconds": 1.4697768059995724,
+      "samples_local_preparation_seconds": [
+        1.0525235059976694,
+        1.060312191999401,
+        1.0406146530003753
+      ],
+      "mean_local_preparation_seconds": 1.0511501169991486,
+      "min_local_preparation_seconds": 1.0406146530003753,
+      "max_local_preparation_seconds": 1.060312191999401,
+      "mean_S_online_seconds": 1.4159458320015499,
+      "mean_R_online_seconds": 1.416241172667166,
+      "mean_S_preparation_seconds": 1.0471444330008428,
+      "mean_R_preparation_seconds": 1.0511501169991486,
+      "mean_S_online_MB": 3.8606083333333334,
+      "mean_R_online_MB": 0.7609313333333333,
+      "mean_readiness_sync_seconds": 0.0812211223334695,
+      "mean_online_MB": 4.621539666666667,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 262144,
+      "kind": "insert",
+      "u_per_party": 32,
+      "deletions_per_party": 0,
+      "insertions_per_party": 32,
+      "touched_buckets_per_party": 32,
+      "samples": 3,
+      "target_days": [
+        61,
+        79,
+        97
+      ],
+      "samples_elapsed_seconds": [
+        5.053915853997751,
+        5.008360547995835,
+        4.973535401004483
+      ],
+      "mean_elapsed_seconds": 5.011937267666023,
+      "min_elapsed_seconds": 4.973535401004483,
+      "max_elapsed_seconds": 5.053915853997751,
+      "samples_total_MB": [
+        9.239339,
+        9.239322,
+        9.239373
+      ],
+      "mean_total_MB": 9.239344666666666,
+      "mean_S_seconds": 5.011937267666023,
+      "mean_R_seconds": 5.011823145000865,
+      "mean_S_sent_MB": 7.721,
+      "mean_R_sent_MB": 1.5183446666666667,
+      "samples_online_seconds": [
+        2.8503970419988036,
+        2.8350553150012274,
+        2.7858656349999364
+      ],
+      "mean_online_seconds": 2.823772663999989,
+      "min_online_seconds": 2.7858656349999364,
+      "max_online_seconds": 2.8503970419988036,
+      "samples_local_preparation_seconds": [
+        2.122819025993522,
+        2.097544670003117,
+        2.1070377790019847
+      ],
+      "mean_local_preparation_seconds": 2.109133824999541,
+      "min_local_preparation_seconds": 2.097544670003117,
+      "max_local_preparation_seconds": 2.122819025993522,
+      "mean_S_online_seconds": 2.8234773946678615,
+      "mean_R_online_seconds": 2.823772663999989,
+      "mean_S_preparation_seconds": 2.1074620303309834,
+      "mean_R_preparation_seconds": 2.103807314335427,
+      "mean_S_online_MB": 7.720983,
+      "mean_R_online_MB": 1.5183276666666667,
+      "mean_readiness_sync_seconds": 0.08608614466356812,
+      "mean_online_MB": 9.239310666666666,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 262144,
+      "kind": "insert",
+      "u_per_party": 64,
+      "deletions_per_party": 0,
+      "insertions_per_party": 64,
+      "touched_buckets_per_party": 64,
+      "samples": 3,
+      "target_days": [
+        67,
+        85,
+        103
+      ],
+      "samples_elapsed_seconds": [
+        9.239351841002645,
+        9.489372608004487,
+        9.354736133995175
+      ],
+      "mean_elapsed_seconds": 9.361153527667435,
+      "min_elapsed_seconds": 9.239351841002645,
+      "max_elapsed_seconds": 9.489372608004487,
+      "samples_total_MB": [
+        18.474974,
+        18.47493,
+        18.474873
+      ],
+      "mean_total_MB": 18.474925666666667,
+      "mean_S_seconds": 9.361116686001575,
+      "mean_R_seconds": 9.361048819667,
+      "mean_S_sent_MB": 15.441786,
+      "mean_R_sent_MB": 3.0331396666666666,
+      "samples_online_seconds": [
+        5.009431277001568,
+        5.047848727997916,
+        5.062356657996133
+      ],
+      "mean_online_seconds": 5.039878887665206,
+      "min_online_seconds": 5.009431277001568,
+      "max_online_seconds": 5.062356657996133,
+      "samples_local_preparation_seconds": [
+        4.150288003002061,
+        4.44109677200322,
+        4.216388903994812
+      ],
+      "mean_local_preparation_seconds": 4.269257893000031,
+      "min_local_preparation_seconds": 4.150288003002061,
+      "max_local_preparation_seconds": 4.44109677200322,
+      "mean_S_online_seconds": 5.039648897666969,
+      "mean_R_online_seconds": 5.039878887665206,
+      "mean_S_preparation_seconds": 4.194119895665305,
+      "mean_R_preparation_seconds": 4.269257893000031,
+      "mean_S_online_MB": 15.441769,
+      "mean_R_online_MB": 3.0331226666666664,
+      "mean_readiness_sync_seconds": 0.12734789266930116,
+      "mean_online_MB": 18.474891666666668,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 262144,
+      "kind": "delete",
+      "u_per_party": 16,
+      "deletions_per_party": 16,
+      "insertions_per_party": 0,
+      "touched_buckets_per_party": 16,
+      "samples": 3,
+      "target_days": [
+        57,
+        75,
+        93
+      ],
+      "samples_elapsed_seconds": [
+        1.97752162800316,
+        1.9326794109947514,
+        1.9608186119949096
+      ],
+      "mean_elapsed_seconds": 1.9570065503309404,
+      "min_elapsed_seconds": 1.9326794109947514,
+      "max_elapsed_seconds": 1.97752162800316,
+      "samples_total_MB": [
+        2.889097,
+        2.889061,
+        2.889088
+      ],
+      "mean_total_MB": 2.889082,
+      "mean_S_seconds": 1.956995876666042,
+      "mean_R_seconds": 1.9569618566650508,
+      "mean_S_sent_MB": 2.22257,
+      "mean_R_sent_MB": 0.666512,
+      "samples_online_seconds": [
+        0.8287641879942385,
+        0.8204792579999776,
+        0.8212075840056059
+      ],
+      "mean_online_seconds": 0.8234836766666073,
+      "min_online_seconds": 0.8204792579999776,
+      "max_online_seconds": 0.8287641879942385,
+      "samples_local_preparation_seconds": [
+        1.0679577190021519,
+        1.0311543970019557,
+        1.0588607649988262
+      ],
+      "mean_local_preparation_seconds": 1.052657627000978,
+      "min_local_preparation_seconds": 1.0311543970019557,
+      "max_local_preparation_seconds": 1.0679577190021519,
+      "mean_S_online_seconds": 0.8229323823325103,
+      "mean_R_online_seconds": 0.8234836766666073,
+      "mean_S_preparation_seconds": 1.052657627000978,
+      "mean_R_preparation_seconds": 1.0358117659998243,
+      "mean_S_online_MB": 2.222553,
+      "mean_R_online_MB": 0.6664950000000001,
+      "mean_readiness_sync_seconds": 0.09766641399861935,
+      "mean_online_MB": 2.889048,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 262144,
+      "kind": "delete",
+      "u_per_party": 32,
+      "deletions_per_party": 32,
+      "insertions_per_party": 0,
+      "touched_buckets_per_party": 32,
+      "samples": 3,
+      "target_days": [
+        63,
+        81,
+        99
+      ],
+      "samples_elapsed_seconds": [
+        3.6379232319959556,
+        3.6991216320020612,
+        3.714246498995635
+      ],
+      "mean_elapsed_seconds": 3.683763787664551,
+      "min_elapsed_seconds": 3.6379232319959556,
+      "max_elapsed_seconds": 3.714246498995635,
+      "samples_total_MB": [
+        5.776215,
+        5.776188,
+        5.776199
+      ],
+      "mean_total_MB": 5.776200666666667,
+      "mean_S_seconds": 3.683763787664551,
+      "mean_R_seconds": 3.6835632966661556,
+      "mean_S_sent_MB": 4.445023,
+      "mean_R_sent_MB": 1.3311776666666666,
+      "samples_online_seconds": [
+        1.4983844449961907,
+        1.5412347080055042,
+        1.5081227720002062
+      ],
+      "mean_online_seconds": 1.5159139750006336,
+      "min_online_seconds": 1.4983844449961907,
+      "max_online_seconds": 1.5412347080055042,
+      "samples_local_preparation_seconds": [
+        2.0589288830014993,
+        2.076914905999729,
+        2.1247482919934555
+      ],
+      "mean_local_preparation_seconds": 2.086864026998228,
+      "min_local_preparation_seconds": 2.0589288830014993,
+      "max_local_preparation_seconds": 2.1247482919934555,
+      "mean_S_online_seconds": 1.5155289303317356,
+      "mean_R_online_seconds": 1.5159139750006336,
+      "mean_S_preparation_seconds": 2.086864026998228,
+      "mean_R_preparation_seconds": 2.062953973999053,
+      "mean_S_online_MB": 4.445006,
+      "mean_R_online_MB": 1.3311606666666667,
+      "mean_readiness_sync_seconds": 0.10469534766646878,
+      "mean_online_MB": 5.776166666666667,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 262144,
+      "kind": "delete",
+      "u_per_party": 64,
+      "deletions_per_party": 64,
+      "insertions_per_party": 0,
+      "touched_buckets_per_party": 64,
+      "samples": 3,
+      "target_days": [
+        69,
+        87,
+        105
+      ],
+      "samples_elapsed_seconds": [
+        7.27857700700406,
+        7.218394319999788,
+        7.238376237997727
+      ],
+      "mean_elapsed_seconds": 7.245115855000525,
+      "min_elapsed_seconds": 7.218394319999788,
+      "max_elapsed_seconds": 7.27857700700406,
+      "samples_total_MB": [
+        11.550332,
+        11.550337,
+        11.550303
+      ],
+      "mean_total_MB": 11.550324,
+      "mean_S_seconds": 7.245115855000525,
+      "mean_R_seconds": 7.2449732160021085,
+      "mean_S_sent_MB": 8.889918333333334,
+      "mean_R_sent_MB": 2.6604056666666667,
+      "samples_online_seconds": [
+        2.9910570310021285,
+        2.7884072850065422,
+        2.85014161500294
+      ],
+      "mean_online_seconds": 2.8765353103372036,
+      "min_online_seconds": 2.7884072850065422,
+      "max_online_seconds": 2.9910570310021285,
+      "samples_local_preparation_seconds": [
+        4.206540061997657,
+        4.349368160001177,
+        4.307585145994381
+      ],
+      "mean_local_preparation_seconds": 4.287831122664405,
+      "min_local_preparation_seconds": 4.206540061997657,
+      "max_local_preparation_seconds": 4.349368160001177,
+      "mean_S_online_seconds": 2.8762046750004324,
+      "mean_R_online_seconds": 2.876468997002424,
+      "mean_S_preparation_seconds": 4.287831122664405,
+      "mean_R_preparation_seconds": 4.169264152003355,
+      "mean_S_online_MB": 8.889901333333333,
+      "mean_R_online_MB": 2.6603886666666665,
+      "mean_readiness_sync_seconds": 0.19924006699632932,
+      "mean_online_MB": 11.55029,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 262144,
+      "kind": "mixed",
+      "u_per_party": 16,
+      "deletions_per_party": 8,
+      "insertions_per_party": 8,
+      "touched_buckets_per_party": 16,
+      "samples": 3,
+      "target_days": [
+        59,
+        77,
+        95
+      ],
+      "samples_elapsed_seconds": [
+        2.6484133470003144,
+        2.622668979005539,
+        2.731162381998729
+      ],
+      "mean_elapsed_seconds": 2.667414902668194,
+      "min_elapsed_seconds": 2.622668979005539,
+      "max_elapsed_seconds": 2.731162381998729,
+      "samples_total_MB": [
+        3.75806,
+        3.758102,
+        3.75812
+      ],
+      "mean_total_MB": 3.758094,
+      "mean_S_seconds": 2.667414902668194,
+      "mean_R_seconds": 2.6673203016641005,
+      "mean_S_sent_MB": 3.041711333333333,
+      "mean_R_sent_MB": 0.7163826666666667,
+      "samples_online_seconds": [
+        1.5234817809978267,
+        1.3435820550002973,
+        1.5842806389991893
+      ],
+      "mean_online_seconds": 1.483781491665771,
+      "min_online_seconds": 1.3435820550002973,
+      "max_online_seconds": 1.5842806389991893,
+      "samples_local_preparation_seconds": [
+        1.0440215669950703,
+        1.198441587999696,
+        1.0659361029975116
+      ],
+      "mean_local_preparation_seconds": 1.1027997526640927,
+      "min_local_preparation_seconds": 1.0440215669950703,
+      "max_local_preparation_seconds": 1.198441587999696,
+      "mean_S_online_seconds": 1.483598554666969,
+      "mean_R_online_seconds": 1.4836964699982975,
+      "mean_S_preparation_seconds": 1.1027997526640927,
+      "mean_R_preparation_seconds": 1.0414496236650546,
+      "mean_S_online_MB": 3.0416943333333335,
+      "mean_R_online_MB": 0.7163656666666667,
+      "mean_readiness_sync_seconds": 0.14217420800074856,
+      "mean_online_MB": 3.75806,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 262144,
+      "kind": "mixed",
+      "u_per_party": 32,
+      "deletions_per_party": 16,
+      "insertions_per_party": 16,
+      "touched_buckets_per_party": 32,
+      "samples": 3,
+      "target_days": [
+        65,
+        83,
+        101
+      ],
+      "samples_elapsed_seconds": [
+        4.340375480001967,
+        4.386052493995521,
+        4.5451851559992065
+      ],
+      "mean_elapsed_seconds": 4.423871043332231,
+      "min_elapsed_seconds": 4.340375480001967,
+      "max_elapsed_seconds": 4.5451851559992065,
+      "samples_total_MB": [
+        7.510548,
+        7.510527,
+        7.510545
+      ],
+      "mean_total_MB": 7.51054,
+      "mean_S_seconds": 4.423871043332231,
+      "mean_R_seconds": 4.423750297998292,
+      "mean_S_sent_MB": 6.083143,
+      "mean_R_sent_MB": 1.427397,
+      "samples_online_seconds": [
+        2.160483742998622,
+        2.202405998003087,
+        2.165076680998027
+      ],
+      "mean_online_seconds": 2.1759888073332454,
+      "min_online_seconds": 2.160483742998622,
+      "max_online_seconds": 2.202405998003087,
+      "samples_local_preparation_seconds": [
+        2.0986769539958914,
+        2.102898268996796,
+        2.3798132200026885
+      ],
+      "mean_local_preparation_seconds": 2.1937961476651253,
+      "min_local_preparation_seconds": 2.0986769539958914,
+      "max_local_preparation_seconds": 2.3798132200026885,
+      "mean_S_online_seconds": 2.175625033666923,
+      "mean_R_online_seconds": 2.1759888073332454,
+      "mean_S_preparation_seconds": 2.0994203733304553,
+      "mean_R_preparation_seconds": 2.18386402399968,
+      "mean_S_online_MB": 6.083126,
+      "mean_R_online_MB": 1.4273799999999999,
+      "mean_readiness_sync_seconds": 0.15837540133361472,
+      "mean_online_MB": 7.510506,
+      "mean_readiness_MB": 3.4e-05
+    },
+    {
+      "network": "WAN200",
+      "N_per_party": 262144,
+      "kind": "mixed",
+      "u_per_party": 64,
+      "deletions_per_party": 32,
+      "insertions_per_party": 32,
+      "touched_buckets_per_party": 64,
+      "samples": 3,
+      "target_days": [
+        71,
+        89,
+        107
+      ],
+      "samples_elapsed_seconds": [
+        8.56622918100038,
+        8.499468433001311,
+        8.65682597400155
+      ],
+      "mean_elapsed_seconds": 8.574174529334414,
+      "min_elapsed_seconds": 8.499468433001311,
+      "max_elapsed_seconds": 8.65682597400155,
+      "samples_total_MB": [
+        15.015337,
+        15.015419,
+        15.015424
+      ],
+      "mean_total_MB": 15.015393333333334,
+      "mean_S_seconds": 8.57409810066747,
+      "mean_R_seconds": 8.574174529334414,
+      "mean_S_sent_MB": 12.165934666666667,
+      "mean_R_sent_MB": 2.8494586666666666,
+      "samples_online_seconds": [
+        4.17018526600441,
+        4.227046478001284,
+        4.197835852006392
+      ],
+      "mean_online_seconds": 4.198355865337362,
+      "min_online_seconds": 4.17018526600441,
+      "max_online_seconds": 4.227046478001284,
+      "samples_local_preparation_seconds": [
+        4.315197078001802,
+        4.191782185996999,
+        4.377924114000052
+      ],
+      "mean_local_preparation_seconds": 4.294967792666284,
+      "min_local_preparation_seconds": 4.191782185996999,
+      "max_local_preparation_seconds": 4.377924114000052,
+      "mean_S_online_seconds": 4.198076045999187,
+      "mean_R_online_seconds": 4.198355865337362,
+      "mean_S_preparation_seconds": 4.294967792666284,
+      "mean_R_preparation_seconds": 4.270187431667485,
+      "mean_S_online_MB": 12.165917666666667,
+      "mean_R_online_MB": 2.849441666666667,
+      "mean_readiness_sync_seconds": 0.10563123232956666,
+      "mean_online_MB": 15.015359333333333,
+      "mean_readiness_MB": 3.4e-05
+    }
+  ],
+  "source_sha256": {
+    "channel.py": "ef920f0a3e151159a1a6452abdcace461fd7f825ffd4ab51cca5d057699645e1",
+    "crypto.py": "6df2a61c04c5af24e1a95acd3aa32009ba3e70cd1b8d9802e428cf1dda3d44ef",
+    "experiment.py": "21a0ca12209ca691e4027e0bdcfea948650b100035d09fa8de00121b8947e6e2",
+    "network.py": "30b8afcb827f5c38dc0f09c39f73ff40183bea1b2b215eaa41020fbb52581668",
+    "paperbench.py": "0b875c5fbc5c981054442ff68efa4196eedd10ff4cf42d4afc531a9ffadb15f0",
+    "parallel.py": "f0f77ca1ef863fdc0ddb9fdb6d8a052ba395609b6c5a26da308395e431ac4e7d",
+    "private.py": "8fbe2506abe861d68c185a84896a37da630fcd41d299d00ad8f5f7fcf138b4ea",
+    "randomizers.py": "991a1f495ed89ae7fec375a11b2d01cb5a739142076ff267e2ee593ee5a873f9",
+    "role.py": "f786cbeda9d7ceb1ab8d81c69b2572ae1c3fe35781cdfba831e6489ed0f703d9",
+    "rr22.py": "1401ad16402f4ade91e1b8ecc6f7061410a69f6bc3c3d1ca77d170b6eab9b3fc",
+    "__init__.py": "e057a2b057900e7535b469eba041f4d1a7668a21852e47ac3d03418540589816"
+  },
+  "runner_sha256": "b0bcd0711b99a1e63331cc74dcd1e0582b8b3057d5c61b8a4c77954bcf7a563e",
+  "controlled_workload": "Same seed-adaptive selected updates across sizes/profiles; candidates committed before the single seed. Touched counts u and owner overlap u/2. Not unbiased random routing.",
+  "statistics": "Mean of three within-session target rounds; per-round max owner elapsed; sum sent bytes. Inverses excluded from target means, exact outputs audited.",
+  "pure_CPU_time_measured": false,
+  "offline_update_preparation": true,
+  "reuse_network_session": true,
+  "bootstrap_profile_reset_per_size": false,
+  "bootstrap_bookkeeping_note": "Legacy resident runner retained the previous final WAN profile during later initializations, despite a LAN config label. Effective bootstrap profiles are inferred and explicitly recorded; update profiles are independently reset/probed and their measurements are unchanged. Published runner now resets/probes before every initialization."
+}

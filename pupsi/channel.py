@@ -48,8 +48,16 @@ class Channel:
         self.received = 0
 
     def send(self, obj):
+        self.send_prepared(self.prepare_frame(obj))
+
+    @staticmethod
+    def prepare_frame(obj):
         data = json.dumps(encode_wire(obj), default=binary, separators=(',', ':')).encode()
-        frame = struct.pack('!Q', len(data)) + data
+        return struct.pack('!Q', len(data)) + data
+
+    def send_prepared(self, frame):
+        if not isinstance(frame, bytes) or len(frame) < 8 or struct.unpack('!Q', frame[:8])[0] != len(frame)-8:
+            raise ValueError('invalid prepared wire frame')
         self.sock.sendall(frame)
         self.sent += len(frame)
 

@@ -1,0 +1,9 @@
+{
+  "base_native_image_id": "sha256:3982ce462dc1b2a38f5ce8013cd5034e6848a9985d55cabe8928155dc65ff02b",
+  "current_checked_image_id": "sha256:2c1abd3d95c2133e3d9a37bfb68554a011fe5fd2d249d2158e4368848b52abf7",
+  "protocol_source_mounted_read_only": true,
+  "docker_cpu_count": 16,
+  "docker_memory_bytes": 8185794560,
+  "architecture": "x86_64",
+  "os_type": "linux"
+}

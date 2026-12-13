@@ -11,6 +11,14 @@
       "scope": "One real partition, readable fixture, five element-level states; not a performance benchmark."
     },
     {
+      "id": "active-cache-20261213",
+      "status": "controlled_online_pilot",
+      "report": "examples/active-cache-20261213/comparison.md",
+      "data": "examples/active-cache-20261213/analysis.json",
+      "canonical_json_sha256": "6ed17a18dbf62c408edd5908d956e600e2e72cf70c332035fb20285406af5466",
+      "scope": "Genuine full-set RR22 at N=2^18/20/22; only 192 queried caches per owner, u=16/32/64 insertion/deletion/mixed, LAN/WAN, 111 full fingerprints audited; one sample/cell, no full-cache or 16-process claim."
+    },
+    {
       "id": "latest-network-20261212",
       "status": "primary_performance",
       "report": "examples/latest-network-20261212/report.md",
@@ -25,6 +33,14 @@
       "data": "examples/local18-network-20261212/network-comparison.json",
       "canonical_json_sha256": "9f3c7ad8a6da94fc30b2384cb555dced7bf35c02b5dd950bdf68daa537798e4f",
       "scope": "LAN/WAN200 actual local N=262144, 62 exact states; ideal global 2^22 projections kept separate."
+    },
+    {
+      "id": "prepared-updates-20261212",
+      "status": "primary_prepared_update_performance",
+      "report": "examples/prepared-updates-20261212/report.md",
+      "data": "examples/prepared-updates-20261212/analysis.json",
+      "canonical_json_sha256": "7fe56cfddf1f937dbfc4a06b87d47371fe68cf124b0a898cee5fd4586350956c",
+      "scope": "Actual prepared online updates u=16/32/64, insertion/deletion/mixed, N=2^14/16/18, LAN/WAN; 327 exact states; preparation/online/full separately measured."
     },
     {
       "id": "single-eval-optimization-20261212",

@@ -11,8 +11,10 @@ creating another copy of every timing table.
 | Dataset | Status | Readable report | Primary data |
 |---|---|---|---|
 | Single-partition demo | Primary correctness example | [Inputs/outputs and screenshots](../examples/single-partition-demo/README.md) | [result.json](../examples/single-partition-demo/result.json) |
+| Full-input active-cache updates | Controlled online pilot; one sample/cell | [Cross-size online comparison](../examples/active-cache-20261213/comparison.md) | [analysis.json](../examples/active-cache-20261213/analysis.json) |
 | Latest LAN/WAN partitions | Primary performance evidence | [Full stage and update report](../examples/latest-network-20261212/report.md) | [network-comparison.json](../examples/latest-network-20261212/network-comparison.json) |
 | Additional local 2^18 LAN/WAN partitions | Primary performance supplement | [Large-partition report](../examples/local18-network-20261212/report.md) | [network-comparison.json](../examples/local18-network-20261212/network-comparison.json) |
+| Prepared 16/32/64-element updates | Prepared-update performance evidence | [Separate local/online/full costs](../examples/prepared-updates-20261212/report.md) | [analysis.json](../examples/prepared-updates-20261212/analysis.json) |
 | Single-process algorithm comparison | Historical before/after comparison | [Original report](../examples/single-eval-optimization-20261212/report.md) | [comparison.json](../examples/single-eval-optimization-20261212/comparison.json) |
 | Full native RR22 reruns | Historical direct comparison | [Original comparison](../examples/small-updates-vs-rr22-20261211/rr22-comparison.md) | [rr22-comparison.json](../examples/small-updates-vs-rr22-20261211/rr22-comparison.json) |
 
@@ -66,6 +68,30 @@ output. The original suite records 124 exact raw-output checks, and the
 additional local 2^18 suite records 62. These are run-time claims with
 saved validation/logs; the repository checker does not recreate omitted data.
 
+## Prepared-update profile
+
+The [prepared-update report](../examples/prepared-updates-20261212/report.md)
+uses the explicitly different [known-update preparation model](PREPARED_UPDATES.md).
+It records real local preparation, readiness coordination, online work and full
+rounds. It does not relabel the earlier full-round numbers as online-only results.
+Its `measured_updates` array has 54 cells: two networks, three initial sizes,
+three update types and three update budgets, each with three target samples.
+Every target is followed by a real inverse. Three real initial states plus
+162 target states and 162 inverse states give 327 exact raw-output checks.
+
+The initial caches are built once per size and remain resident across both
+network phases; OT state continues normally. There is no second-network initial
+PSI measurement in this suite. Each per-round preparation bundle is fresh and
+consumed once. Synthetic example JSONs show actual polynomial coefficients,
+encrypted coefficients and public moduli; their roots are checked independently.
+The examples contain no private key, matching masks or OT tapes. They can be
+viewed repeatedly but are not replayed to manufacture fresh performance samples.
+
+Compact summaries, public examples and figures are committed; the complete large
+intersection arrays and per-role histories remain in ignored raw results/export
+packages. The repository checker rechecks all 327 compact states/statistics and
+the public example roots, not those omitted full intersection arrays.
+
 ## Units and timing boundaries
 
 - N and u are per party; u is deletions plus insertions. Both-party changes
@@ -104,6 +130,8 @@ from the runtime image. No host Python installation is needed. The checker:
    the actual raw R IDs/outputs, source/input provenance, caches and screenshots.
 3. Checks all 186 compact network summary states, case means, profile/source
    consistency and the arithmetic of the ideal projection tables.
+4. Checks 327 prepared-update compact states, target statistics, timing/traffic
+   scope, network schedule and synthetic polynomial roots.
 
 Its output deliberately reports `large_run_raw_intersections_rechecked=false`.
 That means omitted large raw arrays were not revalidated by this command; it
@@ -129,5 +157,34 @@ replacing its main entry; do not mix different configurations in one table.
 Keep failed/partial runs separately and label them. Do not hide failures,
 reselect a convenient hash seed or fill unmeasured rows with projected values.
 Full large raw exports can remain outside the main tree; disclose their absence.
-The current five-dataset index keeps current evidence and useful comparisons
+The catalog keeps current evidence and useful comparisons
 without committing temporary scripts, duplicate source trees or container files.
+
+## Full-input active-cache pilot
+
+[The cross-size table](../examples/active-cache-20261213/comparison.md) uses
+genuine RR22 inputs of N=2^18/20/22 per party. Only the 192 actually queried
+bucket caches are constructed/encrypted. This is not a complete-cache memory or
+initialization measurement. Updates use u=16/32/64, delta=100 and equal affected
+bucket/overlap counts across N, with local preparation and readiness outside
+online timing. Communication is actual bidirectional sent bytes, including
+precomputed coefficients when transmitted online.
+
+| File | Meaning |
+|---|---|
+| `comparison.md` | Side-by-side online time across N; one communication range table |
+| `report.md`, `initial-RR22.json` | Full per-cell table and actual initial RR22 wrapper/core time and bytes |
+| `online-updates.csv`, `analysis.json` | Per-party/combined online elapsed, measured bytes and separate local preparation |
+| `N*/config.json`, `N*/summary.json`, `N*/*-metrics.json` | Coverage, real RR22 input sizes, receiver full-output fingerprints, clocks/bytes and source hashes |
+| `N*-coverage.json`, `N*-bootstrap-network.json` | Controlled affected buckets and actual initial network probes |
+| `progress.json` | Hashes of all six original full input files; those large raw files remain local |
+| `validation.json` | Separate raw audit: 111 full-intersection fingerprints, six input hashes, global capacity and 81 sample roots |
+| `measured-source.zip`, `source-archive.json` | Exact measurement-time Python source and its checksum |
+| `publication-provenance.json` | Subsequent harness-only memoization/note clarification and current-source test scope |
+
+Every cell has one within-session sample. No confidence interval or exact
+N-independence is established. The independent raw audit reconstructs every
+complete intersection; the routine repository checker verifies the curated
+records and does not re-read the omitted large inputs. Use the
+[Docker experiment guide](ACTIVE_PARTITION_EXPERIMENT.md) and
+[recorded-source rebuild guide](RECORDED_SOURCE.md) for reproduction.

@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 
 from .channel import Channel, connect, listener
-from .crypto import (Q, PublicKey, SecretKey, bucket, check_parameters, encode,
+from .crypto import (Q, PublicKey, SecretKey, bucket, bucket_from_encoding, check_parameters, encode,
                      encrypted_convolution, evaluate, polynomial)
 from .private import OT, evaluate_equality, garble_equality
 from .parallel import LocalWorkers
@@ -26,17 +26,35 @@ class Owner:
             raise ValueError('duplicate initial input')
         self.polys, self.cache = {}, {}
         self.components = {}
+        self.preparation_token = object()
 
     def initial_buckets(self):
-        self.buckets = {j: set() for j in range(self.config['m'])}
+        active = self.config.get('benchmark_active_buckets')
+        if active is not None:
+            if (self.config.get('initial_psi') != 'rr22' or
+                    self.config.get('preset_initial_state', False) or
+                    not self.config.get('initial_cache_offline', False)):
+                raise ValueError('reduced-cache benchmark requires real RR22 and offline initial caches')
+            if (not active or active != sorted(set(active)) or
+                    any(type(j) is not int or not 0 <= j < self.config['m'] for j in active)):
+                raise ValueError('invalid public active bucket coverage')
+        self.buckets = {j: set() for j in (active if active is not None else range(self.config['m']))}
         self.encoding_to_element = {}
         for x in self.elements:
             a = encode(x, self.config)
+            j = bucket_from_encoding(a, self.config)
+            if active is not None and j not in self.buckets:
+                continue
             if a in self.encoding_to_element:
                 raise ValueError('encoding collision detected')
             self.encoding_to_element[a] = x
-            self.buckets[bucket(x, self.config)].add(x)
+            self.buckets[j].add(x)
         self.check_state()
+
+    def require_active(self, indices):
+        active = self.config.get('benchmark_active_buckets')
+        if active is not None and any(j not in self.buckets for j in indices):
+            raise ValueError('benchmark attempted to access an unmaterialized bucket')
 
     def component(self, name, start):
         self.components[name] = self.components.get(name, 0.0) + time.perf_counter() - start
@@ -54,12 +72,18 @@ class Owner:
         for x in plus:
             plus_by_bucket.setdefault(bucket(x, self.config), set()).add(x)
         indices = sorted({bucket(x, self.config) for x in minus} | plus_by_bucket.keys())
+        self.require_active(indices)
         contents = {j: (self.buckets[j] - minus - base_minus) |
                        plus_by_bucket.get(j, set()) for j in indices}
         polys = {j: polynomial(contents[j], self.role, self.config) for j in indices}
         ciphertexts = {j: self.workers.encrypt_async(self.sk.pk, polys[j], sk=self.sk) for j in indices}
         return {'minus': minus, 'plus': plus, 'contents': contents, 'polys': polys,
-                'pending': ciphertexts, 'entries': None}
+                'pending': ciphertexts, 'entries': None, 'consumed': False,
+                'owner_token': self.preparation_token, 'public_modulus': self.sk.pk.n,
+                'before': {j:self.buckets[j]-base_minus for j in indices},
+                'plus_by_bucket':plus_by_bucket,
+                'minus_encoding':{x:encode(x,self.config) for x in minus},
+                'plus_encoding':{x:encode(x,self.config) for x in plus}}
 
     @staticmethod
     def finish_preparation(prepared):
@@ -76,19 +100,24 @@ class Owner:
             prepared = self.prepare_refresh(minus, plus)
         if prepared['minus'] != minus or prepared['plus'] != plus:
             raise ValueError('prepared refresh batch mismatch')
+        if prepared['consumed'] or prepared['owner_token'] is not self.preparation_token or prepared['public_modulus'] != self.sk.pk.n:
+            raise ValueError('prepared refresh already consumed or belongs to another owner/key')
         indices = sorted(prepared['polys'])
+        if any(self.buckets[j] != prepared['before'][j] for j in indices):
+            raise ValueError('stale prepared bucket snapshot')
+        if self.config.get('offline_update_preparation',False) and (prepared['entries'] is None or 'wire_frame' not in prepared):
+            raise ValueError('update coefficients were not fully prepared before online phase')
+        prepared['consumed'] = True
         self.elements.difference_update(minus)
         self.elements.update(plus)
         for x in minus:
-            del self.encoding_to_element[encode(x, self.config)]
+            del self.encoding_to_element[prepared['minus_encoding'][x]]
         for x in plus:
-            a = encode(x, self.config)
+            a = prepared['plus_encoding'][x]
             if a in self.encoding_to_element:
                 raise ValueError('encoding collision detected')
             self.encoding_to_element[a] = x
-        plus_by_bucket = {}
-        for x in plus:
-            plus_by_bucket.setdefault(bucket(x, self.config), set()).add(x)
+        plus_by_bucket = prepared['plus_by_bucket']
         for j in indices:
             self.buckets[j] -= minus
             self.buckets[j] |= plus_by_bucket.get(j, set())
@@ -101,7 +130,8 @@ class Owner:
         self.components['refreshed_buckets'] = self.components.get('refreshed_buckets', 0) + len(indices)
         if send:
             # Publication order and fixed-length ciphertext vectors unchanged.
-            self.peer.send(prepared['entries'])
+            if 'wire_frame' in prepared:self.peer.send_prepared(prepared['wire_frame'])
+            else:self.peer.send(prepared['entries'])
         return prepared['entries']
 
     def receive_refresh(self):
@@ -110,6 +140,7 @@ class Owner:
         for j, ciphertexts in entries:
             if not previous < j < self.config['m'] or len(ciphertexts) != self.config['delta'] + 1:
                 raise ValueError('invalid refresh shape')
+            self.require_active([j])
             self.cache[j] = ciphertexts
             previous = j
 
@@ -118,7 +149,10 @@ class Owner:
         secrets.SystemRandom().shuffle(candidates)
         alpha = [encode(x, self.config) for x in candidates]
         masks = [secrets.randbelow(self.other_pk.n - self.tmax) for _ in alpha]
-        return candidates, alpha, masks, self.workers.encrypt_async(self.other_pk, masks)
+        indices = [bucket_from_encoding(a, self.config) for a in alpha]
+        self.require_active(indices)
+        return (candidates, alpha, masks, self.workers.encrypt_async(self.other_pk, masks),
+                indices, [s % Q for s in masks])
 
     def match(self, owner, candidates, tag):
         """The peer holding the candidates does encrypted evaluation locally."""
@@ -127,16 +161,18 @@ class Owner:
         if self.role != owner:
             material = self.prepared_match_material.pop(tag, None)
             if material is None:
-                candidates, alpha, masks, encrypted_masks = self.prepare_match_material(candidates)
+                if self.config.get('offline_update_preparation',False):
+                    raise ValueError('match material was not prepared before online phase')
+                candidates, alpha, masks, encrypted_masks, indices, residues = self.prepare_match_material(candidates)
                 encrypted_masks = encrypted_masks.result()
             else:
-                candidates, alpha, masks, encrypted_masks = material
+                candidates, alpha, masks, encrypted_masks, indices, residues = material
+            self.require_active(indices)
             encrypted = self.workers.evaluate_and_mask(
-                self.other_pk, [self.cache[bucket(x, self.config)] for x in candidates],
+                self.other_pk, [self.cache[j] for j in indices],
                 alpha, masks, Q, encrypted_masks=encrypted_masks)
             self.component('encrypted_evaluation_and_mask_seconds', start)
             self.peer.send(encrypted)
-            residues = [s % Q for s in masks]
         else:
             encrypted = self.peer.recv()
             start = time.perf_counter()
@@ -184,6 +220,12 @@ class Owner:
 
     def run(self):
         role, config = self.role, self.config
+        offline_updates=config.get('offline_update_preparation',False)
+        if offline_updates and not config.get('precompute_updates',False):
+            raise ValueError('offline update boundary requires local preparation enabled')
+        schedule=config.get('benchmark_update_networks')
+        if schedule is not None and (len(schedule)!=config['days'] or any(n not in ('LAN','WAN200') for n in schedule)):
+            raise ValueError('invalid public benchmark network schedule')
         if role == 'S':
             server = listener(config['peer_port'])
             self.peer = Channel(server.accept()[0])
@@ -200,6 +242,7 @@ class Owner:
         self.peer.barrier(role)
         start, sent0 = time.perf_counter(), self.peer.sent + (cloud.sent if cloud is not None else 0)
         self.initial_buckets()
+        cache_indices = sorted(self.buckets)
         phase_start = time.perf_counter()
         self.sk = SecretKey(config['paillier_bits'], experimental_legacy=config.get('experimental_legacy_paillier', False))
         self.component('key_generation_seconds', phase_start)
@@ -227,9 +270,9 @@ class Owner:
                 raise ValueError('offline cache boundary requires real RR22 initialization')
             offline_entries={}
             batch=2*config.get('workers',1)
-            for first in range(0,config['m'],batch):
+            for first in range(0,len(cache_indices),batch):
                 pending={j:self.workers.initial_bucket_async(self.buckets[j],role,config)
-                         for j in range(first,min(first+batch,config['m']))}
+                         for j in cache_indices[first:first+batch]}
                 for j,job in pending.items():
                     value=job.result()[0]
                     self.polys[j]=value['coefficients']
@@ -247,15 +290,16 @@ class Owner:
             self.component('rr22_total_wall_seconds', phase_start)
         if preset or rr22:
             # Valid-state benchmark, NOT execution of the cloud PSI at d=0.
-            # Every peer cache bucket is genuinely encrypted and exchanged.
+            # The normal path exchanges all buckets. The explicitly public
+            # reduced-cache benchmark exchanges only its declared active region.
             phase_start = time.perf_counter()
             batch = 2*config.get('workers',1) if config.get('parallel_initial_buckets',False) else 8
             if offline_entries is not None:
                 # Prepared ciphertexts need no arithmetic scheduling. Amortize
                 # network round trips independently of the arithmetic pool size.
                 batch = config.get('initial_cache_batch', batch)
-            for first in range(0, config['m'], batch):
-                indices = list(range(first, min(first + batch, config['m'])))
+            for first in range(0, len(cache_indices), batch):
+                indices = cache_indices[first:first+batch]
                 if offline_entries is not None:
                     entries=[[j,offline_entries[j]] for j in indices]
                 elif config.get('parallel_initial_buckets',False):
@@ -278,9 +322,9 @@ class Owner:
                 else:
                     self.receive_refresh()
                     self.peer.send(entries)
-                if (first // batch) % 8 == 0 or first + batch >= config['m']:
-                    print(f'CACHE {role}: {min(first+batch, config["m"])}/{config["m"]} buckets', flush=True)
-            if len(self.cache) != config['m']:
+                if (first // batch) % 8 == 0 or first + batch >= len(cache_indices):
+                    print(f'CACHE {role}: {min(first+batch, len(cache_indices))}/{len(cache_indices)} materialized buckets (global m={config["m"]})', flush=True)
+            if set(self.cache) != set(cache_indices):
                 raise ValueError('incomplete peer coefficient cache')
             self.component('preset_cache_preparation_seconds' if preset else 'rr22_cache_preparation_seconds', phase_start)
             if preset:
@@ -325,6 +369,22 @@ class Owner:
         if cloud is not None:
             cloud.sock.close()
         for day, change in enumerate(self.inputs['updates'], 1):
+            network_control_seconds=network_control_sent=0;network_change_evidence=None
+            round_network=schedule[day-1] if schedule is not None else config.get('network')
+            if schedule is not None and (day==1 or schedule[day-1]!=schedule[day-2]):
+                # Public experimental environment setup, outside both local and
+                # online protocol clocks. OT state is NOT reset at this boundary.
+                control_start=time.perf_counter();control_sent0=self.peer.sent
+                self.peer.barrier(role)
+                if role=='S':
+                    import subprocess
+                    from .network import PROFILES,probe
+                    delay,rate,_,_=PROFILES[round_network]
+                    subprocess.run(['tc','qdisc','change','dev','lo','root','netem','delay',delay,'rate',rate,'limit','100000'],check=True)
+                    network_change_evidence=probe(round_network)
+                self.peer.barrier(role)
+                network_control_seconds=time.perf_counter()-control_start
+                network_control_sent=self.peer.sent-control_sent0
             self.peer.barrier(role)
             start, sent0 = time.perf_counter(), self.peer.sent
             self.components = {}
@@ -364,16 +424,24 @@ class Owner:
                 if role == 'R' and pipeline:
                     prepared_last = self.prepare_refresh(set(), plus, base_minus=minus)
                 self.finish_preparation(prepared_first)
-                if prepared_last is not None and not pipeline:
+                if prepared_last is not None and (not pipeline or offline_updates):
                     self.finish_preparation(prepared_last)
                 for tag, material in self.prepared_match_material.items():
-                    candidates, alpha, masks, pending = material
-                    self.prepared_match_material[tag] = candidates, alpha, masks, pending.result()
+                    candidates, alpha, masks, pending, indices, residues = material
+                    self.prepared_match_material[tag] = candidates, alpha, masks, pending.result(), indices, residues
+                if offline_updates:
+                    for prepared in (prepared_first,prepared_last):
+                        if prepared is not None:
+                            prepared['wire_frame']=Channel.prepare_frame(prepared['entries'])
                 preparation_seconds = time.perf_counter() - phase_start
                 self.components['refresh_preparation_seconds'] = preparation_seconds
                 # No new network barrier: proceed as soon as this owner's
                 # preparation is ready; ordinary protocol receives await data.
+            local_ready=time.perf_counter()
+            ready_sent0=self.peer.sent
+            if offline_updates:self.peer.barrier(role)
             online_start = time.perf_counter()
+            online_sent0=self.peer.sent
             deferred_insertion_seconds = 0.0
             # Publish R deletion, S combined, then R insertion in paper order.
             if role == 'R':
@@ -404,6 +472,29 @@ class Owner:
                           randomizer_precompute_seconds=offline_seconds,
                           local_precompute_seconds=preparation_seconds,
                           precompute_sync_seconds=preparation_sync_seconds)
+            if offline_updates:
+                record.update(local_update_preparation_seconds=local_ready-start,
+                    update_readiness_sync_seconds=online_start-local_ready,
+                    update_readiness_sent_bytes=online_sent0-ready_sent0,
+                    online_only_seconds=end-online_start,
+                    online_only_sent_bytes=self.peer.sent-online_sent0,
+                    fully_prepared_update_buckets=sum(len(p['polys']) for p in (prepared_first,prepared_last) if p is not None))
+                if day==1:
+                    examples=[]
+                    for p in (prepared_first,prepared_last):
+                        if p is not None and p['entries']:
+                            j,ciphertexts=p['entries'][0]
+                            examples.append({'bucket':j,'contents':sorted(p['contents'][j]),
+                                'polynomial_coefficients':p['polys'][j],
+                                'encrypted_coefficients':ciphertexts})
+                    record['prepared_update_example']={'synthetic_fixture_only':True,
+                        'public_modulus':self.sk.pk.n,'examples':examples,
+                        'note':'One owner-local prepared bucket for illustration. No secret key, mask values or OT tapes. Fresh bundles are consumed once per update.'}
+            if schedule is not None:
+                record.update(update_network_profile=round_network,
+                    benchmark_network_control_seconds=network_control_seconds,
+                    benchmark_network_control_sent_bytes=network_control_sent)
+                if network_change_evidence is not None:record['benchmark_network_evidence']=network_change_evidence
             records.append(record)
         self.peer.sock.close()
         self.workers.close()
@@ -418,7 +509,15 @@ class Owner:
                   'inline_decryption_count': self.workers.inline_decryptions,
                   'peer_cache_bucket_count': len(self.cache)}
         if self.role == 'R':
-            record['intersection'] = sorted(output)
+            if self.config.get('benchmark_compact_outputs', False):
+                from .evidence import intersection_fingerprint
+                record['intersection_fingerprint'] = intersection_fingerprint(output)
+            else:
+                record['intersection'] = sorted(output)
+        if self.config.get('benchmark_active_buckets') is not None:
+            record['cache_scope'] = {'mode': 'reduced-active-cache-benchmark',
+                'global_bucket_count': self.config['m'], 'materialized_bucket_count': len(self.buckets),
+                'unmaterialized_buckets_queryable': False, 'inactive_cache_work_executed': False}
         record['output_materialization_seconds_outside_update'] = time.perf_counter() - recording_start
         if day == 0 and hasattr(self, 'rr22_stats'):
             record['rr22'] = dict(self.rr22_stats)

@@ -2,8 +2,12 @@
 
 PUPSI maintains the intersection of two different private sets as both parties
 insert/delete elements. Only the designated receiver R obtains the intersection.
-The current implementation uses native RR22 for the initial O0, exchanges
+The default implementation uses native RR22 for the initial O0, exchanges
 complete encrypted bucket caches, then updates only affected representations.
+The explicit [active-cache benchmark](docs/ACTIVE_PARTITION_EXPERIMENT.md)
+keeps real full-set RR22 while preparing only buckets queried by its controlled
+updates. Initial and current-update local preparation are reported separately
+from online interaction.
 
 ## Visual overview
 
@@ -40,7 +44,9 @@ linked steps, protocol dependencies and the measured/projected distinction.
 | Change a supported parameter | [Configuration reference](docs/CONFIGURATION.md) |
 | Run LAN/WAN measurements | [Experiment commands](docs/EXPERIMENT_GUIDE.md) |
 | Find data files and interpret the numbers | [Data guide](docs/RESULTS.md) and [catalog](examples/catalog.json) |
+| Compare online updates at real N = 2^18, 2^20 and 2^22 | [Controlled active-cache pilot](examples/active-cache-20261213/comparison.md) |
 | Understand accounting and the ideal sixteen-partition model | [Experiment plan](docs/EXPERIMENT_PLAN.md) |
+| Understand full-set RR22 with updates restricted to partition 0 | [Active-partition experiment scope](docs/ACTIVE_PARTITION_EXPERIMENT.md) |
 
 ## Quickstart: one real partition
 
@@ -96,12 +102,24 @@ that update. State is reused within-session. The ideal sixteen-partition
 model uses the maximum relevant local case mean and sums assumed traffic;
 it is not a measured sixteen-instance execution. Times include communication.
 
+The optional [prepared-update profile](docs/PREPARED_UPDATES.md) assumes the next
+batch is known before interaction: both owners finish local preparation first,
+then separately measure online work after a readiness barrier. Full-round costs
+remain recorded. It can reuse one live initialization for LAN/WAN update phases.
+
 ## Data and source layout
 
+- [Controlled large-input online pilot](examples/active-cache-20261213/comparison.md):
+  genuine RR22 at N=2^18/20/22, only 192 queried caches per owner prepared;
+  u=16/32/64 insertion/deletion/mixed, LAN/WAN, 111 full fingerprints audited.
+  One sample per cell; full-cache residency and sixteen-process throughput are outside its scope.
 - [Latest LAN/WAN report](examples/latest-network-20261212/report.md): actual
   local N=16,384/65,536; measured and ideal projected sections are separate.
 - [Additional local 2^18 LAN/WAN report](examples/local18-network-20261212/report.md):
   actual local N=262,144; completes the local reference for ideal global 2^22.
+- [Prepared 16/32/64-element updates](examples/prepared-updates-20261212/report.md):
+  actual insertion/deletion/mixed experiments; local preparation, online work
+  and full rounds separately measured, with reusable synthetic examples.
 - [Example index](examples/README.md): the current demo, latest network data
   and two useful historical comparisons, with original configurations intact.
 - `pupsi/`: protocol and independent harness; `native/`: pinned RR22 bridge/source;
@@ -122,7 +140,8 @@ The measured Paillier1024 setting is a legacy performance profile, not
 128-bit computational-security evidence. The custom research backend assumes
 semi-honest parties/authenticated channels; local TCP is not authenticated
 remote deployment. Passing tests is not a privacy proof. No actual global
-sixteen-partition or 2^22 performance run is claimed.
+sixteen-partition execution is claimed. The active-cache pilot uses real full
+inputs through 2^22 while omitting unqueried cache preparation and storage.
 
 Python/native dependency pins are in `requirements.txt` and
 [native/rr22/manifest.json](native/rr22/manifest.json). Third-party licenses

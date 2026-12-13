@@ -1,0 +1,380 @@
+{
+  "active_buckets": [
+    2704,
+    4753,
+    5602,
+    6907,
+    9883,
+    11671,
+    16802,
+    23644,
+    24094,
+    24488,
+    27153,
+    27594,
+    27792,
+    31595,
+    32320,
+    32762,
+    37520,
+    38972,
+    40269,
+    41261,
+    41777,
+    43929,
+    45433,
+    46871,
+    48331,
+    49448,
+    49715,
+    51730,
+    52276,
+    52317,
+    55465,
+    57433,
+    57486,
+    59485,
+    60572,
+    72499,
+    73724,
+    76475,
+    79329,
+    79584,
+    80458,
+    82463,
+    86359,
+    88704,
+    90339,
+    93108,
+    93365,
+    99229,
+    100214,
+    103011,
+    106120,
+    108724,
+    108743,
+    109402,
+    109618,
+    111958,
+    114516,
+    118531,
+    118783,
+    118993,
+    119739,
+    119811,
+    122194,
+    125176,
+    125276,
+    126140,
+    127344,
+    127455,
+    128325,
+    129224,
+    130731,
+    131913,
+    133325,
+    136629,
+    136721,
+    139829,
+    139955,
+    141198,
+    141503,
+    141613,
+    143265,
+    145389,
+    150497,
+    151659,
+    151837,
+    153159,
+    157370,
+    159897,
+    160855,
+    162144,
+    163821,
+    163896,
+    165836,
+    168669,
+    168861,
+    169420,
+    169496,
+    175909,
+    176786,
+    176971,
+    179055,
+    180438,
+    181181,
+    181840,
+    183090,
+    183998,
+    186639,
+    187003,
+    188362,
+    188633,
+    191165,
+    193860,
+    193952,
+    197443,
+    198231,
+    200058,
+    201358,
+    202818,
+    204619,
+    205431,
+    205743,
+    206577,
+    207250,
+    213570,
+    215450,
+    216533,
+    219329,
+    220544,
+    223784,
+    226628,
+    228518,
+    229006,
+    229481,
+    231791,
+    232039,
+    232047,
+    233473,
+    234645,
+    236274,
+    237154,
+    242238,
+    242361,
+    243281,
+    244856,
+    249989,
+    251694,
+    253196,
+    258633,
+    259145,
+    260214,
+    263413,
+    264000,
+    264298,
+    265398,
+    266282,
+    267718,
+    271018,
+    272839,
+    273344,
+    275761,
+    277010,
+    277730,
+    279524,
+    282009,
+    282881,
+    286703,
+    287603,
+    289325,
+    289444,
+    295432,
+    299941,
+    300767,
+    301607,
+    301813,
+    301893,
+    302763,
+    302899,
+    303214,
+    309297,
+    309548,
+    309964,
+    313766,
+    314209,
+    316507,
+    321918,
+    324219,
+    324425,
+    328749,
+    330448,
+    331222,
+    332805,
+    335098
+  ],
+  "global_m": 335549,
+  "checks": [
+    {
+      "state": 1,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 2,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 3,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 4,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 5,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 6,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 7,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 8,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 9,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 10,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 11,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 12,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 13,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 14,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 15,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 16,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 17,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 18,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 19,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 20,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 21,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 22,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 23,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 24,
+      "touched_buckets_per_party": 16,
+      "overlapping_touched_buckets": 8
+    },
+    {
+      "state": 25,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 26,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 27,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 28,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 29,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 30,
+      "touched_buckets_per_party": 32,
+      "overlapping_touched_buckets": 16
+    },
+    {
+      "state": 31,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 32,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 33,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 34,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 35,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    },
+    {
+      "state": 36,
+      "touched_buckets_per_party": 64,
+      "overlapping_touched_buckets": 32
+    }
+  ],
+  "inactive_buckets_never_queried": true
+}

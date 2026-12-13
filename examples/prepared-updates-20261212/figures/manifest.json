@@ -1,0 +1,14 @@
+{
+  "analysis_sha256": "3eb90df0f99268146c5bda70542aea72c7b2bf63d4239567a8c497e166c067e8",
+  "canonical_analysis_json_sha256": "7fe56cfddf1f937dbfc4a06b87d47371fe68cf124b0a898cee5fd4586350956c",
+  "generator_sha256": "8e155309544427419f0a1684ad01aca2f8d4082866d434cc73ff8a277355980f",
+  "files": {
+    "fig_prepared_online_updates.pdf": "ad1e2d7ef90127ac081710ebb24d556be597c8e92ad68efbd33982658c5e9c89",
+    "fig_prepared_online_updates.png": "45b5d1a41260d446f0074011bc840f1bbcf127123e55afadce3c9f3744edc4a2",
+    "fig_update_local_preparation.pdf": "4530f338f7182303a1a8d180c293b8eab4e7b7601e96d3a0e766bf8de7a43126",
+    "fig_update_local_preparation.png": "e799704c10841783ea0a52749742d2c85ae28e20ec2ed3c440559f6a64261b82",
+    "fig_update_online_communication.pdf": "da90498483187ca6bf05ad2ac61aaa784cb386e57e677b7b7a9b9bd63ac3af09",
+    "fig_update_online_communication.png": "3fd6d609e7df85cc00d2a11aef75ce23dbfe77edd4a7a5b6ef24fc60f18b329d"
+  },
+  "publication_note": "PNG/PDF selected for this compact tree; previews/SVG and exact raw-analysis file bytes remain local. Canonical analysis hash tolerates Git/OS newline normalization."
+}

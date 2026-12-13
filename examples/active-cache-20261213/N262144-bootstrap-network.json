@@ -1,0 +1,48 @@
+{
+  "profile": "LAN",
+  "target_rtt_ms": 0.2,
+  "target_mbps": 1000,
+  "observed_rtt_ms_median": 0.4499509959714487,
+  "observed_rtt_ms_samples": [
+    0.48783599777380005,
+    0.5381309965741821,
+    0.5835120027768426,
+    0.5284869985189289,
+    0.40143799560610205,
+    0.39905900484882295,
+    0.4283279995433986,
+    0.43883799662580714,
+    0.3440910004428588,
+    0.34369900095043704,
+    0.4610639953170903,
+    0.6149469991214573
+  ],
+  "payload_probe_bytes": 1048576,
+  "payload_probe_seconds": 0.011192809004569426,
+  "effective_payload_mbps_including_startup_and_ack": 749.4640529089149,
+  "tc_qdisc": [
+    {
+      "kind": "netem",
+      "handle": "8035:",
+      "root": true,
+      "refcnt": 2,
+      "options": {
+        "limit": 100000,
+        "delay": {
+          "delay": 9.9e-05,
+          "jitter": 0,
+          "correlation": 0
+        },
+        "rate": {
+          "rate": 125000000,
+          "packetoverhead": 0,
+          "cellsize": 0,
+          "celloverhead": 0
+        },
+        "ecn": false,
+        "gap": 0
+      }
+    }
+  ],
+  "note": "Probe excluded from protocol timing. Effective throughput includes TCP startup and final RTT."
+}

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "full_intersection_fingerprints_rechecked": 111,
+  "complete_initial_inputs_rehashed": 6,
+  "prepared_example_roots_rechecked": 81,
+  "performance_cells": 54,
+  "samples_per_cell": 1,
+  "not_a_full_cache_memory_or_initialization_measurement": true,
+  "public_compact_records_do_not_include_raw_initial_inputs": true
+}

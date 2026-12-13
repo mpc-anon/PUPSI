@@ -100,7 +100,11 @@ def encode(x, config):
 
 
 def bucket(x, config):
-    alpha = encode(x, config)
+    return bucket_from_encoding(encode(x, config), config)
+
+
+def bucket_from_encoding(alpha, config):
+    """Route an already encoded item without repeating its encoding hash."""
     return hash_range(b'PUPSI-h-v1' + bytes.fromhex(config['hash_seed']), alpha.to_bytes(32, 'big'), config['m'])
 
 

@@ -1,0 +1,9 @@
+{
+  "analyzer_sha256": "62e9c20ae87e19e6cf6e4ff65d07d5737e748c83a395920fa2f96d8b070367c5",
+  "plot_generator_sha256": "8e155309544427419f0a1684ad01aca2f8d4082866d434cc73ff8a277355980f",
+  "checker_sha256": "12497849f16661c661294e99baed95f6e210ba5bb6dac41ab08bf52fa974b5fb",
+  "published_runner_sha256": "04bc3c19056dd91172b377d990e5976973ba5e8dcc5f18cee42539f7f90f2b2e",
+  "measured_runner_sha256": "b0bcd0711b99a1e63331cc74dcd1e0582b8b3057d5c61b8a4c77954bcf7a563e",
+  "runner_difference": "Published runner resets/probes bootstrap network per size. Measured runner retained final WAN before later bootstraps. Update phases/measurements unchanged and separately probed.",
+  "hash_scope_note": "These tool hashes describe the December 12 export candidate, prepared before the overnight pause, not the later December 13 Git publication. The original measured source snapshot and original raw suite remain preserved locally. Current optional active-cache code and extracted helper imports do not retroactively change this dataset."
+}

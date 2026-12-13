@@ -27,7 +27,8 @@ PUBLIC_CONFIG_FIELDS = ('security_bits', 'paillier_bits', 'nmax', 'delta', 'm',
                         'experimental_legacy_paillier', 'preset_initial_state', 'computational_security_profile',
                         'bucket_expansion', 'cloud_workers', 'initial_psi',
                         'rr22_binary', 'rr22_port', 'rr22_ssp', 'rr22_threads', 'parallel_initial_buckets', 'initial_cache_offline',
-                        'initial_cache_batch')
+                        'initial_cache_batch', 'offline_update_preparation', 'benchmark_update_networks',
+                        'benchmark_active_buckets', 'benchmark_compact_outputs')
 
 
 def public_role_config(config):
@@ -59,9 +60,22 @@ def scenarios(name):
     raise ValueError(name)
 
 
-def expected_history(s, r):
+def expected_history(s, r, compact=False):
+    from .evidence import intersection_fingerprint
     x, y = set(s['initial']), set(r['initial'])
-    outputs = [sorted(x & y)]
+    touched={v for h in (s,r) for change in h['updates'] for phase in ('minus','plus') for v in change[phase]} if compact else set()
+    cached={}
+    def materialize():
+        if not compact:
+            return sorted(x & y)
+        # Untouched membership is invariant. This signature therefore identifies
+        # the COMPLETE logical input pair, not merely the current intersection.
+        # Cache repeated target/inverse/network states in the harness only.
+        signature=(frozenset(x & touched),frozenset(y & touched))
+        if signature not in cached:
+            cached[signature]=intersection_fingerprint(x & y)
+        return dict(cached[signature])
+    outputs = [materialize()]
     for a, b in zip(s['updates'], r['updates']):
         for current, change in ((x, a), (y, b)):
             minus, plus = set(change['minus']), set(change['plus'])
@@ -69,7 +83,7 @@ def expected_history(s, r):
                 raise ValueError('invalid experiment workload')
             current.difference_update(minus)
             current.update(plus)
-        outputs.append(sorted(x & y))
+        outputs.append(materialize())
     return outputs
 
 
@@ -105,7 +119,10 @@ def synthetic_history(size, update_size, rounds, workload, seed):
 
 
 def execute(directory, s, r, config, timeout=600):
-    expected = expected_history(s, r)
+    compact = config.get('benchmark_compact_outputs', False)
+    if compact and (config.get('preset_initial_state', False) or config.get('initial_psi') != 'rr22'):
+        raise ValueError('compact benchmark evidence requires real RR22, not preset state')
+    expected = expected_history(s, r, compact=compact)
     config['computational_security_profile'] = ('experimental-legacy-not-128-bit-computational-security'
         if config['paillier_bits'] < 3072 else 'reference-3072-or-larger-modulus')
     if config.get('preset_initial_state', False):
@@ -173,10 +190,10 @@ def execute(directory, s, r, config, timeout=600):
         (directory / 'role-launches.json').write_text(json.dumps(launches, indent=2))
         runtime_context.cleanup()
     metrics = {role: json.loads((directory / f'{role}-metrics.json').read_text()) for role in processes}
-    got = [v['intersection'] for v in metrics['R']]
+    got = [v['intersection_fingerprint' if compact else 'intersection'] for v in metrics['R']]
     if got != expected:
         raise AssertionError(f'intersection mismatch: got={got}, expected={expected}')
-    if any('intersection' in v for role in ('S', 'CS') if role in metrics for v in metrics[role]):
+    if any('intersection' in v or 'intersection_fingerprint' in v for role in ('S', 'CS') if role in metrics for v in metrics[role]):
         raise AssertionError('non-receiver was given intersection output')
     rows = []
     for day in range(config['days'] + 1):
@@ -184,26 +201,41 @@ def execute(directory, s, r, config, timeout=600):
         rows.append({'state': day, 'seconds': max(v['seconds'] for v in records if v['role'] in ('S', 'R')),
                      'sent_bytes_all_roles': sum(v['sent_bytes'] for v in records),
                      'communication_MB_decimal': sum(v['sent_bytes'] for v in records) / 1e6,
-                     'correct': True, 'intersection_size': len(expected[day])})
+                     'correct': True, 'intersection_size': expected[day]['size'] if compact else len(expected[day])})
         if day > 0:
             owner_records = [v for v in records if v['role'] in ('S', 'R')]
             rows[-1]['response_seconds'] = max(v['response_seconds'] for v in owner_records)
             rows[-1]['randomizer_precompute_seconds_max_owner'] = max(v['randomizer_precompute_seconds'] for v in owner_records)
             rows[-1]['online_seconds'] = max(v['online_seconds'] for v in owner_records)
             rows[-1]['local_precompute_seconds_max_owner'] = max(v['local_precompute_seconds'] for v in owner_records)
+            if config.get('offline_update_preparation',False):
+                rows[-1]['online_update_seconds']=max(v['online_only_seconds'] for v in owner_records)
+                rows[-1]['online_update_communication_MB_decimal']=sum(v['online_only_sent_bytes'] for v in owner_records)/1e6
+                rows[-1]['local_update_preparation_seconds_max_owner']=max(v['local_update_preparation_seconds'] for v in owner_records)
+                rows[-1]['update_readiness_sync_seconds_max_owner']=max(v['update_readiness_sync_seconds'] for v in owner_records)
+                rows[-1]['update_readiness_communication_MB_decimal']=sum(v['update_readiness_sent_bytes'] for v in owner_records)/1e6
+            if config.get('benchmark_update_networks') is not None:
+                assert len({v['update_network_profile'] for v in owner_records})==1
+                rows[-1]['update_network_profile']=owner_records[0]['update_network_profile']
     result = {'status': 'passed', 'config': config, 'rows': rows,
               'environment': {'python': sys.version, 'platform': platform.platform()},
               'exit_codes': {role: p.returncode for role, p in processes.items()},
               'notes': ['Research reference backend; not security audited.',
                         'Real Paillier, DH base OT, IKNP extension, garbled singleton equality.',
                         'No cleartext equality shortcut or ideal OT in measured protocol.',
-                        'Default d=0 includes keygen, OT setup, cache exchange and masked cloud response.',
-                        'PRESET MODE: d=0 cloud PSI is skipped; only R receives oracle-supplied I0, all encrypted cache buckets are real.',
-                        'Preset mode benchmarks d>=1 from a valid prepared state, not full initialization performance.',
+                        ('PRESET MODE: only R receives harness-supplied I0; not a real initial PSI measurement.'
+                         if config.get('preset_initial_state',False) else
+                         'Initial intersection is computed by native RR22.' if initial_psi=='rr22' else
+                         'Initial intersection uses the cloud reference backend.'),
+                        ('Initial cache/key/primitive preparation has a separate offline boundary.'
+                         if config.get('initial_cache_offline',False) else
+                         'Initial preparation is included in d=0 elapsed.'),
                         'security_bits is a statistical parameter; a legacy modulus does not provide 128-bit computational security.',
                         'Incremental intersection maintenance is timed; full sorted output serialization/verification is outside update timing.',
                         'Full update seconds include randomizer refill, batch preparation and online execution. Response excludes only randomizer refill.',
-                        'Online time includes peer readiness and deferred insertion preparation waits; no extra preparation barrier.',
+                        ('Prepared online clocks start after mutual readiness; local preparation and readiness are separate.'
+                         if config.get('offline_update_preparation',False) else
+                         'Online time includes ordinary peer/deferred-preparation waits without an extra readiness barrier.'),
                         'Randomizer cache misses use fresh online encryption, are counted, and never reuse a factor.',
                         'Randomizer cache targets depend only on public cache sizes and previously unused inventory.',
                         'Updates include refresh, matching, OT, communication and output recovery.',
@@ -212,6 +244,11 @@ def execute(directory, s, r, config, timeout=600):
                         'Actual reversible wire encoding and length frames included; MB=10^6 bytes.',
                         'Authenticated channels assumed; loopback TCP is not remote-deployment ready.',
                         'Inputs and plaintext verification oracle belong to the test harness only.']}
+    result['measurement_scope'] = {
+        'initial_psi': initial_psi,
+        'cache_mode': 'reduced-active-cache-benchmark' if config.get('benchmark_active_buckets') is not None else 'complete',
+        'output_verification': 'full-intersection-size-and-SHA256' if compact else 'full-elementwise-list',
+        'online_boundary': 'after-mutual-preparation-ready' if config.get('offline_update_preparation') else 'full-update-round'}
     # Source provenance, no private keys, random tapes, or mask values are logged.
     root = Path(__file__).parent
     result['source_sha256'] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.glob('*.py'))}

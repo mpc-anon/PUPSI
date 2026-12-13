@@ -1,5 +1,13 @@
 # Run and analyze experiments
 
+For next-batch-known local precomputation and separate online-update timing,
+see the [prepared-update experiment](PREPARED_UPDATES.md). The older suites below
+retain their original full-round accounting.
+
+For full-input RR22 with only queried bucket caches materialized, use the
+[active-cache experiment](ACTIVE_PARTITION_EXPERIMENT.md). It avoids inactive
+polynomial/encryption work and reports the reduced-cache scope explicitly.
+
 First complete [setup](SETUP.md), including the image build and creation of
 `results`. Run these **PowerShell** blocks from the repository root. The
 [configuration reference](CONFIGURATION.md) explains supported flags and fixed
@@ -108,7 +116,9 @@ global N=2^18/2^20/2^22 maps to local N=2^14/2^16/2^18. Global update totals 4â€
 constructed from prescribed allocations of local cases; they are not new
 large rounds. The elapsed reference is the maximum local mean; traffic is
 summed. Shared-link transfer time and random-update imbalance are not modeled.
-No global 2^22 measurement or real sixteen-instance execution is claimed.
+This complete-cache suite makes no global 2^22 or real sixteen-instance claim.
+The separate [active-cache profile](ACTIVE_PARTITION_EXPERIMENT.md) uses real
+full-size RR22 inputs and explicitly omits unqueried caches; it has a different scope.
 
 ## 6. Separate cached-update versus full-RR22 comparison
 

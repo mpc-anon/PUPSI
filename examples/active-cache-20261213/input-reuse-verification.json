@@ -1,0 +1,12 @@
+{
+  "N262144-S-initial.json": {
+    "reference_sha256": "5a4488f69677431a7b1d25aff4574dccf48fddb440953dd5fc96a8aa11969433",
+    "regenerated_sha256": "5a4488f69677431a7b1d25aff4574dccf48fddb440953dd5fc96a8aa11969433",
+    "equal": true
+  },
+  "N262144-R-initial.json": {
+    "reference_sha256": "09f888c6dfe318156dc16a8b55608e5ab7e7be36c297591d38bf4fbf2600e6dd",
+    "regenerated_sha256": "09f888c6dfe318156dc16a8b55608e5ab7e7be36c297591d38bf4fbf2600e6dd",
+    "equal": true
+  }
+}

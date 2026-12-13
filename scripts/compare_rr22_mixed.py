@@ -11,7 +11,7 @@ import pupsi
 from pupsi.crypto import bucket
 from pupsi.experiment import execute
 from pupsi.network import PROFILES, probe
-from compare_same_buckets import identifier
+from evidence_helpers import identifier
 
 
 def validate_workload(base_size,update_sizes,repetitions):

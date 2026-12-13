@@ -1,0 +1,4 @@
+{
+  "image_id": "sha256:3982ce462dc1b2a38f5ce8013cd5034e6848a9985d55cabe8928155dc65ff02b",
+  "note": "Native/dependency image; protocol and runner overridden by immutable measured-source snapshots. Original module and runner hashes are retained."
+}

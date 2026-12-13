@@ -1,0 +1,17 @@
+[
+  {
+    "network": "resident",
+    "N": 16384,
+    "states": 109
+  },
+  {
+    "network": "resident",
+    "N": 65536,
+    "states": 109
+  },
+  {
+    "network": "resident",
+    "N": 262144,
+    "states": 109
+  }
+]

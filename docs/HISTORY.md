@@ -1,5 +1,16 @@
 # Earlier experiments and removed development material
 
+## December 13 runner cleanup
+
+The obsolete cloud-first `scripts/compare_same_buckets.py` and its dedicated
+`analyze_same_buckets.py`, plus the superseded `analyze_rr22_mixed.py`, were
+retired. Their unchanged shared reader, fixture-ID and independent routing
+functions now live in [evidence_helpers.py](../scripts/evidence_helpers.py).
+Current callers use that module instead of importing old executable studies.
+The old files remain available in [the previous source revision](https://github.com/mpc-anon/PUPSI/tree/73bc51f2a3e4dba4875e961d0d1a2833c3aa9b4b/scripts),
+and were backed up locally with byte hashes before removal. No selected measured
+dataset, native source/license, protocol test or original cloud backend was removed.
+
 The main tree is curated around the current RR22 initialization, cached updates and single-partition model. Earlier measured results are historical evidence, not relabeled as invalid or overwritten by new numbers. Development smoke runs retain their original limitations.
 
 The complete pre-cleanup tree is preserved at commit [81045ab](https://github.com/mpc-anon/PUPSI/tree/81045ab288450d8ef2780b5f1745fa7b25ca3478). This includes the original long README, older Docker analysis recipe, raw datasets, figures, source snapshots and runners. Cleanup does not rewrite Git history.

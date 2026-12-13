@@ -1,7 +1,7 @@
 """Keep local measurements and ideal sixteen-partition projections distinct."""
 import argparse,json,hashlib,statistics
 from pathlib import Path
-from analyze_same_buckets import read,buckets
+from evidence_helpers import read,buckets
 
 ALLOCATIONS={4:{'add1':2,'delete1':2,'idle':12},8:{'add1':4,'delete1':4,'idle':8},
              16:{'add1':8,'delete1':8},32:{'mixed2':16},64:{'mixed4':16}}
