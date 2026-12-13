@@ -48,7 +48,7 @@ def main():
   'font.size':8,'axes.labelsize':8,'legend.fontsize':7.5,'axes.linewidth':.65,
   'lines.linewidth':1.05,'pdf.fonttype':42,'ps.fonttype':42,'savefig.dpi':600})
  styles=[('PUPSI-online','PUPSI: prepared online','#0072B2','o','-'),
-         (protocols[0],'BMS24 (reported in LMR26)','#D55E00','s','-'),
+         (protocols[0],'BMS24','#D55E00','s','-'),
          (protocols[1],'LMR26 tree','#009E73','^','-'),
          (protocols[2],'LMR26 cuckoo','#A64D79','D','-')]
  def axes_style(ax):
