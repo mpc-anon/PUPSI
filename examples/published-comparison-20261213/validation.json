@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "published_rows": 35,
+  "pupsi_cells": 54,
+  "matched_configuration_ratios": 62,
+  "comparison_type": "Published implementation measurements versus existing local measurements; no new baseline execution",
+  "data_sha256": {
+    "published-baselines.json": "9008d59fbe7f44b5d3e3fa9505d6d3cf13fb2a40253d92a4ae691660db9b5271",
+    "pupsi-cells.json": "bb69bec592de5123562681f6791fc143ec6087e38c809894ee84f6dd5e096e17",
+    "source-manifest.json": "df8fa4c8439f8d12c6ab9706276adb6cfc1bd53ba8b85ef89f6337ed8742c230"
+  }
+}

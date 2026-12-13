@@ -1,0 +1,59 @@
+{
+  "retrieved_date": "2026-12-13",
+  "repository": "https://github.com/mpc-anon/PUPSI",
+  "papers": {
+    "LMR26": {
+      "title": "Updatable Private Set Intersection from Symmetric-Key Techniques",
+      "authors": "Junxin Liu, Peihan Miao, Mike Rosulek, Xinyi Shi, Jifeng Wang",
+      "doi": "10.1007/978-3-032-25317-0_13",
+      "primary_url": "https://eprint.iacr.org/2026/438",
+      "retrieved_pdf_url": "https://opencryptology.org/2026/438.pdf",
+      "pdf_sha256": "91cb2e4258b9bf2fea5eb1e470bee2e1d22d4691bb236834740adb8e288d749d",
+      "mirror_version_date": "2026-05-12",
+      "table": 4,
+      "pdf_page_one_based": 30,
+      "license": "CC BY 4.0 as listed by source mirror"
+    },
+    "BMS24": {
+      "title": "Updatable Private Set Intersection Revisited: Extended Functionalities, Deletion, and Worst-Case Complexity",
+      "authors": "Saikrishna Badrinarayanan, Peihan Miao, Xinyi Shi, Max Tromanhauser, Ruida Zeng",
+      "doi": "10.1007/978-981-96-0938-3_7",
+      "primary_url": "https://eprint.iacr.org/2024/1446",
+      "retrieved_pdf_url": "https://opencryptology.org/2024/1446.pdf",
+      "pdf_sha256": "0dfc9b3e199d42a9cb4b84d6451ff7d4093da7c29955a956cfc63fe1b6c2cccc",
+      "mirror_version_date": "2026-04-28",
+      "table": 4,
+      "pdf_page_one_based": 25,
+      "license": "CC BY 4.0 as listed by source mirror"
+    }
+  },
+  "pupsi_measurement_files": {
+    "examples/active-cache-20261213/analysis.json": "69d61594f9ade3c7fcdbd4f842c225b0f3fce89f9d2bef0628f573a11cbb2779",
+    "examples/active-cache-20261213/plan.json": "11b0ba9f1b3dd9b3dc2cd78bff8967cb949f65b5bf8e4b79cfbad58fee901aaf",
+    "examples/active-cache-20261213/N262144/summary.json": "30d7e241d0cd98df8334df33b381f9965e01b072caf36bb2f51290042a227fba",
+    "examples/active-cache-20261213/N262144/S-metrics.json": "f3890a60f2d5c1d6f954ae4a5b78aab32383cacc62b4066b7e731c822fb05e71",
+    "examples/active-cache-20261213/N262144/R-metrics.json": "a999fea51d61b1b0b4a7669c54feb6a82208685420c87d4b0e3bdd5aa971bd7d",
+    "examples/active-cache-20261213/N1048576/summary.json": "0941a8b2a7bef934bde04fb1618998f9b048a4b849bdbedab8de3b3f428e09ee",
+    "examples/active-cache-20261213/N1048576/S-metrics.json": "ed7995163c08b2ff0ddddeb339246a64a0b0686b26e3e2896bcac9fc9763fa5d",
+    "examples/active-cache-20261213/N1048576/R-metrics.json": "a604fb3301e6e5ba8ab76e26d822b925d9ad611d93f03abce8a56c413e8e2f33",
+    "examples/active-cache-20261213/N4194304/summary.json": "d8e5a6eff92e81c7c2d1574a7e30df6f30c406375c26943727d0746a6f73dee7",
+    "examples/active-cache-20261213/N4194304/S-metrics.json": "97e4ee2e59e94dfabca930fc3dd23060c0b20df68a7869f186b55d65dec61c0e",
+    "examples/active-cache-20261213/N4194304/R-metrics.json": "55b22971cf4d784391e16b744538d2fb85d22a3ec33e3f79c1785c096ac709de"
+  },
+  "counter_evidence": {
+    "source_url": "https://github.com/qqqqyyy/FastUPSI/blob/main/upsi/party.h",
+    "local_source_sha256": "e42dd5aff2e446fdae718c28e1e487a6f9f592ea7fec865d99528819663a5bd7",
+    "conversion": "sum_comm / 1024.0 / 1024.0",
+    "lines": [
+      132,
+      134
+    ]
+  },
+  "scope_notes": [
+    "PUPSI measured single observations versus published 8-epoch deletion averages.",
+    "CPU hardware, security parameters, output modes and phase boundaries differ; ratios are descriptive across reports, not matched-condition speedups.",
+    "Original BMS24 addition/deletion benchmarks mix approximately 3/4 additions and 1/4 deletions; they are not relabeled as pure deletion or compared to PUPSI half/half mixed updates.",
+    "LMR26 addition table starts at u=256; no interpolation or extrapolation to u=16,32,64.",
+    "Full source PDFs remain local; this artifact publishes attributed factual table cells, source links and hashes."
+  ]
+}

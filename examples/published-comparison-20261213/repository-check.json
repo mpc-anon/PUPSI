@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "catalog_datasets": 7,
+  "demo_elementwise_states_rechecked": 5,
+  "latest_network_compact_summary_states_checked": 124,
+  "local18_network_compact_summary_states_checked": 62,
+  "total_network_compact_summary_states_checked": 186,
+  "prepared_update_checks": {
+    "compact_states_checked": 327,
+    "synthetic_example_roots_rechecked": 103
+  },
+  "active_cache_checks": {
+    "compact_states_checked": 111,
+    "performance_cells": 54,
+    "samples_per_cell": 1,
+    "omitted_raw_inputs_rehashed_by_this_checker": false
+  },
+  "recorded_source_archives_checked": 2,
+  "large_run_raw_intersections_rechecked": false,
+  "local_document_links_checked": 235,
+  "scope": "Demo raw element checks; network compact-summary/projection consistency; catalog fingerprints and local file links. Not a new protocol/performance run or privacy proof."
+}

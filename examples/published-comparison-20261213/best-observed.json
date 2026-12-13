@@ -1,0 +1,70 @@
+{
+  "scope": "Best observed ratios over the shared recorded configurations, not global optima or matched-condition causal speedups.",
+  "time_ratio_definition": "Published baseline epoch time / measured PUPSI prepared-online time",
+  "best_time_by_baseline": {
+    "BMS24-reported-by-LMR26": {
+      "N": 4194304,
+      "u_per_party": 16,
+      "network": "WAN200",
+      "workload": "delete",
+      "baseline": "BMS24-reported-by-LMR26",
+      "baseline_seconds": 119,
+      "pupsi_online_seconds": 0.9190651910030283,
+      "pupsi_recorded_round_seconds": 2.6074111339985393,
+      "reported_time_over_pupsi_online": 129.4793896721608,
+      "reported_time_over_pupsi_recorded_round": 45.63913931651818,
+      "baseline_comm_MiB": 58.8,
+      "pupsi_online_comm_MiB": 2.755279541015625,
+      "reported_comm_over_pupsi_online": 21.340847316830036,
+      "timing_comparison": "Descriptive cross-report ratio; CPU/security/measurement populations differ"
+    },
+    "LMR26-tree": {
+      "N": 4194304,
+      "u_per_party": 16,
+      "network": "WAN200",
+      "workload": "delete",
+      "baseline": "LMR26-tree",
+      "baseline_seconds": 58.4,
+      "pupsi_online_seconds": 0.9190651910030283,
+      "pupsi_recorded_round_seconds": 2.6074111339985393,
+      "reported_time_over_pupsi_online": 63.542826528186474,
+      "reported_time_over_pupsi_recorded_round": 22.397695261215645,
+      "baseline_comm_MiB": 0.29,
+      "pupsi_online_comm_MiB": 2.755279541015625,
+      "reported_comm_over_pupsi_online": 0.1052524782632774,
+      "timing_comparison": "Descriptive cross-report ratio; CPU/security/measurement populations differ"
+    },
+    "LMR26-cuckoo": {
+      "N": 4194304,
+      "u_per_party": 16,
+      "network": "WAN200",
+      "workload": "delete",
+      "baseline": "LMR26-cuckoo",
+      "baseline_seconds": 24.5,
+      "pupsi_online_seconds": 0.9190651910030283,
+      "pupsi_recorded_round_seconds": 2.6074111339985393,
+      "reported_time_over_pupsi_online": 26.65752140309193,
+      "reported_time_over_pupsi_recorded_round": 9.39629338869492,
+      "baseline_comm_MiB": 0.1,
+      "pupsi_online_comm_MiB": 2.755279541015625,
+      "reported_comm_over_pupsi_online": 0.0362939580218198,
+      "timing_comparison": "Descriptive cross-report ratio; CPU/security/measurement populations differ"
+    }
+  },
+  "best_BMS24_communication": {
+    "N": 4194304,
+    "u_per_party": 16,
+    "network": "WAN200",
+    "workload": "delete",
+    "baseline": "BMS24-reported-by-LMR26",
+    "baseline_seconds": 119,
+    "pupsi_online_seconds": 0.9190651910030283,
+    "pupsi_recorded_round_seconds": 2.6074111339985393,
+    "reported_time_over_pupsi_online": 129.4793896721608,
+    "reported_time_over_pupsi_recorded_round": 45.63913931651818,
+    "baseline_comm_MiB": 58.8,
+    "pupsi_online_comm_MiB": 2.755279541015625,
+    "reported_comm_over_pupsi_online": 21.340847316830036,
+    "timing_comparison": "Descriptive cross-report ratio; CPU/security/measurement populations differ"
+  }
+}

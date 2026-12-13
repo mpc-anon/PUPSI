@@ -50,6 +50,7 @@ then choose and verify a performance experiment.
 | Run LAN/WAN measurements | [Experiment commands](docs/EXPERIMENT_GUIDE.md) |
 | Find data files and interpret the numbers | [Data guide](docs/RESULTS.md) and [catalog](examples/catalog.json) |
 | Compare online updates at real N = 2^18, 2^20 and 2^22 | [Controlled active-cache pilot](examples/active-cache-20261213/comparison.md) |
+| Inspect attributed ASIACRYPT 2024 / EUROCRYPT 2026 comparisons | [Published-data comparison and figures](examples/published-comparison-20261213/README.md) |
 | Understand accounting and the ideal sixteen-partition model | [Experiment plan](docs/EXPERIMENT_PLAN.md) |
 | Understand full-set RR22 with updates restricted to partition 0 | [Active-partition experiment scope](docs/ACTIVE_PARTITION_EXPERIMENT.md) |
 

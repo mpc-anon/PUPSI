@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "source_files_rehashed": 11,
+  "raw_role_targets_checked": 54,
+  "ratio_pairs_recomputed": 62,
+  "best_time_configurations_checked": 3,
+  "published_values": "Numeric transcription separately checked against rendered source PDF tables; not a new execution of the baseline implementations.",
+  "scope": "Record integrity, role-clock consistency, exact-byte conversion and ratio arithmetic; not a cryptographic security proof."
+}
