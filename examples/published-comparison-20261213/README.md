@@ -1,11 +1,13 @@
 # Performance comparisons from EUROCRYPT 2026
 
-This artifact combines **published implementation measurements** with existing
-PUPSI measurements. **All numerical baselines used by the current manuscript
-come from LMR26 (EUROCRYPT 2026), Table 4**, including the BMSTZ24 measurements
-in that table. The original BMSTZ24 insertion observations are retained only
-as historical source data. BMSTZ24 is called BMS24 in frozen source identifiers;
-the names refer to the same work. It does not claim a new local execution of the paper tables.
+This artifact combines attributed published implementation measurements with
+existing PUPSI measurements. Plotted deletion baselines come from LMR26
+(EUROCRYPT 2026), Table 4, including its BMSTZ24 measurements. Where LMR26
+has no matching small insertion batch, four original BMSTZ24 Table 4 rows
+support eight latency comparisons **in the text only**; these baseline points
+are not added to the insertion figure. BMSTZ24 is called BMS24 in frozen
+dataset identifiers. Source measurements and earlier archives are unchanged.
+This is not a new local execution of the published paper tables.
 
 - **BMS24**: Badrinarayanan, Miao, Shi, Tromanhauser and Zeng,
   *Updatable Private Set Intersection Revisited: Extended Functionalities,
@@ -36,7 +38,10 @@ are repeated across workloads. LMR26 Table 3 begins at 256 insertions per party,
 so it supplies no same-size insertion baseline for 16/32/64. No extrapolation is
 used. In the deletion time and communication figures, PUPSI is solid with filled
 markers and published baselines are dashed with hollow markers. Communication
-is decimal MB.
+is decimal MB. Shared legends are below the panels: one row for insertion,
+mixed and deletion time, two rows for communication. The three single-column
+figures have the same dimensions and all legends use the same font size.
+Legend/axes-label clearance is checked during generation.
 Communication markers show N=2^22 under LAN; envelopes cover all three initial
 sizes and both PUPSI links. They are ranges of observations, not confidence intervals.
 
@@ -76,8 +81,9 @@ The original BMS24 addition/deletion setup uses approximately three additions
 per deletion. It is not treated as pure deletion or matched to PUPSI's half/half
 mixed updates. LMR26's published addition table starts at 256 insertions per party;
 no 16/32/64-item insertion result is extrapolated. Original BMS24 insertion points
-are retained in the original transcription archive; they are not used by the
-current manuscript, current plots or selected configuration ratios.
+are retained in the original transcription archive. Four matching rows at
+16/64 insertions and N=2^20/22 are used only for the textual analysis below;
+larger unmatched batches remain excluded.
 
 ## Findings supported by these records
 
@@ -103,8 +109,12 @@ affected fixed-degree buckets. LMR26's reported deletion construction incurs
 O(uN) computation, so increasing the initial size changes this tradeoff. PUPSI
 still transmits complete refreshed coefficient vectors and uses private matching;
 these account for its larger traffic relative to symmetric-key LMR26. Insertion
-requires more matching candidates in the PUPSI workload. No cross-paper insertion
-or mixed-update speedup is claimed at the measured small batch sizes.
+requires more matching candidates in PUPSI. On the eight matched original
+BMSTZ24 size/batch/link observations, PUPSI elapsed update time is 1.11–2.18
+times the baseline time. This is a scoped cross-report cost comparison, not a
+matched-host result or a conclusion from comparing different batch sizes.
+Encrypted-vector refresh and dependent private matching explain the design
+tradeoff; no per-optimization causal speedup or matched mixed-update speedup is claimed.
 
 PUPSI and BMS24 release the maintained intersection only to a designated
 receiver. LMR26's complete benchmarked UPSI releases it to both parties;
@@ -116,16 +126,20 @@ the explicitly enabled legacy Paillier1024 profile. Ratios are descriptive acros
 reports and do not establish matched-condition causal speedups. Detailed model
 definitions belong to the respective papers.
 
+For the joint paper/artifact review and resolved issues, see the
+[editorial review](../../docs/EDITORIAL_REVIEW.md).
+
 ## Data and reproduction
 
 | File | Role |
 |---|---|
 | [paper-baselines.json](paper-baselines.json) / [CSV](paper-baselines.csv) | Current manuscript: 27 deletion rows selected exclusively from LMR26 Table 4 |
 | [paper-ratios.json](paper-ratios.json) / [CSV](paper-ratios.csv) | Current manuscript: 54 matched deletion configuration ratios |
-| [paper-selection.json](paper-selection.json) | Source policy, input/selection hashes, excluded historical rows and workload coverage |
-| [published-baselines.json](published-baselines.json) / [CSV](published-baselines.csv) | Historical transcription archive: 35 rows, including eight original BMS24 insertion rows excluded from the current paper |
+| [paper-insertion-analysis.json](paper-insertion-analysis.json) | Four original BMSTZ24 insertion rows and eight matched time ratios, text only; exact 1.1074–2.1801 cost range |
+| [paper-selection.json](paper-selection.json) | 27 plotted + four text-only source rows; 54 plotted + eight text-only ratios, hashes and workload coverage |
+| [published-baselines.json](published-baselines.json) / [CSV](published-baselines.csv) | Historical transcription archive: 35 rows, including eight original BMS24 insertion rows, four of which support the text-only matched analysis |
 | [pupsi-cells.json](pupsi-cells.json) / [CSV](pupsi-cells.csv) | 54 existing measured configurations, including online and full update |
-| [ratios.json](ratios.json) / [CSV](ratios.csv) | Historical ratio archive: 62 pairs; the eight original-source insertion pairs are excluded from the current paper |
+| [ratios.json](ratios.json) / [CSV](ratios.csv) | Historical ratio archive: 62 pairs; 54 deletion pairs are plotted and eight insertion pairs are discussed only in text |
 | [source-manifest.json](source-manifest.json) | Source URLs, PDF hashes, pages, versions, local record hashes and unit evidence |
 | [validation.json](validation.json) | Counts, input hashes and arithmetic validation |
 | [audit.json](audit.json) | Independent check against raw per-role clocks, bytes and source hashes |

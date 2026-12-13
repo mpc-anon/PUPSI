@@ -16,10 +16,58 @@
   "communication_markers": "N=2^22 LAN; envelopes span all initial sizes and both PUPSI links; not confidence intervals",
   "insertion_legend": "PUPSI self-evaluation only; colors and shapes identify initial size; no insertion baseline at unmatched batch sizes",
   "baseline_style": "Dashed lines and hollow markers; PUPSI solid lines and filled markers",
-  "numerical_baseline_source": "LMR26 Table 4 only; no original BMS24 insertion values used in current paper",
+  "numerical_baseline_source": "Plotted deletion: LMR26 Table 4; matched BMSTZ24 insertion values discussed only in text",
+  "legend_checks": [
+    {
+      "figure": "paper-insertion-time",
+      "position": "below panels",
+      "rows": 1,
+      "overlaps_plot_or_labels": false,
+      "font_points": 7.0
+    },
+    {
+      "figure": "paper-mixed-time",
+      "position": "below panels",
+      "rows": 1,
+      "overlaps_plot_or_labels": false,
+      "font_points": 7.0
+    },
+    {
+      "figure": "paper-deletion-time",
+      "position": "below panels",
+      "rows": 1,
+      "overlaps_plot_or_labels": false,
+      "font_points": 7.0
+    },
+    {
+      "figure": "paper-deletion-communication",
+      "position": "below panels",
+      "rows": 2,
+      "overlaps_plot_or_labels": false,
+      "font_points": 7.0
+    }
+  ],
+  "figure_sizes_inches": {
+    "paper-insertion-time": [
+      3.35,
+      3.35
+    ],
+    "paper-mixed-time": [
+      3.35,
+      3.35
+    ],
+    "paper-deletion-communication": [
+      3.35,
+      3.35
+    ],
+    "paper-deletion-time": [
+      7.05,
+      3.65
+    ]
+  },
   "presentation": "Four complementary figures; insertion and mixed time plots fit one column, deletion time spans two, communication fits one; no full-update or preparation-time curve; earlier layouts preserved",
   "inputs_sha256": {
     "pupsi-cells.json": "dd9e5a339cffaee74de38787a017e89d875e4302baae76d97b382bf15b661ff2",
-    "paper-baselines.json": "41fdeecb26091b0a3e09571be2b676724510200cb8fba9a36dd441037688ab6a"
+    "paper-baselines.json": "5df67f27b337cc043e983bf78bf319f55b0773080a3b78147f66f181c797ce74"
   }
 }

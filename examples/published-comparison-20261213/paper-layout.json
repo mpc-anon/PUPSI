@@ -85,7 +85,12 @@
     ],
     "repetition_column": false,
     "BMSTZ24_rows": 1,
-    "scope": "Cited complete constructions; fixed capacity and primitive parameters; not an unconditional latency ordering"
+    "scope": "Cited complete constructions; fixed capacity and primitive parameters; not an unconditional latency ordering",
+    "column_span": 1,
+    "header_abbreviations": {
+      "R only": "Only designated receiver receives the intersection",
+      "Local work": "No explicit N term in fixed-parameter field/cryptographic update work"
+    }
   },
   "numerical_baseline_source": {
     "file": "paper-baselines.json",
@@ -93,15 +98,29 @@
     "source": "LMR26 Table 4 only",
     "rows": 27,
     "ratio_file": "paper-ratios.json",
-    "ratio_pairs": 54
+    "ratio_pairs": 54,
+    "text_only_insertion_fallback": "paper-insertion-analysis.json",
+    "total_ratio_pairs": 62
   },
   "line_styles": {
     "PUPSI": "solid, filled markers",
     "published_baselines": "dashed, hollow markers"
   },
   "workload_figures": {
-    "insertion": "PUPSI self-evaluation; no same-batch baseline in LMR26 Table 3",
+    "insertion": "PUPSI curves only; matched original BMSTZ24 insertion times analyzed in text",
     "mixed": "PUPSI self-evaluation; no matched baseline",
     "deletion": "LMR26 Table 4 common configurations"
-  }
+  },
+  "table_cells": "Centered; full available column width",
+  "figure_sizes_inches": {
+    "single_column": [
+      3.35,
+      3.35
+    ],
+    "deletion_time_double_column": [
+      7.05,
+      3.65
+    ]
+  },
+  "legends": "Shared below panels; one row except two-row single-column communication legend; checked clear of axes and labels"
 }

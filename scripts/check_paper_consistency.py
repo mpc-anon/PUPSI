@@ -29,7 +29,9 @@ def main():
   assert hashlib.sha256((folder/name).read_bytes()).hexdigest()==digest
  assert coverage['primary_figures']==[f['stem'] for f in layout['figures']]
  selection=read(folder/'paper-selection.json')
- assert selection['selected_baseline_rows']==27 and selection['selected_ratio_pairs']==54
+ assert selection['selected_baseline_rows']==31 and selection['selected_ratio_pairs']==62
+ assert selection['plotted_baseline_rows']==27 and selection['plotted_ratio_pairs']==54
+ assert selection['text_only_insertion_rows']==4 and selection['text_only_insertion_ratio_pairs']==8
  for name,digest in {**selection['input_sha256'],**selection['selected_sha256']}.items():
   assert hashlib.sha256((folder/name).read_bytes()).hexdigest()==digest
  selected=read(folder/'paper-baselines.json')['rows'];ratios=read(folder/'paper-ratios.json')['rows']
@@ -41,6 +43,19 @@ def main():
   c=next(c for c in cells if (c['N'],c['u_per_party'],c['workload'],c['network'])==(r['N'],r['u_per_party'],'delete',r['network']))
   assert math.isclose(r['reported_time_over_pupsi_online'],b[r['network']+'_seconds']/c['online_seconds'],rel_tol=1e-12)
   assert math.isclose(r['reported_comm_over_pupsi_online'],b['normalized_comm_MiB']/c['online_comm_MiB'],rel_tol=1e-12)
+ fallback=read(folder/'paper-insertion-analysis.json')
+ assert len(fallback['baseline_rows'])==4 and len(fallback['ratio_rows'])==8
+ for r in fallback['ratio_rows']:
+  b=next(b for b in fallback['baseline_rows'] if (b['protocol'],b['N'],b['u_per_party'])==(r['baseline'],r['N'],r['u_per_party']))
+  assert b in read(folder/'published-baselines.json')['rows']
+  c=next(c for c in cells if (c['N'],c['u_per_party'],c['workload'],c['network'])==(r['N'],r['u_per_party'],'insert',r['network']))
+  assert math.isclose(r['reported_time_over_pupsi_online'],b[r['network']+'_seconds']/c['online_seconds'],rel_tol=1e-12)
+ bounds=[1/r['reported_time_over_pupsi_online'] for r in fallback['ratio_rows']]
+ assert fallback['pupsi_time_over_baseline_range']==[min(bounds),max(bounds)]
+ assert [round(min(bounds),2),round(max(bounds),2)]==[1.11,2.18]
+ assert len(coverage['legend_checks'])==4
+ assert all(x['position']=='below panels' and x['font_points']==7 and not x['overlaps_plot_or_labels'] for x in coverage['legend_checks'])
+ assert all(coverage['figure_sizes_inches'][stem]==[3.35,3.35] for stem in ('paper-insertion-time','paper-mixed-time','paper-deletion-communication'))
  best=read(folder/'best-observed.json')
  for b in ('LMR26-cuckoo','BMS24-reported-by-LMR26'):
   assert round(best['best_time_by_baseline'][b]['reported_time_over_pupsi_online'],2)==layout['best_time_factors'][b]
@@ -57,7 +72,7 @@ def main():
   assert '\\title{'+title+'}' in main and 'pdftitle={'+title+'}' in main
   assert not re.search(r'\bonline\b',tex,re.I)
   assert not re.search(r'\breported (?:by|in) LMR26\b',tex)
-  for name in ('pupsi-cells.json','published-baselines.json','ratios.json','best-observed.json','paper-baselines.json','paper-ratios.json','paper-selection.json'):
+  for name in ('pupsi-cells.json','published-baselines.json','ratios.json','best-observed.json','paper-baselines.json','paper-ratios.json','paper-selection.json','paper-insertion-analysis.json'):
    assert read(paper/'comparison-data'/name)==read(folder/name),name
   assert read(paper/'data/initial-rr22.json')==read(repo/'examples/active-cache-20261213/initial-RR22.json')
   for f in layout['figures']:
@@ -72,16 +87,17 @@ def main():
   assert all(s in main for s in ('26.66','129.48','95.31'))
   assert 'after both owners have prepared the current batch and passed a mutual-ready barrier' in evaluation
   assert 'each with one arithmetic process' in evaluation and 'RR22 uses one thread' in evaluation
-  feature=next(x for x in re.findall(r'\\begin\{table\*\}.*?\\end\{table\*\}',main,re.S) if r'\label{tab:features}' in x)
+  feature=next(x for x in re.findall(r'\\begin\{table\*?\}.*?\\end\{table\*?\}',main,re.S) if r'\label{tab:features}' in x)
+  assert '\\begin{table*}' not in feature and '\\begin{tabularx}{\\columnwidth}' in feature
   assert 'Repetition' not in feature and feature.count('BMSTZ24~')==1
   assert all(row in feature for row in layout['related_work_table']['rows'])
   assert '192 per owner' in evaluation and 'not complete-cache provisioning or residency' in evaluation
-  assert '1.11--2.18' not in tex and 'insertion benchmarks in Figure' not in comparison
-  assert 'All numerical comparison data come from Table~4' in comparison
-  paper_checks={'title_and_pdf_metadata':True,'data_snapshots':8,'figure_PDF_bytes':len(layout['figures']),'column_layout':True,'headline_values_and_phase_boundary':True,'single_numerical_baseline_source':True}
+  assert '1.11--2.18' in evaluation and 'insertion benchmarks in Figure' not in comparison
+  assert 'All plotted deletion comparison data come from Table~4' in comparison
+  paper_checks={'title_and_pdf_metadata':True,'data_snapshots':9,'figure_PDF_bytes':len(layout['figures']),'column_layout':True,'headline_values_and_phase_boundary':True,'deletion_source_and_text_only_insertion_fallback':True}
  report={'passed':True,'title':title,'measured_time_points_reconciled':54,'headline_time_factors':layout['best_time_factors'],
          'communication_reduction_percent':95.31,'parameters_checked_across_initial_sizes':3,
-         'primary_figures':len(layout['figures']),'selected_baseline_rows':27,'selected_ratio_pairs':54,'local_paper_checks':paper_checks,
+         'primary_figures':len(layout['figures']),'selected_baseline_rows':31,'selected_ratio_pairs':62,'plotted_deletion_ratio_pairs':54,'text_only_insertion_ratio_pairs':8,'local_paper_checks':paper_checks,
          'scope':'Artifact/source/data consistency; not a new performance run or cryptographic security proof.'}
  if args.output:
   args.output.parent.mkdir(parents=True,exist_ok=True)

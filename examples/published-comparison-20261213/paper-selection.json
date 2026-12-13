@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "numerical_source": "EUROCRYPT 2026 / LMR26 Table 4",
+  "numerical_source": "Plotted deletion: EUROCRYPT 2026 Table 4; text-only insertion fallback: original BMSTZ24 Table 4",
   "paper_url": "https://eprint.iacr.org/2026/438",
   "source_pdf": {
     "title": "Updatable Private Set Intersection from Symmetric-Key Techniques",
@@ -14,18 +14,21 @@
     "pdf_page_one_based": 30,
     "license": "CC BY 4.0 as listed by source mirror"
   },
-  "selected_baseline_rows": 27,
-  "selected_ratio_pairs": 54,
+  "selected_baseline_rows": 31,
+  "selected_ratio_pairs": 62,
+  "plotted_baseline_rows": 27,
+  "plotted_ratio_pairs": 54,
+  "text_only_insertion_rows": 4,
+  "text_only_insertion_ratio_pairs": 8,
   "historical_baseline_rows_preserved": 35,
   "historical_ratio_pairs_preserved": 62,
   "excluded_from_current_paper": {
     "source": "BMS24 original Table 4",
-    "baseline_rows": 8,
-    "insertion_ratio_pairs": 8,
-    "reason": "Single numerical source policy; LMR26 Table 3 starts at 256 insertions per party, outside measured 16/32/64 batches."
+    "baseline_rows": 4,
+    "reason": "Insertion sizes 256/1024 do not match the current small batches."
   },
   "workload_roles": {
-    "insertion": "PUPSI self-evaluation only",
+    "insertion": "PUPSI plot; original BMSTZ24 matched insertion values discussed only in text",
     "mixed": "PUPSI self-evaluation only",
     "deletion": "PUPSI versus LMR26 tree/cuckoo and BMSTZ24 values in LMR26 Table 4"
   },
@@ -36,8 +39,9 @@
     "ratios.json": "1755382c8a86fcdd68b7db5955ae9878184f4ea11192c2e7a6c2d02f95d8e2e6"
   },
   "selected_sha256": {
-    "paper-baselines.json": "41fdeecb26091b0a3e09571be2b676724510200cb8fba9a36dd441037688ab6a",
-    "paper-ratios.json": "222459ddb935bb8ad0a4bcf00cbdc5657aac757fa7ff182504eb17c2fa6ba263"
+    "paper-baselines.json": "5df67f27b337cc043e983bf78bf319f55b0773080a3b78147f66f181c797ce74",
+    "paper-ratios.json": "222459ddb935bb8ad0a4bcf00cbdc5657aac757fa7ff182504eb17c2fa6ba263",
+    "paper-insertion-analysis.json": "28ecc417556e2d306044ed7efe0517c5cc7b7db7a439e10a48bc202a22a0e896"
   },
   "scope": "Selection and arithmetic verification of published records; no new benchmark or imputation."
 }

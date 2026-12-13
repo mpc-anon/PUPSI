@@ -27,11 +27,21 @@ is maintained separately; it is not distributed by this repository.
 | Double-column deletion time, 2 by 3 | Same measured cells and [paper-baselines.json](../examples/published-comparison-20261213/paper-baselines.json) | 18 timing points; LAN/WAN and all three initial sizes |
 | Single-column deletion communication | Exact sent-byte counters and attributed deletion rows | Markers show N=2^22, LAN; envelopes cover the three sizes and both PUPSI links, not confidence intervals |
 
-All current numerical baselines come from LMR26 Table 4, including its BMSTZ24
-measurements. The [selection record](../examples/published-comparison-20261213/paper-selection.json)
-contains 27 source rows and 54 ratio pairs; earlier 35-row/62-pair archives remain
-unchanged. LMR26 insertion batches begin at 256, outside the measured small
-updates. Published deletion curves are dashed/hollow; PUPSI curves are solid/filled.
+Plotted deletion baselines come from LMR26 Table 4, including its BMSTZ24
+measurements: 27 rows and 54 configuration ratios. Since LMR26 insertion batches
+begin at 256, [matched original BMSTZ24 values](../examples/published-comparison-20261213/paper-insertion-analysis.json)
+support a separate text-only insertion analysis (four rows, eight ratios).
+The [selection record](../examples/published-comparison-20261213/paper-selection.json)
+keeps these roles explicit. Original 35-row/62-pair archives are unchanged.
+Published deletion curves are dashed/hollow; PUPSI curves are solid/filled.
+
+Shared legends sit below each figure, with one row except the two-row
+communication legend. Three single-column figures use 3.35 by 3.35 inches;
+the six-panel deletion figure uses 7.05 by 3.65 inches. Legend text is seven
+points throughout and generation checks clearance from all axes and labels.
+Tables use the available column width and centered cells; the seven-row
+feature table fits one column with the R-only/Local-work headers defined below it.
+The [joint editorial review](EDITORIAL_REVIEW.md) records findings and remedies.
 
 Every one of the 54 measured PUPSI update timing points occurs once in these
 primary figures. All current paper communication axes use decimal MB (10^6 bytes).

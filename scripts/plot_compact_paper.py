@@ -4,7 +4,6 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
 from matplotlib.ticker import FixedLocator,ScalarFormatter,NullLocator,MaxNLocator
 
 def main():
@@ -34,10 +33,28 @@ def main():
    target=output/f'{name}.{ext}';fig.savefig(target)
    if ext=='svg':target.write_text('\n'.join(s.rstrip() for s in target.read_text(encoding='utf-8').splitlines())+'\n',encoding='utf-8',newline='\n')
   plt.close(fig)
+ legend_checks=[]
+ def below_legend(fig,axes,ncol,figure_name):
+  """One shared legend below the panels, clear of all axes and labels."""
+  handles,labels=axes[0].get_legend_handles_labels()
+  legend=fig.legend(handles,labels,loc='lower center',bbox_to_anchor=(.53,.005),
+    ncol=ncol,fontsize=7.0,frameon=False,handlelength=1.5,handletextpad=.45,
+    columnspacing=1.1,borderaxespad=0,labelspacing=.35)
+  for _ in range(3):
+   fig.canvas.draw();renderer=fig.canvas.get_renderer()
+   box=legend.get_window_extent(renderer);plot_bottom=min(ax.get_tightbbox(renderer).y0 for ax in axes)
+   if plot_bottom-box.y1>=4:break
+   fig.subplots_adjust(bottom=fig.subplotpars.bottom+(4.5-(plot_bottom-box.y1))/fig.bbox.height)
+  fig.canvas.draw();renderer=fig.canvas.get_renderer()
+  box=legend.get_window_extent(renderer);plot_bottom=min(ax.get_tightbbox(renderer).y0 for ax in axes)
+  assert box.y1+2<plot_bottom, 'Legend overlaps axes or labels: '+figure_name
+  assert 0<=box.x0 and box.x1<=fig.bbox.x1 and 0<=box.y0
+  legend_checks.append({'figure':figure_name,'position':'below panels','rows':(len(labels)+ncol-1)//ncol,
+    'overlaps_plot_or_labels':False,'font_points':7.0})
  coverage=[]
  for kind,stem,height in (('insert','paper-insertion-time',3.35),('mixed','paper-mixed-time',3.35)):
   fig,axs=plt.subplots(2,1,figsize=(3.35,height))
-  fig.subplots_adjust(left=.17,right=.985,bottom=.105,top=.83,hspace=.61)
+  fig.subplots_adjust(left=.17,right=.985,bottom=.17,top=.94,hspace=.66)
   for r,net in enumerate(('LAN','WAN200')):
    ax=axs[r]
    for n,color,marker in zip(ns,colors,markers):
@@ -45,18 +62,16 @@ def main():
     coverage.extend([(n,net,kind,u) for u in us])
     label=rf'$N=2^{{{n.bit_length()-1}}}$'
     ax.plot(us,ys,color=color,marker=marker,markersize=3.5,label=label)
-   style(ax);ax.set_ylim(bottom=0);ax.margins(y=.10);ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
+   style(ax);ax.set_ylim(0,max(max(line.get_ydata()) for line in ax.lines)*1.08);ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
    ax.set_title(('(a) LAN' if r==0 else '(b) WAN'),fontsize=8,pad=4)
    ax.set_ylabel('Update time (s)')
-  handles,labels=axs[0].get_legend_handles_labels()
-  fig.legend(handles,labels,loc='upper center',ncol=3,frameon=False,
-    fontsize=7.5,bbox_to_anchor=(.55,.995),columnspacing=.95,handlelength=1.2,handletextpad=.45)
+  below_legend(fig,list(axs),3,stem)
   save(fig,stem)
 
  protocols=['BMS24-reported-by-LMR26','LMR26-tree','LMR26-cuckoo']
  styles=[('PUPSI','PUPSI','#0072B2','o'),(protocols[0],'BMSTZ24','#D55E00','s'),(protocols[1],'LMR26 tree','#009E73','^'),(protocols[2],'LMR26 cuckoo','#A64D79','D')]
  fig,axs=plt.subplots(2,3,figsize=(7.05,3.65))
- fig.subplots_adjust(left=.075,right=.99,bottom=.12,top=.81,wspace=.23,hspace=.67)
+ fig.subplots_adjust(left=.075,right=.99,bottom=.16,top=.94,wspace=.23,hspace=.67)
  for r,net in enumerate(('LAN','WAN200')):
   for col,n in enumerate(ns):
    ax=axs[r,col]
@@ -72,11 +87,10 @@ def main():
    ax.set_title(rf'({chr(97+r*3+col)}) {title}, $N=2^{{{n.bit_length()-1}}}$',fontsize=8,pad=4)
    if col==0:ax.set_ylabel('Update time (s)')
    coverage.extend([(n,net,'delete',u) for u in us])
- handles,labels=axs[0,0].get_legend_handles_labels()
- fig.legend(handles,labels,loc='upper center',ncol=2,frameon=False,bbox_to_anchor=(.53,1.005),columnspacing=2.5)
+ below_legend(fig,list(axs.flat),4,'paper-deletion-time')
  save(fig,'paper-deletion-time')
- fig,ax=plt.subplots(figsize=(3.35,2.55))
- fig.subplots_adjust(left=.18,right=.98,bottom=.19,top=.79)
+ fig,ax=plt.subplots(figsize=(3.35,3.35))
+ fig.subplots_adjust(left=.17,right=.985,bottom=.22,top=.96)
  for p,label,color,marker in styles:
   if p=='PUPSI':
    values=[[own(n,net,'delete',u)['online_sent_bytes']/1e6 for n in ns for net in ('LAN','WAN200')] for u in us]
@@ -88,8 +102,7 @@ def main():
   ax.plot(us,ys,label=label,color=color,marker=marker,markersize=3.3,
     linestyle='-' if p=='PUPSI' else '--',markerfacecolor=color if p=='PUPSI' else 'white')
  style(ax);ax.set_yscale('log');ax.set_ylim(.08,350);ax.set_ylabel('Communication (MB)')
- handles,labels=ax.get_legend_handles_labels()
- fig.legend(handles,labels,loc='upper center',ncol=2,frameon=False,bbox_to_anchor=(.55,1.015),columnspacing=1.2,handlelength=1.3)
+ below_legend(fig,[ax],2,'paper-deletion-communication')
  save(fig,'paper-deletion-communication')
  assert len(coverage)==54 and len(set(coverage))==54
  report={'passed':True,'unique_pupsi_time_points':54,'time_point_occurrences_in_primary_figures':54,
@@ -99,7 +112,9 @@ def main():
          'communication_markers':'N=2^22 LAN; envelopes span all initial sizes and both PUPSI links; not confidence intervals',
          'insertion_legend':'PUPSI self-evaluation only; colors and shapes identify initial size; no insertion baseline at unmatched batch sizes',
          'baseline_style':'Dashed lines and hollow markers; PUPSI solid lines and filled markers',
-         'numerical_baseline_source':'LMR26 Table 4 only; no original BMS24 insertion values used in current paper',
+         'numerical_baseline_source':'Plotted deletion: LMR26 Table 4; matched BMSTZ24 insertion values discussed only in text',
+         'legend_checks':legend_checks,
+         'figure_sizes_inches':{'paper-insertion-time':[3.35,3.35],'paper-mixed-time':[3.35,3.35],'paper-deletion-communication':[3.35,3.35],'paper-deletion-time':[7.05,3.65]},
          'presentation':'Four complementary figures; insertion and mixed time plots fit one column, deletion time spans two, communication fits one; no full-update or preparation-time curve; earlier layouts preserved',
          'inputs_sha256':{n:hashlib.sha256((root/n).read_bytes()).hexdigest() for n in ('pupsi-cells.json','paper-baselines.json')}}
  (root/'compact-figure-check.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n')

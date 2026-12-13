@@ -64,7 +64,7 @@
       "report": "examples/published-comparison-20261213/README.md",
       "data": "examples/published-comparison-20261213/paper-ratios.json",
       "canonical_json_sha256": "855d7746888b43b9ef6bdb9e61eedba596a394a269c5475665dae53b19650402",
-      "scope": "Current paper: 27 LMR26 Table 4 rows and 54 matched deletion ratios; 54 PUPSI update cells. Original 35-row/62-pair archives preserved; insertion/mixed are self-evaluations."
+      "scope": "Current paper: 27 plotted LMR26 deletion rows/54 ratios plus four original BMSTZ24 text-only insertion rows/eight ratios; 54 PUPSI update cells. Original archives preserved."
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "note": "Current manuscript numerical baselines: LMR26 (EUROCRYPT 2026) Table 4 only, including its BMSTZ24 remeasurements. Original rows remain unchanged in published-baselines.json.",
+  "note": "Plotted deletion baselines: LMR26 Table 4, including its BMSTZ24 remeasurements. Text-only insertion fallback is separately recorded in paper-insertion-analysis.json.",
   "rows": [
     {
       "source": "LMR26-Table4",
