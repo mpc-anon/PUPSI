@@ -46,3 +46,24 @@ observations and baseline attribution remain summarized once; detailed versions,
 source tables and counters remain here. This presentation does not relabel
 quoted baseline values as new local measurements. Future-work discussion
 focuses on symmetric-key updates and malicious security.
+
+## Prose and experiment-record reconciliation
+
+The separate experimental-scope paragraph is removed from the manuscript.
+One sentence in the setup states that RR22 processes full inputs and update
+measurements prepare queried buckets. Exact cache coverage, one-sample records,
+source attribution and full settings remain in the artifact; no measurements
+are relabeled or replaced.
+
+The earlier prepared-updates suite uses full cache exchange at actual input
+sizes N=2^14/16/18. These are input-set cardinalities, not counts of cached
+buckets: m is configured separately. The later large-input suite uses real
+N=2^18/20/22 RR22 inputs and its recorded queried-cache coverage. They remain
+separate datasets. Earlier full-cache measurements are not substituted for
+later measurements or described as complete-cache residency at N=2^20/22.
+
+The insertion discussion uses matched N/u observations to explain the cost of
+encrypted-vector maintenance. No 256/512-element PUPSI run is added in this
+editorial revision, and no cross-batch speedup is claimed. Repeated output-mode
+and defensive comparison statements are removed from the performance section;
+their formal definitions remain in the model and related-work table.

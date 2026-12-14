@@ -111,3 +111,8 @@ parameter conditions to an appendix. Communication notation is Comm, reserving
 B for bucket sets. The d=0 result table reports only the RR22 invocation;
 it does not report or stand in for complete cache exchange. Full adapter,
 preparation, cache and security parameters remain in these records.
+
+Earlier full-cache and later large-input queried-cache experiments remain
+separate. In the earlier reports, 2^14/16/18 denotes N per party, not m.
+The main paper describes the update preparation method in one sentence;
+exact coverage and original records stay in the datasets linked above.

@@ -93,7 +93,7 @@ def main():
   assert '\\begin{table*}' not in feature and '\\begin{tabularx}{\\columnwidth}' in feature
   assert 'Repetition' not in feature and feature.count('BMSTZ24~')==1
   assert all(row in feature for row in layout['related_work_table']['rows'])
-  assert '192 prepared bucket caches per party' in evaluation and 'remaining caches are not materialized' in evaluation
+  assert 'only the buckets queried by the workload are prepared' in evaluation and 'RR22 uses the complete input sets' in evaluation
   assert '1.11--2.18' in evaluation and 'insertion benchmarks in Figure' not in comparison
   assert 'BMSTZ24~\\cite{bmstz2024}' in comparison and 'LMR26~\\cite{lmr2026}' in comparison
   paper_checks={'title_and_pdf_metadata':True,'data_snapshots':9,'figure_PDF_bytes':len(layout['figures']),'column_layout':True,'headline_values_and_phase_boundary':True,'deletion_source_and_text_only_insertion_fallback':True}
