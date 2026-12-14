@@ -41,7 +41,7 @@ the single-panel communication figure uses 3.35 by 2.65 inches;
 the six-panel deletion figure uses 7.05 by 3.65 inches. Legend text is seven
 points throughout and generation checks clearance from all axes and labels.
 Feature and numeric tables use the available column width and centered cells;
-notation meanings are right-aligned; the seven-row
+Table 2 left-aligns its symbols and notation meanings; the seven-row
 feature table fits one column with the R-only/Local-work headers defined below it.
 The [joint editorial review](EDITORIAL_REVIEW.md) records findings and remedies.
 

@@ -96,7 +96,18 @@ def main():
   assert 'only the buckets queried by the workload are prepared' in evaluation and 'RR22 uses the complete input sets' in evaluation
   assert '1.11--2.18' in evaluation and 'insertion benchmarks in Figure' not in comparison
   assert 'BMSTZ24~\\cite{bmstz2024}' in comparison and 'LMR26~\\cite{lmr2026}' in comparison
-  paper_checks={'title_and_pdf_metadata':True,'data_snapshots':9,'figure_PDF_bytes':len(layout['figures']),'column_layout':True,'headline_values_and_phase_boundary':True,'deletion_source_and_text_only_insertion_fallback':True}
+  assert layout['publication_venues']=={'RR22':'CCS 2022','BMSTZ24':'ASIACRYPT 2024','LMR26':'EUROCRYPT 2026'}
+  assert all(s in main for s in ('RR22 (CCS~2022)','BMSTZ24 (ASIACRYPT~2024)','LMR26 (EUROCRYPT~2026)'))
+  notation=next(x for x in re.findall(r'\\begin\{table\*?\}.*?\\end\{table\*?\}',main,re.S) if r'\label{tab:notations}' in x)
+  assert r'\raggedleft' not in notation and notation.count(r'\raggedright')==3
+  assert r'\kappa' not in main
+  referenced=set(re.findall(r'\\(?:ref|eqref)\{([^}]+)\}',tex))
+  for equation in re.findall(r'\\begin\{equation\}.*?\\end\{equation\}',main,re.S):
+   assert any(x in referenced for x in re.findall(r'\\label\{([^}]+)\}',equation))
+  assert main.index('Let $N$ denote')<main.index(r'O(uN)')
+  assert 'Total variation distance' in main or 'total variation distance' in main
+  assert 'tab:complexity' in comparison and 'candidate' in evaluation
+  paper_checks={'title_and_pdf_metadata':True,'data_snapshots':9,'figure_PDF_bytes':len(layout['figures']),'column_layout':True,'headline_values_and_phase_boundary':True,'deletion_source_and_text_only_insertion_fallback':True,'reviewer2_venues_notation_and_equation_numbering':True}
  report={'passed':True,'title':title,'measured_time_points_reconciled':54,'headline_time_factors':layout['best_time_factors'],
          'communication_reduction_percent':95.31,'parameters_checked_across_initial_sizes':3,
          'primary_figures':len(layout['figures']),'selected_baseline_rows':31,'selected_ratio_pairs':62,'plotted_deletion_ratio_pairs':54,'text_only_insertion_ratio_pairs':8,'local_paper_checks':paper_checks,

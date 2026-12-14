@@ -109,7 +109,7 @@
     "mixed": "PUPSI self-evaluation; no matched baseline",
     "deletion": "LMR26 Table 4 common configurations"
   },
-  "table_cells": "Feature/numeric tables centered; notation meanings right aligned",
+  "table_cells": "Feature/numeric tables centered; notation symbols and meanings left aligned",
   "figure_sizes_inches": {
     "single_column": [
       3.35,
@@ -125,5 +125,16 @@
     ]
   },
   "legends": "Shared below panels; one row except two-row single-column communication legend; checked clear of axes and labels",
-  "notation_policy": "B reserved for bucket sets; communication uses Comm"
+  "notation_policy": "B reserved for bucket sets; communication uses Comm",
+  "publication_venues": {
+    "RR22": "CCS 2022",
+    "BMSTZ24": "ASIACRYPT 2024",
+    "LMR26": "EUROCRYPT 2026"
+  },
+  "notation_table": {
+    "columns": 1,
+    "symbol_alignment": "left",
+    "meaning_alignment": "left"
+  },
+  "equation_numbering": "Number equations only when referenced"
 }

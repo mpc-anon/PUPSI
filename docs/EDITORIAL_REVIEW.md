@@ -67,3 +67,30 @@ encrypted-vector maintenance. No 256/512-element PUPSI run is added in this
 editorial revision, and no cross-batch speedup is claimed. Repeated output-mode
 and defensive comparison statements are removed from the performance section;
 their formal definitions remain in the model and related-work table.
+
+## Reviewer-2 pass: notation, exposition and performance reasoning
+
+The manuscript identifies RR22 as CCS 2022, BMSTZ24 as ASIACRYPT 2024 and
+LMR26 as EUROCRYPT 2026 when introducing them. Full references remain in its
+bibliography. Table 2 now left-aligns symbols and explanations. Eighteen
+unreferenced equations are displayed without numbers; referenced equations keep
+their numbers.
+
+Definitions of N, u, N_d, m, delta and the two initial sets precede their use in
+the introduction and contributions. The unused kappa notation is removed.
+Total variation distance and appendix occupancy parameters are explained.
+Protocol version order, one-time prepared messages and theorem conditions remain.
+
+The performance discussion connects the operation-count table to the fixed
+affected workload. Under the tested balanced workloads, insertion, mixed updates
+and deletion test 2u, 3u/2 and u candidates, respectively, while each publishes
+2u vectors. Receiver deletions update the retained intersection locally.
+This explains the lower matching cost of deletion. The comparison also retains
+the small-set latency crossover, slower insertion points and higher traffic
+than LMR26 cuckoo. Encrypted-vector transmission and dependent matching are the
+cost of the chosen representation; advance local preparation does not remove
+these costs from interaction.
+
+The review includes a draft, prose self-audit and final revision. It is an
+internal editorial/technical review, not independent peer review. There are no
+new performance samples, changed source measurements or new security claims.
