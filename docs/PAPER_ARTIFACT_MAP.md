@@ -21,7 +21,7 @@ is maintained separately; it is not distributed by this repository.
 
 | Presentation | Data | Interpretation |
 |---|---|---|
-| Single-column initialization table | [initial-RR22.json](../examples/active-cache-20261213/initial-RR22.json) | RR22 wrapper time/bytes and active-cache initialization time/bytes; native-core counters remain in the source |
+| Single-column initialization table | [initial-RR22.json](../examples/active-cache-20261213/initial-RR22.json) | RR22 invocation time/bytes only; full d=0 cache-transfer counters remain in the raw source |
 | Single-column insertion time, LAN/WAN stacked | [pupsi-cells.json](../examples/published-comparison-20261213/pupsi-cells.json) | 18 PUPSI self-measurements; no same-batch insertion baseline in LMR26 |
 | Single-column mixed time, LAN/WAN stacked | Same measured cells | 18 PUPSI points, half insertion/half deletion per batch; no matching baseline |
 | Double-column deletion time, 2 by 3 | Same measured cells and [paper-baselines.json](../examples/published-comparison-20261213/paper-baselines.json) | 18 timing points; LAN/WAN and all three initial sizes |
@@ -36,10 +36,12 @@ keeps these roles explicit. Original 35-row/62-pair archives are unchanged.
 Published deletion curves are dashed/hollow; PUPSI curves are solid/filled.
 
 Shared legends sit below each figure, with one row except the two-row
-communication legend. Three single-column figures use 3.35 by 3.35 inches;
+communication legend. The two-panel insertion/mixed figures use 3.35 by 3.35 inches;
+the single-panel communication figure uses 3.35 by 2.65 inches;
 the six-panel deletion figure uses 7.05 by 3.65 inches. Legend text is seven
 points throughout and generation checks clearance from all axes and labels.
-Tables use the available column width and centered cells; the seven-row
+Feature and numeric tables use the available column width and centered cells;
+notation meanings are right-aligned; the seven-row
 feature table fits one column with the R-only/Local-work headers defined below it.
 The [joint editorial review](EDITORIAL_REVIEW.md) records findings and remedies.
 
@@ -103,3 +105,9 @@ python scripts/check_paper_consistency.py --paper path/to/manuscript
 The [current figure coverage check](../examples/published-comparison-20261213/compact-figure-check.json)
 records unique timing points and input hashes. Source measurements and archives
 are preserved; editorial updates do not replace earlier measured values.
+
+The paper summarizes d=0 and d>=1 in a stepwise complexity table and moves
+parameter conditions to an appendix. Communication notation is Comm, reserving
+B for bucket sets. The d=0 result table reports only the RR22 invocation;
+it does not report or stand in for complete cache exchange. Full adapter,
+preparation, cache and security parameters remain in these records.

@@ -55,7 +55,7 @@ def main():
  assert [round(min(bounds),2),round(max(bounds),2)]==[1.11,2.18]
  assert len(coverage['legend_checks'])==4
  assert all(x['position']=='below panels' and x['font_points']==7 and not x['overlaps_plot_or_labels'] for x in coverage['legend_checks'])
- assert all(coverage['figure_sizes_inches'][stem]==[3.35,3.35] for stem in ('paper-insertion-time','paper-mixed-time','paper-deletion-communication'))
+ assert all(coverage['figure_sizes_inches'][stem]==[3.35,3.35] for stem in ('paper-insertion-time','paper-mixed-time'))
  best=read(folder/'best-observed.json')
  for b in ('LMR26-cuckoo','BMS24-reported-by-LMR26'):
   assert round(best['best_time_by_baseline'][b]['reported_time_over_pupsi_online'],2)==layout['best_time_factors'][b]
@@ -82,18 +82,20 @@ def main():
   table=(paper/'results_tables.tex').read_text(encoding='utf-8')
   assert '\\begin{table*}' not in table
   for d in read(paper/'data/initial-rr22.json'):
-   row='$2^{'+str(d['N'].bit_length()-1)+'}$ & '+' & '.join(f'{v:.3f}' for v in (d['RR22_wrapper_seconds'],d['RR22_sent_bytes']/1e6,d['partial_cache_d0_seconds'],d['partial_cache_d0_sent_bytes']/1e6))
+   row='$2^{'+str(d['N'].bit_length()-1)+'}$ & '+' & '.join(f'{v:.3f}' for v in (d['RR22_wrapper_seconds'],d['RR22_sent_bytes']/1e6))
    assert row in table
   assert all(s in main for s in ('26.66','129.48','95.31'))
-  assert 'after both owners have prepared the current batch and passed a mutual-ready barrier' in evaluation
-  assert 'each with one arithmetic process' in evaluation and 'RR22 uses one thread' in evaluation
+  assert '\\label{tab:complexity}' in main and '\\appendices' in main
+  assert 'B_{\\rm PSI}' not in tex and 'M(\\delta)' not in tex
+  assert 'after local batch preparation' in evaluation
+  assert 'Each party uses one arithmetic process' in evaluation and 'RR22 uses one thread' in evaluation
   feature=next(x for x in re.findall(r'\\begin\{table\*?\}.*?\\end\{table\*?\}',main,re.S) if r'\label{tab:features}' in x)
   assert '\\begin{table*}' not in feature and '\\begin{tabularx}{\\columnwidth}' in feature
   assert 'Repetition' not in feature and feature.count('BMSTZ24~')==1
   assert all(row in feature for row in layout['related_work_table']['rows'])
-  assert '192 per owner' in evaluation and 'not complete-cache provisioning or residency' in evaluation
+  assert '192 prepared bucket caches per party' in evaluation and 'remaining caches are not materialized' in evaluation
   assert '1.11--2.18' in evaluation and 'insertion benchmarks in Figure' not in comparison
-  assert 'All plotted deletion comparison data come from Table~4' in comparison
+  assert 'BMSTZ24~\\cite{bmstz2024}' in comparison and 'LMR26~\\cite{lmr2026}' in comparison
   paper_checks={'title_and_pdf_metadata':True,'data_snapshots':9,'figure_PDF_bytes':len(layout['figures']),'column_layout':True,'headline_values_and_phase_boundary':True,'deletion_source_and_text_only_insertion_fallback':True}
  report={'passed':True,'title':title,'measured_time_points_reconciled':54,'headline_time_factors':layout['best_time_factors'],
          'communication_reduction_percent':95.31,'parameters_checked_across_initial_sizes':3,

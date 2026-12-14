@@ -89,7 +89,7 @@ def main():
    coverage.extend([(n,net,'delete',u) for u in us])
  below_legend(fig,list(axs.flat),4,'paper-deletion-time')
  save(fig,'paper-deletion-time')
- fig,ax=plt.subplots(figsize=(3.35,3.35))
+ fig,ax=plt.subplots(figsize=(3.35,2.65))
  fig.subplots_adjust(left=.17,right=.985,bottom=.22,top=.96)
  for p,label,color,marker in styles:
   if p=='PUPSI':
@@ -114,7 +114,7 @@ def main():
          'baseline_style':'Dashed lines and hollow markers; PUPSI solid lines and filled markers',
          'numerical_baseline_source':'Plotted deletion: LMR26 Table 4; matched BMSTZ24 insertion values discussed only in text',
          'legend_checks':legend_checks,
-         'figure_sizes_inches':{'paper-insertion-time':[3.35,3.35],'paper-mixed-time':[3.35,3.35],'paper-deletion-communication':[3.35,3.35],'paper-deletion-time':[7.05,3.65]},
+         'figure_sizes_inches':{'paper-insertion-time':[3.35,3.35],'paper-mixed-time':[3.35,3.35],'paper-deletion-communication':[3.35,2.65],'paper-deletion-time':[7.05,3.65]},
          'presentation':'Four complementary figures; insertion and mixed time plots fit one column, deletion time spans two, communication fits one; no full-update or preparation-time curve; earlier layouts preserved',
          'inputs_sha256':{n:hashlib.sha256((root/n).read_bytes()).hexdigest() for n in ('pupsi-cells.json','paper-baselines.json')}}
  (root/'compact-figure-check.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n')

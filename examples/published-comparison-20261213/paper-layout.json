@@ -55,9 +55,7 @@
     ],
     "metrics": [
       "RR22_wrapper_seconds",
-      "RR22_sent_bytes",
-      "partial_cache_d0_seconds",
-      "partial_cache_d0_sent_bytes"
+      "RR22_sent_bytes"
     ]
   },
   "best_time_factors": {
@@ -111,7 +109,7 @@
     "mixed": "PUPSI self-evaluation; no matched baseline",
     "deletion": "LMR26 Table 4 common configurations"
   },
-  "table_cells": "Centered; full available column width",
+  "table_cells": "Feature/numeric tables centered; notation meanings right aligned",
   "figure_sizes_inches": {
     "single_column": [
       3.35,
@@ -120,7 +118,12 @@
     "deletion_time_double_column": [
       7.05,
       3.65
+    ],
+    "deletion_communication_single_column": [
+      3.35,
+      2.65
     ]
   },
-  "legends": "Shared below panels; one row except two-row single-column communication legend; checked clear of axes and labels"
+  "legends": "Shared below panels; one row except two-row single-column communication legend; checked clear of axes and labels",
+  "notation_policy": "B reserved for bucket sets; communication uses Comm"
 }
